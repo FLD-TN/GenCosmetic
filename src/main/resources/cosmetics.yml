@@ -18,12 +18,12 @@ kill-colors-default: '&f'
 glow-animation-ticks: 10
 
 default-price:
-  tags: 210
-  rank-colors: 500
-  kill-messages: 600
-  kill-colors: 300
-  glow: 500
-  join-messages: 400
+  tags: 30
+  rank-colors: 70
+  kill-messages: 85
+  kill-colors: 45
+  glow: 70
+  join-messages: 55
 
 
 # rarity: common / rare / epic / legendary / seasonal / special (danh mục trong menu)
@@ -50,8 +50,8 @@ tags:
   tycoon: { name: 'Tycoon', display: '&8<&#FFD24CTycoon&8>', rarity: epic }
   reaper: { name: 'Reaper', display: '&8<&#8E44ADReaper&8>', rarity: epic }
   phantom: { name: 'Phantom', display: '&8<&#B8B8D1Phantom&8>', rarity: epic }
-  warlord: { name: 'Warlord', display: '&8<&#FF4D4DWarlord&8>', rarity: legendary, price: 900 }
-  overlord: { name: 'Overlord', display: '&8<&#00E5FFOverlord&8>', rarity: legendary, price: 900 }
+  warlord: { name: 'Warlord', display: '&8<&#FF4D4DWarlord&8>', rarity: legendary, price: 130 }
+  overlord: { name: 'Overlord', display: '&8<&#00E5FFOverlord&8>', rarity: legendary, price: 130 }
   winter: { name: 'Winter', display: '&8<&#B8F0FFWinter&8>', rarity: seasonal, price: -1 }
   spooky: { name: 'Spooky', display: '&8<&#FF9F43Spooky&8>', rarity: seasonal, price: -1 }
   lunar: { name: 'Lunar', display: '&8<&#FF5555Lunar&8>', rarity: seasonal, price: -1 }
@@ -300,11 +300,11 @@ glow:
   cyan: { name: 'Dark Aqua', color: dark_aqua, material: CYAN_CONCRETE }
   gray: { name: 'Gray', color: gray, material: LIGHT_GRAY_CONCRETE }
   dark-gray: { name: 'Dark Gray', color: dark_gray, material: GRAY_CONCRETE }
-  ocean: { name: 'Ocean', colors: [aqua, dark_aqua, blue], material: PRISMARINE, price: 900, animated: true }
-  blaze: { name: 'Blaze', colors: [dark_red, red, gold], material: MAGMA_BLOCK, price: 900, animated: true }
-  matrix: { name: 'Matrix', colors: [green, dark_green, black], material: SCULK, price: 900, animated: true }
-  ghost: { name: 'Ghost', colors: [white, gray], material: WHITE_WOOL, price: 900, animated: true }
-  rainbow: { name: 'Rainbow', colors: [red, gold, yellow, green, aqua, blue, light_purple], material: BEACON, price: 1500, animated: true }
+  ocean: { name: 'Ocean', colors: [aqua, dark_aqua, blue], material: PRISMARINE, price: 130, animated: true }
+  blaze: { name: 'Blaze', colors: [dark_red, red, gold], material: MAGMA_BLOCK, price: 130, animated: true }
+  matrix: { name: 'Matrix', colors: [green, dark_green, black], material: SCULK, price: 130, animated: true }
+  ghost: { name: 'Ghost', colors: [white, gray], material: WHITE_WOOL, price: 130, animated: true }
+  rainbow: { name: 'Rainbow', colors: [red, gold, yellow, green, aqua, blue, light_purple], material: BEACON, price: 215, animated: true }
 
 # messages: %player% = người vào; tier chỉ để hiển thị
 join-messages:
