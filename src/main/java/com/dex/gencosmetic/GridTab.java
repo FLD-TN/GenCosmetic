@@ -189,7 +189,7 @@ public final class GridTab implements MenuTab {
         ItemStack gray = Icons.filler(Icons.material(menu().str("tabs." + id + ".marker", "GRAY_STAINED_GLASS_PANE"),
                 Material.GRAY_STAINED_GLASS_PANE));
         ItemStack lit = Icons.filler(Icons.material(menu().str("tabs." + id + ".marker-selected",
-                "LIGHT_GRAY_STAINED_GLASS_PANE"), Material.LIGHT_GRAY_STAINED_GLASS_PANE));
+                "LIME_STAINED_GLASS_PANE"), Material.LIME_STAINED_GLASS_PANE));
         for (int s = 11; s <= 17; s++) pane.slot(s, gray, null);
         Cosmetics.Type t = Cosmetics.Type.TAGS;
         for (String key : cats.keys()) {

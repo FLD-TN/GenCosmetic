@@ -38,10 +38,10 @@ tabs:
         - ''
         - '&#FFD24C▸ &eClick to open tags'
     slots: [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
-    prev: 48
-    next: 52
+    prev: 49
+    next: 51
     marker: GRAY_STAINED_GLASS_PANE
-    marker-selected: LIGHT_GRAY_STAINED_GLASS_PANE
+    marker-selected: LIME_STAINED_GLASS_PANE
     # Hàng danh mục (ô 2-8). rarity: all hoặc rarity của tag. %owned% %total%
     categories:
       all:
@@ -178,7 +178,7 @@ tabs:
         - ''
         - '&7This tag cannot be bought.'
     footer:
-      49:
+      50:
         material: BOOK
         name: '&#FFD24CTag Information'
         lore:
@@ -192,33 +192,6 @@ tabs:
           - '&fAll tags are &#7CFC9Apermanent &fonce unlocked,'
           - '&fwhether through the &#FFD24CGoldshop&f,'
           - '&#55FFFFCrates&f, or limited-time events.'
-      50:
-        material: NAME_TAG
-        action: goldshop
-        name: '&#FFD24CTag Goldshop'
-        lore:
-          - ''
-          - '&fWant to browse all available'
-          - '&#FFD24Ctags &fyou can purchase?'
-          - ''
-          - '&fPurchase tags using &eXu&f.'
-          - ''
-          - '&#FFD24C▸ &eClick to buy tags'
-      51:
-        material: GOLD_INGOT
-        action: goldshop
-        name: '&#FFD24CGold Shop'
-        lore:
-          - ''
-          - '&fSpend &eXu &fto purchase'
-          - '&fexclusive perks and cosmetics.'
-          - ''
-          - '&fAvailable Items Include:'
-          - '&#FFD24C⬩ &cRanks&f, &dCrate Keys&f,'
-          - '&#FFD24C⬩ &bPasses&f, and more'
-          - ''
-          - '&#FFD24C▸ &eClick to open Goldshop'
-
   # ------------------------------------------------------------------ Rank Color (ô 9)
   rank-color:
     type: rank-colors
@@ -237,8 +210,8 @@ tabs:
         - ''
         - '&#FFD24C▸ &eClick to open rank color menu'
     slots: [12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34]
-    prev: 48
-    next: 52
+    prev: 49
+    next: 51
     item:
       name: '%color%%name% Rank Color'
       material: WHITE_DYE
@@ -258,21 +231,13 @@ tabs:
       state-locked:
         - '&#FF5555▸ &cYou can not use this feature'
     footer:
-      49:
+      50:
         material: BOOK
         name: '&#FF6EC7Rank Colors Info'
         lore:
           - ''
           - '&fChange your &#FF6EC7rank prefix color &fin chat & tab.'
           - '&fCustomize freely and stand out!'
-      51:
-        material: GOLD_INGOT
-        action: goldshop
-        name: '&#FFD24CGold Shop'
-        lore:
-          - ''
-          - '&#FFD24C▸ &eClick to open Goldshop'
-
   # ------------------------------------------------------------------ Kill Messages (ô 27)
   kill-messages:
     type: kill-messages
@@ -291,8 +256,8 @@ tabs:
         - ''
         - '&#FFD24C▸ &eClick to open kill messages menu'
     slots: [12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
-    prev: 48
-    next: 52
+    prev: 49
+    next: 51
     item:
       name: '&#FF5555%name%'
       lore:
@@ -412,14 +377,6 @@ tabs:
           - '&fUnlocked by:'
           - '&#FFD24C⬩ &fBuying them with Xu'
           - '&#FFD24C⬩ &fCrates and events'
-      51:
-        material: GOLD_INGOT
-        action: goldshop
-        name: '&#FFD24CGold Shop'
-        lore:
-          - ''
-          - '&#FFD24C▸ &eClick to open Goldshop'
-
   # ------------------------------------------------------------------ Join Messages (ô 45)
   join-messages:
     type: join-messages
@@ -465,10 +422,3 @@ tabs:
       state-locked:
         - '&cLOCKED!'
     footer:
-      51:
-        material: GOLD_INGOT
-        action: goldshop
-        name: '&#FFD24CGold Shop'
-        lore:
-          - ''
-          - '&#FFD24C▸ &eClick to open Goldshop'
