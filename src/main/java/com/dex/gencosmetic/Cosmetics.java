@@ -110,7 +110,7 @@ public final class Cosmetics implements Listener {
         UUID u = p.getUniqueId();
         String tag = selected(u, Type.TAGS);
         if (tag != null && owns(p, Type.TAGS, tag)) {
-            tagShown.put(u, Text.fill(cfg().str("tag-format", "%tag% "), "tag", entry(Type.TAGS, tag).str("display", tag)));
+            tagShown.put(u, Text.fill(cfg().str("tag-format", " %tag%"), "tag", entry(Type.TAGS, tag).str("display", tag)));
         } else {
             tagShown.remove(u);
         }

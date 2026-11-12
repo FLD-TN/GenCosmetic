@@ -6,7 +6,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 
 /**
- * {@code %gencosmetic_tag%} (selected tag + space, "" when none), {@code %gencosmetic_rankcolor%} (colour code of the
+ * {@code %gencosmetic_tag%} (space + selected tag, shown after the name; "" when none), {@code %gencosmetic_rankcolor%} (colour code of the
  * chosen rank colour, "" when none), {@code %gencosmetic_rank%} (the rank prefix recoloured with it, else the prefix
  * as it is - {@code rank-placeholder} of cosmetics.yml).
  */

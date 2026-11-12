@@ -29,8 +29,8 @@ tabs:
       name: '&#FFAA00Tags'
       lore:
         - ''
-        - '&fUnlock and equip stylish prefix'
-        - '&ftags that show beside your name.'
+        - '&fUnlock and equip stylish tags'
+        - '&fthat show after your name.'
         - ''
         - '&#FFAA00Features:'
         - '&#FFAA00⬩ &fCommon to Legendary tags'
@@ -183,7 +183,7 @@ tabs:
         name: '&#FFD24CTag Information'
         lore:
           - ''
-          - '&fTags are cosmetic &#FFD24Cprefixes &fthat'
+          - '&fTags are cosmetic &#FFD24Csuffixes &fthat'
           - '&fappear in chat and let you stand out.'
           - ''
           - '&fHaving a stylish tag helps you get'

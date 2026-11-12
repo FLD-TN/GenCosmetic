@@ -6,8 +6,9 @@
 
 # Nhóm menu tổng của GenCore
 menu-group: cosmetics
-# %tag% = display của tag đang chọn (%gencosmetic_tag%)
-tag-format: '%tag% '
+# %gencosmetic_tag%: tag đang chọn, hiện SAU tên người chơi (kiểu DeluxeTags), có dấu cách phía trước.
+# Đặt sau tên trong format chat / TAB, ví dụ '{name}%gencosmetic_tag%'. %tag% = display của tag
+tag-format: ' %tag%'
 # Placeholder lấy prefix rank để tô màu rank (%gencosmetic_rank%)
 rank-placeholder: '%luckperms_prefix%'
 # Màu chữ của kill message và màu tên mặc định (khi chưa chọn Kill Message Color)
