@@ -216,9 +216,27 @@ public final class GridTab implements MenuTab {
         boolean owned = plugin.cosmetics().owns(p, t, e);
         long price = plugin.cosmetics().price(t, e);
         String color = c.str("color", "");
-        Object[] ph = {"name", c.str("name", e), "display", c.str("display", c.str("name", e)), "price",
+        Object[] ph = new Object[]{"name", c.str("name", e), "display", c.str("display", c.str("name", e)), "price",
                 Numbers.grouped(Math.max(0, price)), "color", color.startsWith("&") ? color : "", "player", p.getName(),
                 "rank", rank(p), "tier", c.str("tier", "")};
+        String gcolor = "";
+        String gpreview = "";
+        if (t == Cosmetics.Type.GLOW) {
+            List<String> cs = new ArrayList<>(c.list("colors"));
+            if (cs.isEmpty()) cs.add(c.str("color", "white"));
+            gcolor = legacy(cs.get(0));
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < cs.size(); i++) {
+                if (i > 0) sb.append(" &8> ");
+                sb.append(legacy(cs.get(i))).append(p.getName());
+            }
+            gpreview = sb.toString();
+        }
+        Object[] more = {"gcolor", gcolor, "gpreview", gpreview};
+        Object[] all = new Object[ph.length + more.length];
+        System.arraycopy(ph, 0, all, 0, ph.length);
+        System.arraycopy(more, 0, all, ph.length, more.length);
+        ph = all;
         String b = base(p) + ".item";
         List<String> lore = new ArrayList<>();
         for (String line : menu().list(b + ".lore")) {
@@ -297,8 +315,25 @@ public final class GridTab implements MenuTab {
         });
     }
 
-    @SuppressWarnings("unused")
-    private static String lower(String s) {
-        return s.toLowerCase(Locale.ROOT);
+    /** Minecraft colour name (glow) -> &amp; code. */
+    private static String legacy(String name) {
+        return switch (name.toLowerCase(Locale.ROOT)) {
+            case "black" -> "&0";
+            case "dark_blue" -> "&1";
+            case "dark_green" -> "&2";
+            case "dark_aqua" -> "&3";
+            case "dark_red" -> "&4";
+            case "dark_purple" -> "&5";
+            case "gold" -> "&6";
+            case "gray" -> "&7";
+            case "dark_gray" -> "&8";
+            case "blue" -> "&9";
+            case "green" -> "&a";
+            case "aqua" -> "&b";
+            case "red" -> "&c";
+            case "light_purple" -> "&d";
+            case "yellow" -> "&e";
+            default -> "&f";
+        };
     }
 }
