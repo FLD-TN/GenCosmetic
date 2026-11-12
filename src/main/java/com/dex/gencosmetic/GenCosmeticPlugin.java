@@ -18,7 +18,7 @@ import java.util.logging.Level;
 
 /**
  * GenPvP cosmetics, drawn inside GenCore's main menu (Cosmetics group): Tags, Rank Color, Kill Messages (+ colours),
- * Glow, Join Messages. Bought with Xu, kept forever. GenColor adds the Chat / Nickname Colors &amp; Badges tab.
+ * Glow, Join Messages. Bought with Xu, kept forever. GenColor adds the Chat / Nickname Colors tab.
  */
 public final class GenCosmeticPlugin extends JavaPlugin {
 
