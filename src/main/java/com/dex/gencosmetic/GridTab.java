@@ -238,7 +238,7 @@ public final class GridTab implements MenuTab {
         Material m = Icons.material(mat, Material.PAPER);
         ItemStack icon = Icons.of(m, Text.fill(menu().str(b + ".name", "%name%"), ph), lore);
         if (m == Material.PLAYER_HEAD && icon.getItemMeta() instanceof SkullMeta sm) {
-            sm.setOwningPlayer(p);
+            com.dex.gencore.util.Heads.owner(sm, p.getUniqueId(), p.getName());
             icon.setItemMeta(sm);
         }
         if (selected) {
