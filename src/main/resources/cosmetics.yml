@@ -1,0 +1,369 @@
+# GenCosmetic - cosmetics.yml: dữ liệu các món. Bố cục / chữ menu ở menu.yml.
+# Mỗi món: name, price (Xu; 0 = miễn phí, -1 = không bán: chỉ có bằng quyền / lệnh /gencosmetic give),
+# permission (có quyền = sở hữu), material (icon khi chưa sở hữu), material-owned (khi đã sở hữu).
+# Quyền lẻ luôn có: gencosmetic.<loại>.<mã>. Đã mua thì giữ mãi (không mất khi reset mùa).
+# Số lượng và chữ là mẫu tạm (Pika: tag 210 Gold, kill message 600 Gold), sửa tự do.
+
+# Nhóm menu tổng của GenCore
+menu-group: cosmetics
+# %tag% = display của tag đang chọn (%gencosmetic_tag%)
+tag-format: '%tag% '
+# Placeholder lấy prefix rank để tô màu rank (%gencosmetic_rank%)
+rank-placeholder: '%luckperms_prefix%'
+# Màu chữ của kill message và màu tên mặc định (khi chưa chọn Kill Message Color)
+kill-text-color: '&f'
+kill-colors-default: '&f'
+# Glow động đổi màu mỗi bao nhiêu tick
+glow-animation-ticks: 10
+
+default-price:
+  tags: 210
+  rank-colors: 500
+  kill-messages: 600
+  kill-colors: 300
+  glow: 500
+  join-messages: 400
+
+
+# rarity: common / rare / epic / legendary / seasonal / special (danh mục trong menu)
+tags:
+  rookie: { name: 'Rookie', display: '&8<&7Rookie&8>', rarity: common, price: 0 }
+  grinder: { name: 'Grinder', display: '&8<&aGrinder&8>', rarity: common }
+  miner: { name: 'Miner', display: '&8<&8Miner&8>', rarity: common }
+  builder: { name: 'Builder', display: '&8<&eBuilder&8>', rarity: common }
+  farmer: { name: 'Farmer', display: '&8<&2Farmer&8>', rarity: common }
+  noob: { name: 'Noob', display: '&8<&fNoob&8>', rarity: common }
+  gamer: { name: 'Gamer', display: '&8<&bGamer&8>', rarity: common }
+  chill: { name: 'Chill', display: '&8<&3Chill&8>', rarity: common }
+  lucky: { name: 'Lucky', display: '&8<&aLucky&8>', rarity: common }
+  sweaty: { name: 'Sweaty', display: '&8<&6Sweaty&8>', rarity: common }
+  raider: { name: 'Raider', display: '&8<&cRaider&8>', rarity: rare }
+  defender: { name: 'Defender', display: '&8<&9Defender&8>', rarity: rare }
+  hunter: { name: 'Hunter', display: '&8<&2Hunter&8>', rarity: rare }
+  sniper: { name: 'Sniper', display: '&8<&3Sniper&8>', rarity: rare }
+  tank: { name: 'Tank', display: '&8<&7Tank&8>', rarity: rare }
+  rich: { name: 'Rich', display: '&8<&6Rich&8>', rarity: rare }
+  toxic: { name: 'Toxic', display: '&8<&aToxic&8>', rarity: rare }
+  insane: { name: 'Insane', display: '&8<&#7CFC9AInsane&8>', rarity: epic }
+  assassin: { name: 'Assassin', display: '&8<&#FF5555Assassin&8>', rarity: epic }
+  tycoon: { name: 'Tycoon', display: '&8<&#FFD24CTycoon&8>', rarity: epic }
+  reaper: { name: 'Reaper', display: '&8<&#8E44ADReaper&8>', rarity: epic }
+  phantom: { name: 'Phantom', display: '&8<&#B8B8D1Phantom&8>', rarity: epic }
+  warlord: { name: 'Warlord', display: '&8<&#FF4D4DWarlord&8>', rarity: legendary, price: 900 }
+  overlord: { name: 'Overlord', display: '&8<&#00E5FFOverlord&8>', rarity: legendary, price: 900 }
+  winter: { name: 'Winter', display: '&8<&#B8F0FFWinter&8>', rarity: seasonal, price: -1 }
+  spooky: { name: 'Spooky', display: '&8<&#FF9F43Spooky&8>', rarity: seasonal, price: -1 }
+  lunar: { name: 'Lunar', display: '&8<&#FF5555Lunar&8>', rarity: seasonal, price: -1 }
+  summer: { name: 'Summer', display: '&8<&#FFD24CSummer&8>', rarity: seasonal, price: -1 }
+  helper: { name: 'Helper', display: '&8<&#55FFFFHelper&8>', rarity: special, price: -1 }
+  creator: { name: 'Creator', display: '&8<&#FF6EC7Creator&8>', rarity: special, price: -1 }
+  legend: { name: 'Legend', display: '&8<&#FFD24CLegend&8>', rarity: special, price: -1 }
+
+# color = mã màu thay cho màu prefix rank (%gencosmetic_rank%, %gencosmetic_rankcolor%)
+rank-colors:
+  red: { name: 'Ruby Red', color: '&#FF5555', material: RED_DYE }
+  yellow: { name: 'Sunny Yellow', color: '&#FFD24C', material: YELLOW_DYE }
+  aqua: { name: 'Diamond Aqua', color: '&#55FFFF', material: DIAMOND }
+  sky: { name: 'Sky Blue', color: '&#4FB8FF', material: LIGHT_BLUE_DYE }
+  pink: { name: 'Bubblegum Pink', color: '&#FF8AD8', material: PINK_DYE }
+  purple: { name: 'Royal Purple', color: '&#B57BFF', material: PURPLE_DYE }
+  crimson: { name: 'Crimson', color: '&#AA0000', material: REDSTONE }
+  orange: { name: 'Sunset Orange', color: '&#FF9F43', material: ORANGE_DYE }
+  forest: { name: 'Forest Green', color: '&#2E8B57', material: GREEN_DYE }
+  lime: { name: 'Lime', color: '&#7CFC00', material: LIME_DYE }
+  white: { name: 'Snow White', color: '&#FFFFFF', material: WHITE_DYE }
+  gray: { name: 'Stone Gray', color: '&#9E9E9E', material: GRAY_DYE }
+  blue: { name: 'Deep Blue', color: '&#3F5BFF', material: LAPIS_LAZULI }
+
+# messages: %victim% = người chết, %killer% = bạn (tô màu theo Kill Message Color)
+kill-messages:
+  radioactive:
+    name: 'Radioactive'
+    material: SLIME_BALL
+    messages:
+      - '%victim% glitched out from %killer%''s radiation'
+      - '%victim% got microwaved by %killer%'
+      - '%victim% lost their atoms to %killer%'
+      - '%victim% did not survive the fallout caused by %killer%'
+  meatball:
+    name: 'Meatball'
+    material: COOKED_BEEF
+    messages:
+      - '%victim% got turned into a meatball by %killer%'
+      - '%victim% was grilled by %killer%'
+  inferno:
+    name: 'Inferno'
+    material: BLAZE_POWDER
+    messages:
+      - '%victim% was turned to ash by %killer%'
+      - '%killer% roasted %victim%'
+  potato:
+    name: 'Potato'
+    material: BAKED_POTATO
+    messages:
+      - '%victim% got mashed by %killer%'
+      - '%killer% baked %victim%'
+  feather:
+    name: 'Feather'
+    material: FEATHER
+    messages:
+      - '%victim% was tickled to death by %killer%'
+      - '%killer% sent %victim% flying like a feather'
+  cannon:
+    name: 'Cannon'
+    material: FIRE_CHARGE
+    messages:
+      - '%victim% was blasted out of a cannon by %killer%'
+  bubble:
+    name: 'Bubble'
+    material: SLIME_BLOCK
+    messages:
+      - '%victim% popped like a bubble thanks to %killer%'
+  frost:
+    name: 'Frost'
+    material: PACKED_ICE
+    messages:
+      - '%victim% froze solid against %killer%'
+      - '%victim% was shattered into ice by %killer%'
+      - '%victim% could not escape the cold of %killer%'
+  galaxy:
+    name: 'Galaxy'
+    material: NETHER_STAR
+    messages:
+      - '%victim% was lost among the stars by %killer%'
+      - '%killer% pulled %victim% into a black hole'
+  blade:
+    name: 'Blade'
+    material: IRON_SWORD
+    messages:
+      - '%victim% was sliced in half by %killer%'
+      - '%killer% put %victim% to the sword'
+  tear:
+    name: 'Tear'
+    material: GHAST_TEAR
+    messages:
+      - '%victim% cried their last tear before %killer%'
+  archer:
+    name: 'Archer'
+    material: BOW
+    messages:
+      - '%victim% took an arrow from %killer%'
+  shadow:
+    name: 'Shadow'
+    material: COAL
+    messages:
+      - '%victim% was swallowed by the shadows of %killer%'
+      - '%victim% was consumed by %killer%''s shadow'
+  lightning:
+    name: 'Lightning'
+    material: BLAZE_ROD
+    messages:
+      - '%victim% was struck down by %killer%'
+  devil:
+    name: 'Devil'
+    material: NETHER_WART
+    messages:
+      - '%victim% was dragged to hell by %killer%'
+  starfall:
+    name: 'Starfall'
+    material: NETHER_STAR
+    messages:
+      - '%victim% was crushed by a falling star from %killer%'
+  redstone:
+    name: 'Redstone'
+    material: REDSTONE
+    messages:
+      - '%victim% was short-circuited by %killer%'
+  ender:
+    name: 'Ender'
+    material: ENDER_PEARL
+    messages:
+      - '%victim% was teleported into the void by %killer%'
+  king:
+    name: 'King'
+    material: GOLDEN_SWORD
+    messages:
+      - '%victim% bowed before king %killer%'
+  jungle:
+    name: 'Jungle'
+    material: JUNGLE_SAPLING
+    messages:
+      - '%victim% got lost in the jungle of %killer%'
+  tnt:
+    name: 'TNT'
+    material: TNT
+    messages:
+      - '%victim% was blown up by %killer%'
+  sleepy:
+    name: 'Sleepy'
+    material: RED_BED
+    messages:
+      - '%victim% was put to sleep by %killer%'
+  spear:
+    name: 'Spear'
+    material: IRON_SPEAR
+    messages:
+      - '%victim% was skewered by %killer%'
+  rose:
+    name: 'Rose'
+    material: POPPY
+    messages:
+      - '%victim% received a deadly rose from %killer%'
+  sunflower:
+    name: 'Sunflower'
+    material: SUNFLOWER
+    messages:
+      - '%victim% was outshined by %killer%'
+  treasure:
+    name: 'Treasure'
+    material: EMERALD
+    messages:
+      - '%victim% was robbed by %killer%'
+  golden:
+    name: 'Golden'
+    material: GOLDEN_SHOVEL
+    messages:
+      - '%victim% was buried by %killer%'
+  carrot:
+    name: 'Carrot'
+    material: CARROT
+    messages:
+      - '%victim% was eaten like a carrot by %killer%'
+  egg:
+    name: 'Egg'
+    material: EGG
+    messages:
+      - '%victim% got egged by %killer%'
+  firework:
+    name: 'Firework'
+    material: FIREWORK_ROCKET
+    messages:
+      - '%victim% went out with a bang thanks to %killer%'
+  sand:
+    name: 'Sand'
+    material: SAND
+    messages:
+      - '%victim% was buried in sand by %killer%'
+  scholar:
+    name: 'Scholar'
+    material: BOOKSHELF
+    messages:
+      - '%victim% was outsmarted by %killer%'
+  paper:
+    name: 'Paper'
+    material: PAPER
+    messages:
+      - '%victim% was folded like paper by %killer%'
+  cookie:
+    name: 'Cookie'
+    material: COOKIE
+    messages:
+      - '%victim% crumbled like a cookie before %killer%'
+  bone:
+    name: 'Bone'
+    material: BONE
+    messages:
+      - '%victim% had their bones broken by %killer%'
+  pumpkin:
+    name: 'Pumpkin'
+    material: CARVED_PUMPKIN
+    messages:
+      - '%victim% got carved by %killer%'
+
+# color = màu tên trong kill message
+kill-colors:
+  white: { name: 'White', color: '&f', material: WHITE_CONCRETE, price: 0 }
+  red: { name: 'Red', color: '&c', material: RED_CONCRETE }
+  gold: { name: 'Gold', color: '&6', material: ORANGE_CONCRETE }
+  yellow: { name: 'Yellow', color: '&e', material: YELLOW_CONCRETE }
+  lime: { name: 'Lime', color: '&a', material: LIME_CONCRETE }
+  aqua: { name: 'Aqua', color: '&b', material: LIGHT_BLUE_CONCRETE }
+  blue: { name: 'Blue', color: '&9', material: BLUE_CONCRETE }
+  pink: { name: 'Pink', color: '&d', material: PINK_CONCRETE }
+  purple: { name: 'Purple', color: '&5', material: PURPLE_CONCRETE }
+
+# color = tên màu Minecraft; colors = nhiều màu thì glow đổi màu liên tục (động)
+glow:
+  dark-red: { name: 'Dark Red', color: dark_red, material: RED_CONCRETE }
+  red: { name: 'Red', color: red, material: RED_TERRACOTTA }
+  gold: { name: 'Gold', color: gold, material: ORANGE_CONCRETE }
+  yellow: { name: 'Yellow', color: yellow, material: YELLOW_CONCRETE }
+  pink: { name: 'Pink', color: light_purple, material: MAGENTA_CONCRETE }
+  white: { name: 'White', color: white, material: WHITE_CONCRETE }
+  lime: { name: 'Lime', color: green, material: LIME_CONCRETE }
+  dark-green: { name: 'Dark Green', color: dark_green, material: GREEN_CONCRETE }
+  purple: { name: 'Purple', color: dark_purple, material: PURPLE_CONCRETE }
+  dark-blue: { name: 'Dark Blue', color: dark_blue, material: BLUE_CONCRETE }
+  blue: { name: 'Blue', color: blue, material: BLUE_TERRACOTTA }
+  aqua: { name: 'Aqua', color: aqua, material: LIGHT_BLUE_CONCRETE }
+  cyan: { name: 'Dark Aqua', color: dark_aqua, material: CYAN_CONCRETE }
+  gray: { name: 'Gray', color: gray, material: LIGHT_GRAY_CONCRETE }
+  dark-gray: { name: 'Dark Gray', color: dark_gray, material: GRAY_CONCRETE }
+  ocean: { name: 'Ocean', colors: [aqua, dark_aqua, blue], material: PRISMARINE, price: 900, animated: true }
+  blaze: { name: 'Blaze', colors: [dark_red, red, gold], material: MAGMA_BLOCK, price: 900, animated: true }
+  matrix: { name: 'Matrix', colors: [green, dark_green, black], material: SCULK, price: 900, animated: true }
+  ghost: { name: 'Ghost', colors: [white, gray], material: WHITE_WOOL, price: 900, animated: true }
+  rainbow: { name: 'Rainbow', colors: [red, gold, yellow, green, aqua, blue, light_purple], material: BEACON, price: 1500, animated: true }
+
+# messages: %player% = người vào; tier chỉ để hiển thị
+join-messages:
+  bouncy:
+    name: 'Bouncy'
+    tier: 'Tier 2'
+    material: SLIME_BLOCK
+    messages:
+      - '&a%player% bounced into the server!'
+  carry:
+    name: 'Carry'
+    tier: 'Tier 3'
+    material: SADDLE
+    messages:
+      - '&6%player% arrived to carry the team!'
+  adventure:
+    name: 'Adventure'
+    tier: 'Tier 2'
+    material: FILLED_MAP
+    messages:
+      - '&b%player% set out on a new adventure!'
+  royal:
+    name: 'Royal'
+    tier: 'Tier 3'
+    material: GOLDEN_HELMET
+    messages:
+      - '&e&lAll hail &6%player%&e!'
+  storm:
+    name: 'Storm'
+    tier: 'Tier 2'
+    material: LIGHTNING_ROD
+    messages:
+      - '&9%player% rolled in with the storm!'
+  ninja:
+    name: 'Ninja'
+    tier: 'Tier 1'
+    material: BLACK_DYE
+    messages:
+      - '&8%player% appeared out of nowhere...'
+  party:
+    name: 'Party'
+    tier: 'Tier 1'
+    material: CAKE
+    messages:
+      - '&d%player% brought the party!'
+  pirate:
+    name: 'Pirate'
+    tier: 'Tier 2'
+    material: OAK_BOAT
+    messages:
+      - '&6Ahoy! &e%player% docked at the server!'
+  dragon:
+    name: 'Dragon'
+    tier: 'Tier 3'
+    material: DRAGON_HEAD
+    messages:
+      - '&5%player% descended from the skies!'
+  miner:
+    name: 'Miner'
+    tier: 'Tier 1'
+    material: IRON_PICKAXE
+    messages:
+      - '&7%player% dug their way into the server!'

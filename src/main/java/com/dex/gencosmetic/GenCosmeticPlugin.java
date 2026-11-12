@@ -1,0 +1,156 @@
+package com.dex.gencosmetic;
+
+import com.dex.gencore.api.GenMenuApi;
+import com.dex.gencore.config.Cfg;
+import com.dex.gencore.util.Text;
+import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.logging.Level;
+
+/**
+ * GenPvP cosmetics, drawn inside GenCore's main menu (Cosmetics group): Tags, Rank Color, Kill Messages (+ colours),
+ * Glow, Join Messages. Bought with Xu, kept forever. GenColor adds the Chat / Nickname Colors &amp; Badges tab.
+ */
+public final class GenCosmeticPlugin extends JavaPlugin {
+
+    private static final List<String> TABS = List.of("tags", "rank-color", "kill-messages", "glow", "join-messages");
+
+    private volatile Cfg data;
+    private volatile Cfg menu;
+    private volatile Cfg messages;
+    private Cosmetics cosmetics;
+    private Object papi;
+
+    @Override
+    public void onEnable() {
+        for (String f : new String[]{"cosmetics.yml", "menu.yml", "messages.yml"}) {
+            if (!new File(getDataFolder(), f).exists()) saveResource(f, false);
+        }
+        reload();
+        cosmetics = new Cosmetics(this);
+        getServer().getPluginManager().registerEvents(cosmetics, this);
+        getServer().getScheduler().runTaskTimer(this, cosmetics::tickGlow, 20L,
+                Math.max(2, data.integer("glow-animation-ticks", 10)));
+        Bukkit.getScheduler().runTask(this, () -> {
+            String group = data.str("menu-group", "cosmetics");
+            for (String t : TABS) {
+                if (menu.section("tabs." + t) != null) GenMenuApi.registerTab(group, new GridTab(this, t));
+            }
+            for (Player p : Bukkit.getOnlinePlayers()) cosmetics.update(p);
+        });
+        if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+            try {
+                PapiHook hook = new PapiHook(this);
+                if (hook.register()) papi = hook;
+            } catch (Throwable t) {
+                getLogger().log(Level.WARNING, "Could not register PlaceholderAPI expansion", t);
+            }
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        try {
+            for (String t : TABS) GenMenuApi.unregisterTab(t);
+        } catch (Throwable ignored) {
+            // GenCore already gone
+        }
+        if (cosmetics != null) cosmetics.clearGlow();
+        if (papi != null) {
+            try {
+                ((PapiHook) papi).unregister();
+            } catch (Throwable ignored) {
+                // gone
+            }
+        }
+    }
+
+    public void reload() {
+        data = Cfg.load(this, "cosmetics.yml");
+        menu = Cfg.load(this, "menu.yml");
+        messages = Cfg.load(this, "messages.yml");
+    }
+
+    public Cfg data() {
+        return data;
+    }
+
+    public Cfg menu() {
+        return menu;
+    }
+
+    public Cosmetics cosmetics() {
+        return cosmetics;
+    }
+
+    public void messages(CommandSender to, String key, Object... ph) {
+        for (String line : messages.list(key)) {
+            if (!line.isEmpty()) to.sendMessage(Text.color(messages.str("prefix", "") + Text.fill(line, ph)));
+        }
+    }
+
+    // ------------------------------------------------------------------ commands
+
+    @Override
+    public boolean onCommand(CommandSender s, Command command, String label, String[] a) {
+        if (command.getName().equalsIgnoreCase("tags")) {
+            if (s instanceof Player p) GenMenuApi.openTab(p, "tags");
+            return true;
+        }
+        if (!s.hasPermission("gencosmetic.admin")) {
+            messages(s, "no-permission");
+            return true;
+        }
+        String sub = a.length == 0 ? "help" : a[0].toLowerCase(Locale.ROOT);
+        switch (sub) {
+            case "reload" -> {
+                reload();
+                for (Player p : Bukkit.getOnlinePlayers()) cosmetics.update(p);
+                messages(s, "reloaded");
+            }
+            case "give", "take" -> {
+                if (a.length < 4) break;
+                OfflinePlayer target = Bukkit.getOfflinePlayerIfCached(a[1]);
+                Cosmetics.Type type = null;
+                for (Cosmetics.Type t : Cosmetics.Type.values()) if (t.key.equalsIgnoreCase(a[2])) type = t;
+                if (target == null || type == null || cosmetics.entry(type, a[3]) == null) {
+                    messages(s, "admin-bad-args");
+                    return true;
+                }
+                if (sub.equals("give")) cosmetics.give(target.getUniqueId(), type, a[3]);
+                else cosmetics.take(target.getUniqueId(), type, a[3]);
+                if (target.getPlayer() != null) cosmetics.update(target.getPlayer());
+                messages(s, "admin-done", "player", a[1], "type", type.key, "id", a[3]);
+                return true;
+            }
+            default -> {
+            }
+        }
+        messages(s, "admin-help");
+        return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender s, Command command, String alias, String[] a) {
+        List<String> out = new ArrayList<>();
+        if (!command.getName().equalsIgnoreCase("gencosmetic") || !s.hasPermission("gencosmetic.admin")) return out;
+        if (a.length == 1) out.addAll(List.of("reload", "give", "take"));
+        else if (a.length == 2) for (Player p : Bukkit.getOnlinePlayers()) out.add(p.getName());
+        else if (a.length == 3) for (Cosmetics.Type t : Cosmetics.Type.values()) out.add(t.key);
+        else if (a.length == 4) {
+            for (Cosmetics.Type t : Cosmetics.Type.values()) if (t.key.equalsIgnoreCase(a[2])) out.addAll(cosmetics.ids(t));
+        }
+        String last = a[a.length - 1].toLowerCase(Locale.ROOT);
+        out.removeIf(x -> !x.toLowerCase(Locale.ROOT).startsWith(last));
+        return out;
+    }
+}

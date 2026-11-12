@@ -1,0 +1,22 @@
+name: GenCosmetic
+version: '${version}'
+main: com.dex.gencosmetic.GenCosmeticPlugin
+api-version: '1.21'
+author: Dex
+description: GenPvP cosmetics - tags, rank colors, kill messages, glow, join messages (inside the GenCore menu)
+depend: [GenCore]
+softdepend: [PlaceholderAPI, GenColor]
+
+commands:
+  tags:
+    description: Open the tags menu
+    usage: /tags
+  gencosmetic:
+    description: GenCosmetic admin
+    usage: /gencosmetic <reload|give|take>
+    aliases: [gcos]
+
+permissions:
+  gencosmetic.admin:
+    description: /gencosmetic
+    default: op

@@ -1,0 +1,304 @@
+package com.dex.gencosmetic;
+
+import com.dex.gencore.api.GenMenuApi;
+import com.dex.gencore.config.Cfg;
+import com.dex.gencore.gui.Icons;
+import com.dex.gencore.menu.MenuTab;
+import com.dex.gencore.util.Numbers;
+import com.dex.gencore.util.Text;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.SkullMeta;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * One cosmetic tab of GenCore's menu, laid out by {@code menu.yml tabs.<id>} (Pika layouts): item slots, page arrows,
+ * footer buttons (info / goldshop / another view / a tab), the category row of the tags tab, and an optional second
+ * view (kill message colours). Pages are kept per viewer and shown in the title.
+ */
+public final class GridTab implements MenuTab {
+
+    private final GenCosmeticPlugin plugin;
+    private final String id;
+    private final Map<UUID, Integer> pages = new HashMap<>();
+    private final Map<UUID, String> category = new HashMap<>();
+    /** Viewers looking at the second view ({@code view2}). */
+    private final Map<UUID, Boolean> second = new HashMap<>();
+
+    public GridTab(GenCosmeticPlugin plugin, String id) {
+        this.plugin = plugin;
+        this.id = id;
+    }
+
+    private Cfg menu() {
+        return plugin.menu();
+    }
+
+    /** tabs.<id> or tabs.<id>.view2 for the second view. */
+    private String base(Player p) {
+        return "tabs." + id + (second.getOrDefault(p.getUniqueId(), false) ? ".view2" : "");
+    }
+
+    private Cosmetics.Type type(Player p) {
+        String t = menu().str(base(p) + ".type", menu().str("tabs." + id + ".type", "tags"));
+        for (Cosmetics.Type x : Cosmetics.Type.values()) if (x.key.equalsIgnoreCase(t)) return x;
+        return Cosmetics.Type.TAGS;
+    }
+
+    @Override
+    public String id() {
+        return id;
+    }
+
+    @Override
+    public void left(Player viewer) {
+        pages.remove(viewer.getUniqueId());
+        category.remove(viewer.getUniqueId());
+        second.remove(viewer.getUniqueId());
+    }
+
+    @Override
+    public ItemStack icon(Player viewer) {
+        return Icons.of(menu(), "tabs." + id + ".icon", Material.NAME_TAG);
+    }
+
+    private List<Integer> slots(Player p) {
+        List<Integer> out = new ArrayList<>();
+        List<String> raw = menu().list(base(p) + ".slots");
+        if (raw.isEmpty()) raw = menu().list("tabs." + id + ".slots");
+        for (String s : raw) {
+            try {
+                out.add(Integer.parseInt(s.trim()));
+            } catch (NumberFormatException ignored) {
+                // skip
+            }
+        }
+        return out;
+    }
+
+    private List<String> entries(Player p) {
+        Cosmetics.Type t = type(p);
+        List<String> all = plugin.cosmetics().ids(t);
+        String cat = category.get(p.getUniqueId());
+        if (t != Cosmetics.Type.TAGS || cat == null) return all;
+        String rarity = menu().str("tabs." + id + ".categories." + cat + ".rarity", "all");
+        if (rarity.equalsIgnoreCase("all")) return all;
+        List<String> out = new ArrayList<>();
+        for (String e : all) {
+            if (rarity.equalsIgnoreCase(plugin.cosmetics().entry(t, e).str("rarity", ""))) out.add(e);
+        }
+        return out;
+    }
+
+    private int pageCount(Player p) {
+        int per = Math.max(1, slots(p).size());
+        return Math.max(1, (entries(p).size() + per - 1) / per);
+    }
+
+    @Override
+    public String title(Player viewer) {
+        String t = menu().str(base(viewer) + ".title", id);
+        int pc = pageCount(viewer);
+        if (pc <= 1 && !menu().bool(base(viewer) + ".always-page", false)) return t;
+        return t + Text.fill(menu().str(base(viewer) + ".page-format", " (Page %page%/%pages%)"),
+                "page", pages.getOrDefault(viewer.getUniqueId(), 0) + 1, "pages", pc);
+    }
+
+    // ------------------------------------------------------------------ drawing
+
+    @Override
+    public void render(Player viewer, int ignored, Pane pane) {
+        UUID u = viewer.getUniqueId();
+        Cosmetics.Type t = type(viewer);
+        if (t == Cosmetics.Type.TAGS) drawCategories(viewer, pane);
+        List<Integer> slots = slots(viewer);
+        List<String> all = entries(viewer);
+        int pc = pageCount(viewer);
+        int page = Math.max(0, Math.min(pages.getOrDefault(u, 0), pc - 1));
+        String sel = plugin.cosmetics().selected(u, t);
+        for (int i = 0; i < slots.size(); i++) {
+            int index = page * slots.size() + i;
+            if (index >= all.size()) break;
+            String e = all.get(index);
+            pane.slot(slots.get(i), item(viewer, t, e, e.equals(sel)), click -> {
+                if (click == ClickType.LEFT) click(viewer, t, e, pane);
+            });
+        }
+        int prev = menu().integer("tabs." + id + ".prev", 48);
+        int next = menu().integer("tabs." + id + ".next", 52);
+        if (page > 0) pane.slot(prev, Icons.of(menu(), "prev", Material.ARROW), click -> {
+            pages.put(u, page - 1);
+            pane.redraw();
+        });
+        if (page + 1 < pc) pane.slot(next, Icons.of(menu(), "next", Material.ARROW), click -> {
+            pages.put(u, page + 1);
+            pane.redraw();
+        });
+        Cfg footer = menu().section(base(viewer) + ".footer");
+        if (footer == null) footer = menu().section("tabs." + id + ".footer");
+        if (footer != null) {
+            for (String key : footer.keys()) {
+                int slot;
+                try {
+                    slot = Integer.parseInt(key.trim());
+                } catch (NumberFormatException ex) {
+                    continue;
+                }
+                Cfg b = footer.section(key);
+                if (b == null) continue;
+                String action = b.str("action", "");
+                ItemStack icon = Icons.of(Icons.material(b.str("material", "BOOK"), Material.BOOK), b.str("name", ""), b.list("lore"));
+                pane.slot(slot, icon, click -> action(viewer, action, pane));
+            }
+        }
+    }
+
+    private void action(Player p, String action, Pane pane) {
+        UUID u = p.getUniqueId();
+        if (action.equals("goldshop")) pane.openTab(menu().str("goldshop-tab", "xushop:ranks"));
+        else if (action.equals("view2")) {
+            second.put(u, true);
+            pages.put(u, 0);
+            pane.redraw();
+        } else if (action.equals("view1")) {
+            second.remove(u);
+            pages.put(u, 0);
+            pane.redraw();
+        } else if (action.startsWith("tab:")) pane.openTab(action.substring(4));
+        else if (action.startsWith("command:")) {
+            p.closeInventory();
+            Bukkit.dispatchCommand(p, action.substring(8));
+        }
+    }
+
+    private void drawCategories(Player p, Pane pane) {
+        Cfg cats = menu().section("tabs." + id + ".categories");
+        if (cats == null) return;
+        UUID u = p.getUniqueId();
+        String current = category.getOrDefault(u, cats.keys().isEmpty() ? null : cats.keys().get(0));
+        ItemStack gray = Icons.filler(Icons.material(menu().str("tabs." + id + ".marker", "GRAY_STAINED_GLASS_PANE"),
+                Material.GRAY_STAINED_GLASS_PANE));
+        ItemStack lit = Icons.filler(Icons.material(menu().str("tabs." + id + ".marker-selected",
+                "LIGHT_GRAY_STAINED_GLASS_PANE"), Material.LIGHT_GRAY_STAINED_GLASS_PANE));
+        for (int s = 11; s <= 17; s++) pane.slot(s, gray, null);
+        Cosmetics.Type t = Cosmetics.Type.TAGS;
+        for (String key : cats.keys()) {
+            Cfg c = cats.section(key);
+            if (c == null) continue;
+            String rarity = c.str("rarity", "all");
+            List<String> ids = new ArrayList<>();
+            for (String e : plugin.cosmetics().ids(t)) {
+                if (rarity.equalsIgnoreCase("all") || rarity.equalsIgnoreCase(plugin.cosmetics().entry(t, e).str("rarity", ""))) ids.add(e);
+            }
+            int slot = c.integer("slot", 2);
+            if (key.equals(current)) pane.slot(slot + 9, lit, null);
+            pane.slot(slot, Icons.of(cats, key, Material.WHITE_CONCRETE, "owned", plugin.cosmetics().owned(p, t, ids),
+                    "total", ids.size()), click -> {
+                category.put(u, key);
+                pages.put(u, 0);
+                pane.redraw();
+            });
+        }
+    }
+
+    private ItemStack item(Player p, Cosmetics.Type t, String e, boolean selected) {
+        Cfg c = plugin.cosmetics().entry(t, e);
+        boolean owned = plugin.cosmetics().owns(p, t, e);
+        long price = plugin.cosmetics().price(t, e);
+        String color = c.str("color", "");
+        Object[] ph = {"name", c.str("name", e), "display", c.str("display", c.str("name", e)), "price",
+                Numbers.grouped(Math.max(0, price)), "color", color.startsWith("&") ? color : "", "player", p.getName(),
+                "rank", rank(p), "tier", c.str("tier", "")};
+        String b = base(p) + ".item";
+        List<String> lore = new ArrayList<>();
+        for (String line : menu().list(b + ".lore")) {
+            if (line.trim().equals("%messages%")) {
+                for (String m : c.list("messages")) lore.add(messageLine(t, m, p));
+            } else if (line.trim().equals("%lore%")) {
+                lore.addAll(Text.fill(c.list("lore"), ph));
+            } else {
+                lore.add(Text.fill(line, ph));
+            }
+        }
+        String state = selected ? "selected" : owned ? "owned" : price > 0 ? "buy" : "locked";
+        lore.addAll(Text.fill(menu().list(b + ".state-" + state), ph));
+        // owned: entry material-owned > menu material-owned > entry material > menu material
+        String mat = c.str("material", menu().str(b + ".material", "PAPER"));
+        if (owned) mat = c.str("material-owned", menu().str(b + ".material-owned", mat));
+        Material m = Icons.material(mat, Material.PAPER);
+        ItemStack icon = Icons.of(m, Text.fill(menu().str(b + ".name", "%name%"), ph), lore);
+        if (m == Material.PLAYER_HEAD && icon.getItemMeta() instanceof SkullMeta sm) {
+            sm.setOwningPlayer(p);
+            icon.setItemMeta(sm);
+        }
+        if (selected) {
+            ItemMeta meta = icon.getItemMeta();
+            meta.setEnchantmentGlintOverride(true);
+            icon.setItemMeta(meta);
+        }
+        return icon;
+    }
+
+    private String messageLine(Cosmetics.Type t, String m, Player p) {
+        if (t == Cosmetics.Type.JOIN_MESSAGES) return Text.fill(m, "player", p.getName());
+        return plugin.cosmetics().render(m, menu().str("preview-victim", "Player"), p.getName(),
+                plugin.data().str("kill-colors-default", "&f"));
+    }
+
+    /** The rank prefix without colours ({@code rank-placeholder}), for the rank colour preview. */
+    private String rank(Player p) {
+        String ph = plugin.data().str("rank-placeholder", "%luckperms_prefix%");
+        if (!Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")) return "Rank";
+        try {
+            String v = me.clip.placeholderapi.PlaceholderAPI.setPlaceholders(p, ph);
+            v = Text.plain(v).replace("[", "").replace("]", "").trim();
+            return v.isEmpty() || v.equals(ph) ? "Rank" : v;
+        } catch (Throwable ex) {
+            return "Rank";
+        }
+    }
+
+    private void click(Player p, Cosmetics.Type t, String e, Pane pane) {
+        Cosmetics cos = plugin.cosmetics();
+        Cfg c = cos.entry(t, e);
+        if (c == null) return;
+        if (e.equals(cos.selected(p.getUniqueId(), t))) {
+            cos.select(p, t, null);
+            plugin.messages(p, "cleared");
+            pane.redraw();
+            return;
+        }
+        if (cos.owns(p, t, e)) {
+            cos.select(p, t, e);
+            plugin.messages(p, "selected", "name", c.str("display", c.str("name", e)));
+            pane.redraw();
+            return;
+        }
+        long price = cos.price(t, e);
+        if (price <= 0) {
+            plugin.messages(p, "locked");
+            return;
+        }
+        pane.confirm("buy", c.str("display", c.str("name", e)), "&e" + Numbers.grouped(price) + " Xu", () -> {
+            if (!GenMenuApi.takeXu(p, price)) return;
+            cos.give(p.getUniqueId(), t, e);
+            cos.select(p, t, e);
+            plugin.messages(p, "bought", "name", c.str("display", c.str("name", e)), "price", Numbers.grouped(price));
+        });
+    }
+
+    @SuppressWarnings("unused")
+    private static String lower(String s) {
+        return s.toLowerCase(Locale.ROOT);
+    }
+}

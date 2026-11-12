@@ -1,0 +1,215 @@
+package com.dex.gencosmetic;
+
+import com.dex.gencore.api.GenMenuApi;
+import com.dex.gencore.config.Cfg;
+import com.dex.gencore.util.Text;
+import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.scoreboard.Scoreboard;
+import org.bukkit.scoreboard.Team;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
+
+/**
+ * The cosmetics of {@code cosmetics.yml}: ownership (free, bought with Xu, or permission {@code permission}),
+ * selection (one per type) kept in GenCore's lifetime profile ({@code cos.<type>.<id>}, {@code cos-sel.<type>} - the
+ * same keys GenCore 0.3.0 used, so old data stays), and their effects: kill messages (+ colour), join messages, glow
+ * (static or animated). Tags and rank colours are shown through placeholders.
+ */
+public final class Cosmetics implements Listener {
+
+    public enum Type {
+        TAGS("tags"), RANK_COLORS("rank-colors"), KILL_MESSAGES("kill-messages"), KILL_COLORS("kill-colors"),
+        GLOW("glow"), JOIN_MESSAGES("join-messages");
+
+        public final String key;
+
+        Type(String key) {
+            this.key = key;
+        }
+    }
+
+    private final GenCosmeticPlugin plugin;
+    /** Placeholder values, read from any thread. */
+    private final ConcurrentHashMap<UUID, String> tagShown = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<UUID, String> rankColorShown = new ConcurrentHashMap<>();
+    private int glowTick;
+
+    public Cosmetics(GenCosmeticPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    private Cfg cfg() {
+        return plugin.data();
+    }
+
+    public Cfg entry(Type t, String id) {
+        return cfg().section(t.key + "." + id);
+    }
+
+    public List<String> ids(Type t) {
+        return cfg().keys(t.key);
+    }
+
+    public long price(Type t, String id) {
+        Cfg e = entry(t, id);
+        return e == null ? -1 : e.longValue("price", cfg().longValue("default-price." + t.key, 0));
+    }
+
+    public boolean owns(Player p, Type t, String id) {
+        Cfg e = entry(t, id);
+        if (e == null) return false;
+        if (p.hasPermission("gencosmetic.admin")) return true;
+        String perm = e.str("permission", "");
+        if (!perm.isBlank() && p.hasPermission(perm)) return true;
+        if (p.hasPermission("gencosmetic." + t.key + "." + id)) return true;
+        if (GenMenuApi.profile(p.getUniqueId(), "cos." + t.key + "." + id) != null) return true;
+        return price(t, id) == 0;
+    }
+
+    public void give(UUID p, Type t, String id) {
+        GenMenuApi.profile(p, "cos." + t.key + "." + id, 1);
+    }
+
+    public void take(UUID p, Type t, String id) {
+        GenMenuApi.profile(p, "cos." + t.key + "." + id, null);
+    }
+
+    public String selected(UUID p, Type t) {
+        String id = GenMenuApi.profile(p, "cos-sel." + t.key);
+        return id == null || entry(t, id) == null ? null : id;
+    }
+
+    public void select(Player p, Type t, String id) {
+        GenMenuApi.profile(p.getUniqueId(), "cos-sel." + t.key, id);
+        update(p);
+    }
+
+    public int owned(Player p, Type t, List<String> ids) {
+        int n = 0;
+        for (String id : ids) if (owns(p, t, id)) n++;
+        return n;
+    }
+
+    // ------------------------------------------------------------------ placeholders
+
+    /** Recomputes the placeholder values and the glow (main thread). */
+    public void update(Player p) {
+        UUID u = p.getUniqueId();
+        String tag = selected(u, Type.TAGS);
+        if (tag != null && owns(p, Type.TAGS, tag)) {
+            tagShown.put(u, Text.fill(cfg().str("tag-format", "%tag% "), "tag", entry(Type.TAGS, tag).str("display", tag)));
+        } else {
+            tagShown.remove(u);
+        }
+        String rc = selected(u, Type.RANK_COLORS);
+        if (rc != null && owns(p, Type.RANK_COLORS, rc)) rankColorShown.put(u, entry(Type.RANK_COLORS, rc).str("color", "&f"));
+        else rankColorShown.remove(u);
+        applyGlow(p);
+    }
+
+    public String tag(UUID p) {
+        return tagShown.getOrDefault(p, "");
+    }
+
+    /** The chosen rank colour code, "" when none. */
+    public String rankColor(UUID p) {
+        return rankColorShown.getOrDefault(p, "");
+    }
+
+    // ------------------------------------------------------------------ effects
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onDeath(PlayerDeathEvent event) {
+        Player victim = event.getEntity();
+        Player killer = victim.getKiller();
+        if (killer == null || killer.equals(victim)) return;
+        String style = selected(killer.getUniqueId(), Type.KILL_MESSAGES);
+        if (style == null || !owns(killer, Type.KILL_MESSAGES, style)) return;
+        List<String> lines = entry(Type.KILL_MESSAGES, style).list("messages");
+        if (lines.isEmpty()) return;
+        String nameColor = cfg().str("kill-colors-default", "&f");
+        String cid = selected(killer.getUniqueId(), Type.KILL_COLORS);
+        if (cid != null && owns(killer, Type.KILL_COLORS, cid)) nameColor = entry(Type.KILL_COLORS, cid).str("color", nameColor);
+        String line = lines.get(ThreadLocalRandom.current().nextInt(lines.size()));
+        event.deathMessage(Text.color(render(line, victim.getName(), killer.getName(), nameColor)));
+    }
+
+    /** "%victim% got microwaved by %killer%": names in the kill colour, the rest in {@code kill-text-color}. */
+    public String render(String line, String victim, String killer, String nameColor) {
+        String text = cfg().str("kill-text-color", "&f");
+        return text + line.replace("%victim%", nameColor + victim + text).replace("%killer%", nameColor + killer + text);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onJoin(PlayerJoinEvent event) {
+        Player p = event.getPlayer();
+        update(p);
+        String id = selected(p.getUniqueId(), Type.JOIN_MESSAGES);
+        if (id == null || !owns(p, Type.JOIN_MESSAGES, id)) return;
+        List<String> lines = entry(Type.JOIN_MESSAGES, id).list("messages");
+        if (lines.isEmpty()) return;
+        event.joinMessage(Text.color(Text.fill(lines.get(ThreadLocalRandom.current().nextInt(lines.size())),
+                "player", p.getName())));
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        tagShown.remove(event.getPlayer().getUniqueId());
+        rankColorShown.remove(event.getPlayer().getUniqueId());
+    }
+
+    /** Animated glows change colour every {@code glow-animation-ticks}. */
+    public void tickGlow() {
+        glowTick++;
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            String id = selected(p.getUniqueId(), Type.GLOW);
+            if (id != null && entry(Type.GLOW, id).list("colors").size() > 1) applyGlow(p);
+        }
+    }
+
+    /** Glow: a team of the main scoreboard per colour (TAB / nametag plugins may override the team colour). */
+    public void applyGlow(Player p) {
+        Scoreboard board = Bukkit.getScoreboardManager().getMainScoreboard();
+        for (Team t : board.getTeams()) {
+            if (t.getName().startsWith("gcglow_") && t.hasEntry(p.getName())) t.removeEntry(p.getName());
+        }
+        String id = selected(p.getUniqueId(), Type.GLOW);
+        if (id == null || !owns(p, Type.GLOW, id)) {
+            p.setGlowing(false);
+            return;
+        }
+        Cfg e = entry(Type.GLOW, id);
+        List<String> colors = new ArrayList<>(e.list("colors"));
+        if (colors.isEmpty()) colors.add(e.str("color", "white"));
+        String c = colors.get(glowTick % colors.size());
+        NamedTextColor colour = NamedTextColor.NAMES.value(c.toLowerCase(Locale.ROOT));
+        if (colour == null) colour = NamedTextColor.WHITE;
+        String name = "gcglow_" + colour;
+        Team team = board.getTeam(name);
+        if (team == null) {
+            team = board.registerNewTeam(name);
+            team.color(colour);
+        }
+        team.addEntry(p.getName());
+        p.setGlowing(true);
+    }
+
+    public void clearGlow() {
+        Scoreboard board = Bukkit.getScoreboardManager().getMainScoreboard();
+        for (Team t : new ArrayList<>(board.getTeams())) if (t.getName().startsWith("gcglow_")) t.unregister();
+        for (Player p : Bukkit.getOnlinePlayers()) p.setGlowing(false);
+    }
+}
