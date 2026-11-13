@@ -46,6 +46,8 @@ public final class Cosmetics implements Listener {
     private final ConcurrentHashMap<UUID, String> tagShown = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<UUID, String> rankColorShown = new ConcurrentHashMap<>();
     private int glowTick;
+    /** player -> legacy code of the glow colour shown now ({@code %gencosmetic_glowcolor%}), any thread. */
+    private final java.util.Map<UUID, String> glowCode = new java.util.concurrent.ConcurrentHashMap<>();
 
     public Cosmetics(GenCosmeticPlugin plugin) {
         this.plugin = plugin;
@@ -168,7 +170,22 @@ public final class Cosmetics implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         tagShown.remove(event.getPlayer().getUniqueId());
+        glowCode.remove(event.getPlayer().getUniqueId());
         rankColorShown.remove(event.getPlayer().getUniqueId());
+    }
+
+    /** The glowing flag can be lost on respawn / world change: set again a tick later. */
+    @EventHandler
+    public void onRespawn(org.bukkit.event.player.PlayerRespawnEvent event) {
+        Player p = event.getPlayer();
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (p.isOnline()) applyGlow(p);
+        });
+    }
+
+    @EventHandler
+    public void onWorld(org.bukkit.event.player.PlayerChangedWorldEvent event) {
+        applyGlow(event.getPlayer());
     }
 
     /** Animated glows change colour every {@code glow-animation-ticks}. */
@@ -180,7 +197,35 @@ public final class Cosmetics implements Listener {
         }
     }
 
-    /** Glow: a team of the main scoreboard per colour (TAB / nametag plugins may override the team colour). */
+    /** The glow colour as a legacy code ({@code &c}), "" without glow: put at the end of TAB's tagprefix. */
+    public String glowColor(UUID p) {
+        return glowCode.getOrDefault(p, "");
+    }
+
+    /**
+     * Whether GenCosmetic puts players in its own scoreboard teams for the glow colour. The glow colour is the
+     * colour of the player's team on the client; TAB (scoreboard-teams) puts everyone in its own team coloured
+     * like the rank, which wins over these teams - the glow then showed the rank colour (overlord = purple).
+     * {@code glow-teams: auto} = only without TAB; with TAB the colour comes from %gencosmetic_glowcolor%
+     * at the end of TAB's tagprefix.
+     */
+    private boolean ownTeams() {
+        String mode = cfg().str("glow-teams", "auto").toLowerCase(Locale.ROOT);
+        if (mode.equals("true")) return true;
+        if (mode.equals("false")) return false;
+        return !Bukkit.getPluginManager().isPluginEnabled("TAB");
+    }
+
+    private static String legacy(NamedTextColor c) {
+        String[] names = {"black", "dark_blue", "dark_green", "dark_aqua", "dark_red", "dark_purple", "gold", "gray",
+                "dark_gray", "blue", "green", "aqua", "red", "light_purple", "yellow", "white"};
+        String codes = "0123456789abcdef";
+        String n = NamedTextColor.NAMES.key(c);
+        for (int i = 0; i < names.length; i++) if (names[i].equals(n)) return "&" + codes.charAt(i);
+        return "&f";
+    }
+
+    /** Glow: the player glows; the colour = their team colour (own team, or TAB's team via the placeholder). */
     public void applyGlow(Player p) {
         Scoreboard board = Bukkit.getScoreboardManager().getMainScoreboard();
         for (Team t : board.getTeams()) {
@@ -188,6 +233,7 @@ public final class Cosmetics implements Listener {
         }
         String id = selected(p.getUniqueId(), Type.GLOW);
         if (id == null || !owns(p, Type.GLOW, id)) {
+            glowCode.remove(p.getUniqueId());
             p.setGlowing(false);
             return;
         }
@@ -197,7 +243,10 @@ public final class Cosmetics implements Listener {
         String c = colors.get(glowTick % colors.size());
         NamedTextColor colour = NamedTextColor.NAMES.value(c.toLowerCase(Locale.ROOT));
         if (colour == null) colour = NamedTextColor.WHITE;
-        String name = "gcglow_" + colour;
+        glowCode.put(p.getUniqueId(), legacy(colour));
+        p.setGlowing(true);
+        if (!ownTeams()) return;
+        String name = "gcglow_" + NamedTextColor.NAMES.key(colour);
         Team team = board.getTeam(name);
         if (team == null) {
             team = board.registerNewTeam(name);

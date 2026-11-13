@@ -44,6 +44,8 @@ public final class PapiHook extends PlaceholderExpansion {
         return switch (params.toLowerCase()) {
             case "tag" -> plugin.cosmetics().tag(player.getUniqueId());
             case "rankcolor" -> plugin.cosmetics().rankColor(player.getUniqueId());
+            // glow colour code (&c...), "" without glow: end of TAB's tagprefix so the TAB team gets this colour
+            case "glowcolor" -> plugin.cosmetics().glowColor(player.getUniqueId());
             case "rank" -> {
                 String ph = plugin.data().str("rank-placeholder", "%luckperms_prefix%");
                 String prefix = player instanceof Player p ? PlaceholderAPI.setPlaceholders(p, ph) : "";
