@@ -22,7 +22,7 @@ import java.util.logging.Level;
  */
 public final class GenCosmeticPlugin extends JavaPlugin {
 
-    private static final List<String> TABS = List.of("tags", "rank-color", "kill-messages", "glow", "join-messages");
+    private static final List<String> TABS = List.of("tags", "kill-messages", "glow", "join-messages");
 
     private volatile Cfg data;
     private volatile Cfg menu;
@@ -66,6 +66,7 @@ public final class GenCosmeticPlugin extends JavaPlugin {
     public void onDisable() {
         try {
             for (String t : TABS) GenMenuApi.unregisterTab(t);
+            GenMenuApi.unregisterTab("rank-color");
             ShopSource.unregister();
         } catch (Throwable ignored) {
             // GenCore already gone
