@@ -17,8 +17,8 @@ kill-colors-default: '&f'
 # Glow động đổi màu mỗi bao nhiêu tick
 glow-animation-ticks: 10
 # Màu glow = màu team scoreboard của người chơi. TAB (scoreboard-teams) đặt mỗi người vào team màu rank nên đè màu
-# glow. auto = có TAB thì không tạo team riêng, màu glow lấy qua %gencosmetic_glowcolor% đặt cuối tagprefix của TAB
-# (groups.yml: tagprefix: '%luckperms-prefix% %gencosmetic_glowcolor%'); không có TAB thì tự tạo team. true / false
+# glow. auto = có TAB thì plugin tự đổi màu team TAB của người đang bật glow qua API của TAB (không cần sửa config
+# TAB), không có TAB thì tự tạo team. true = luôn tạo team riêng, false = không bao giờ.
 glow-teams: auto
 
 default-price:

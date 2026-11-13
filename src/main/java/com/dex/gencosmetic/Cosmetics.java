@@ -48,6 +48,12 @@ public final class Cosmetics implements Listener {
     private int glowTick;
     /** player -> legacy code of the glow colour shown now ({@code %gencosmetic_glowcolor%}), any thread. */
     private final java.util.Map<UUID, String> glowCode = new java.util.concurrent.ConcurrentHashMap<>();
+    private TabGlow tabGlow;
+
+    private TabGlow tabGlow() {
+        if (tabGlow == null) tabGlow = new TabGlow(plugin.getLogger());
+        return tabGlow;
+    }
 
     public Cosmetics(GenCosmeticPlugin plugin) {
         this.plugin = plugin;
@@ -171,6 +177,7 @@ public final class Cosmetics implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         tagShown.remove(event.getPlayer().getUniqueId());
         glowCode.remove(event.getPlayer().getUniqueId());
+        tabGlow().forget(event.getPlayer().getUniqueId());
         rankColorShown.remove(event.getPlayer().getUniqueId());
     }
 
@@ -193,7 +200,8 @@ public final class Cosmetics implements Listener {
         glowTick++;
         for (Player p : Bukkit.getOnlinePlayers()) {
             String id = selected(p.getUniqueId(), Type.GLOW);
-            if (id != null && entry(Type.GLOW, id).list("colors").size() > 1) applyGlow(p);
+            // every glow, not only animated ones: TAB loses the colour after /tab reload, set it again
+            if (id != null) applyGlow(p);
         }
     }
 
@@ -206,8 +214,8 @@ public final class Cosmetics implements Listener {
      * Whether GenCosmetic puts players in its own scoreboard teams for the glow colour. The glow colour is the
      * colour of the player's team on the client; TAB (scoreboard-teams) puts everyone in its own team coloured
      * like the rank, which wins over these teams - the glow then showed the rank colour (overlord = purple).
-     * {@code glow-teams: auto} = only without TAB; with TAB the colour comes from %gencosmetic_glowcolor%
-     * at the end of TAB's tagprefix.
+     * {@code glow-teams: auto} = only without TAB; with TAB the colour goes to TAB's team through its API
+     * ({@link TabGlow}).
      */
     private boolean ownTeams() {
         String mode = cfg().str("glow-teams", "auto").toLowerCase(Locale.ROOT);
@@ -235,6 +243,7 @@ public final class Cosmetics implements Listener {
         if (id == null || !owns(p, Type.GLOW, id)) {
             glowCode.remove(p.getUniqueId());
             p.setGlowing(false);
+            tabGlow().apply(p, null);
             return;
         }
         Cfg e = entry(Type.GLOW, id);
@@ -245,7 +254,10 @@ public final class Cosmetics implements Listener {
         if (colour == null) colour = NamedTextColor.WHITE;
         glowCode.put(p.getUniqueId(), legacy(colour));
         p.setGlowing(true);
-        if (!ownTeams()) return;
+        if (!ownTeams()) {
+            tabGlow().apply(p, legacy(colour));
+            return;
+        }
         String name = "gcglow_" + NamedTextColor.NAMES.key(colour);
         Team team = board.getTeam(name);
         if (team == null) {
@@ -259,6 +271,9 @@ public final class Cosmetics implements Listener {
     public void clearGlow() {
         Scoreboard board = Bukkit.getScoreboardManager().getMainScoreboard();
         for (Team t : new ArrayList<>(board.getTeams())) if (t.getName().startsWith("gcglow_")) t.unregister();
-        for (Player p : Bukkit.getOnlinePlayers()) p.setGlowing(false);
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            p.setGlowing(false);
+            tabGlow().apply(p, null);
+        }
     }
 }
