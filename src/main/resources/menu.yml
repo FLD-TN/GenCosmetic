@@ -422,3 +422,54 @@ tabs:
       state-locked:
         - '&cLOCKED!'
     footer:
+
+# ------------------------------------------------------------------ Goldshop > Cosmetics (Pika "Voucher")
+# %name% %display% %color% %rarity% %tier%. GenCore thêm dòng giá + "Click to purchase".
+goldshop:
+  rarities:
+    common: '&a&lCommon'
+    rare: '&9&lRare'
+    epic: '&5&lEpic'
+    legendary: '&6&lLegendary'
+    seasonal: '&c&lSeasonal'
+    special: '&d&lSpecial'
+  tags:
+    material: NAME_TAG
+    name: '%display% &fTag Voucher'
+    lore:
+      - '&7Tag Voucher'
+      - ''
+      - '&fWant to stand out in style?'
+      - '&fUse this voucher to unlock'
+      - '&fa new tag for your character.'
+      - ''
+      - ' &fPreview: %display%'
+      - ' &fRarity: %rarity%'
+      - ''
+      - '&c&lBe Aware! &fAfter claiming this'
+      - '&fVoucher, you will have access to'
+      - '&fthe tag and you can use it right away!'
+  glow:
+    name: '%color%&l%name% Glow &fGlow Color'
+    lore:
+      - ''
+      - '%color%⬩ &fExpress the color within you with the'
+      - '%color%⬩ &fdullness color of %color%&l%name% Glow Color&f!'
+      - '%color%⬩ &fWhat''s stopping you from becoming more dull?'
+  kill-messages:
+    name: '&a&l%name% Kill Message &fVoucher'
+    lore:
+      - ''
+      - '&fStand out from the crowd with'
+      - '&fthis fancy kill message!'
+      - ''
+      - '&fKill Messages: &a&l%name%'
+  join-messages:
+    name: '&d&l%name% Join Message &fVoucher'
+    lore:
+      - ''
+      - '&fMake an entrance with'
+      - '&fthis fancy join message!'
+      - ''
+      - '&fJoin Message: &d&l%name% &7(%tier%)'
+

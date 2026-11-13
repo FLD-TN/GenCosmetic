@@ -46,6 +46,11 @@ public final class GenCosmeticPlugin extends JavaPlugin {
                 if (menu.section("tabs." + t) != null) GenMenuApi.registerTab(group, new GridTab(this, t));
             }
             for (Player p : Bukkit.getOnlinePlayers()) cosmetics.update(p);
+            try {
+                ShopSource.register(this);
+            } catch (Throwable t) {
+                getLogger().log(Level.WARNING, "Could not add the cosmetics to the Goldshop", t);
+            }
         });
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             try {
@@ -61,6 +66,7 @@ public final class GenCosmeticPlugin extends JavaPlugin {
     public void onDisable() {
         try {
             for (String t : TABS) GenMenuApi.unregisterTab(t);
+            ShopSource.unregister();
         } catch (Throwable ignored) {
             // GenCore already gone
         }
