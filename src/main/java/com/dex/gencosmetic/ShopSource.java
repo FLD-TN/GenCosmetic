@@ -28,11 +28,17 @@ final class ShopSource {
         for (String[] c : CATEGORIES) {
             Cosmetics.Type t = Cosmetics.Type.valueOf(c[1]);
             GenMenuApi.registerShopCategory(c[0], p -> entries(plugin, c[0], t));
+            // same button as the Cosmetics menu tab (item, name, colour)
+            GenMenuApi.registerShopCategoryIcon(c[0], p -> Icons.of(plugin.menu(), "tabs." + c[0] + ".icon",
+                    Material.PAPER));
         }
     }
 
     static void unregister() {
-        for (String[] c : CATEGORIES) GenMenuApi.registerShopCategory(c[0], null);
+        for (String[] c : CATEGORIES) {
+            GenMenuApi.registerShopCategory(c[0], null);
+            GenMenuApi.registerShopCategoryIcon(c[0], null);
+        }
     }
 
     private static List<ShopEntry> entries(GenCosmeticPlugin plugin, String key, Cosmetics.Type t) {
