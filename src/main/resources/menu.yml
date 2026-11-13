@@ -155,6 +155,7 @@ tabs:
       material: NAME_TAG
       material-owned: NAME_TAG
       lore:
+        - '%lore%'
         - ''
       state-selected:
         - '&aSelected!'
@@ -445,6 +446,7 @@ goldshop:
       - ''
       - ' &fPreview: %display%'
       - ' &fRarity: %rarity%'
+      - ' %desc%'
       - ''
       - '&c&lBe Aware! &fAfter claiming this'
       - '&fVoucher, you will have access to'

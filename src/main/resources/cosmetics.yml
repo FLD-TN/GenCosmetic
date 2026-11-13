@@ -26,39 +26,111 @@ default-price:
   join-messages: 55
 
 
+# Tags lấy từ "100 Various Deluxe Tags Config" (Vexal Studios / Pallux), mã màu #RRGGBB đổi sang &#RRGGBB.
+# rarity theo độ cầu kỳ của tag (số màu gradient): <=4 common, 5-6 rare, 7-8 epic, >=9 legendary;
+# 4 mùa = seasonal, Legend / Veteran = special (price -1 = không bán, chỉ phát bằng quyền gencosmetic.tags.<id>).
 # rarity: common / rare / epic / legendary / seasonal / special (danh mục trong menu)
 tags:
-  rookie: { name: 'Rookie', display: '&8<&7Rookie&8>', rarity: common, price: 0 }
-  grinder: { name: 'Grinder', display: '&8<&aGrinder&8>', rarity: common }
-  miner: { name: 'Miner', display: '&8<&8Miner&8>', rarity: common }
-  builder: { name: 'Builder', display: '&8<&eBuilder&8>', rarity: common }
-  farmer: { name: 'Farmer', display: '&8<&2Farmer&8>', rarity: common }
-  noob: { name: 'Noob', display: '&8<&fNoob&8>', rarity: common }
-  gamer: { name: 'Gamer', display: '&8<&bGamer&8>', rarity: common }
-  chill: { name: 'Chill', display: '&8<&3Chill&8>', rarity: common }
-  lucky: { name: 'Lucky', display: '&8<&aLucky&8>', rarity: common }
-  sweaty: { name: 'Sweaty', display: '&8<&6Sweaty&8>', rarity: common }
-  raider: { name: 'Raider', display: '&8<&cRaider&8>', rarity: rare }
-  defender: { name: 'Defender', display: '&8<&9Defender&8>', rarity: rare }
-  hunter: { name: 'Hunter', display: '&8<&2Hunter&8>', rarity: rare }
-  sniper: { name: 'Sniper', display: '&8<&3Sniper&8>', rarity: rare }
-  tank: { name: 'Tank', display: '&8<&7Tank&8>', rarity: rare }
-  rich: { name: 'Rich', display: '&8<&6Rich&8>', rarity: rare }
-  toxic: { name: 'Toxic', display: '&8<&aToxic&8>', rarity: rare }
-  insane: { name: 'Insane', display: '&8<&#7CFC9AInsane&8>', rarity: epic }
-  assassin: { name: 'Assassin', display: '&8<&#FF5555Assassin&8>', rarity: epic }
-  tycoon: { name: 'Tycoon', display: '&8<&#FFD24CTycoon&8>', rarity: epic }
-  reaper: { name: 'Reaper', display: '&8<&#8E44ADReaper&8>', rarity: epic }
-  phantom: { name: 'Phantom', display: '&8<&#B8B8D1Phantom&8>', rarity: epic }
-  warlord: { name: 'Warlord', display: '&8<&#FF4D4DWarlord&8>', rarity: legendary, price: 130 }
-  overlord: { name: 'Overlord', display: '&8<&#00E5FFOverlord&8>', rarity: legendary, price: 130 }
-  winter: { name: 'Winter', display: '&8<&#B8F0FFWinter&8>', rarity: seasonal, price: -1 }
-  spooky: { name: 'Spooky', display: '&8<&#FF9F43Spooky&8>', rarity: seasonal, price: -1 }
-  lunar: { name: 'Lunar', display: '&8<&#FF5555Lunar&8>', rarity: seasonal, price: -1 }
-  summer: { name: 'Summer', display: '&8<&#FFD24CSummer&8>', rarity: seasonal, price: -1 }
-  helper: { name: 'Helper', display: '&8<&#55FFFFHelper&8>', rarity: special, price: -1 }
-  creator: { name: 'Creator', display: '&8<&#FF6EC7Creator&8>', rarity: special, price: -1 }
-  legend: { name: 'Legend', display: '&8<&#FFD24CLegend&8>', rarity: special, price: -1 }
+  nebula: { name: 'Nebula', display: '&7[&#5F0A87&lɴ&#7D268A&lᴇ&#9B428D&lʙ&#B95E8F&lᴜ&#D77A92&lʟ&#F59695&lᴀ&7]', rarity: rare, price: 50, lore: ['&fCosmic dust and gas.'] }
+  solar: { name: 'Solar', display: '&7[&#FFD700&lꜱ&#FFC300&lᴏ&#FFB500&lʟ&#FFAA00&lᴀ&#FF9C00&lʀ&7]', rarity: rare, price: 50, lore: ['&fHarness the power of the sun.'] }
+  lunar: { name: 'Lunar', display: '&7[&#E6E6FA&lʟ&#D8BFD8&lᴜ&#C5B4E0&lɴ&#B2A8E8&lᴀ&#9F9CF0&lʀ&7]', rarity: rare, price: 50, lore: ['&fBathed in moonlight.'] }
+  aether: { name: 'Aether', display: '&7[&#87CEEB&lᴀ&#9ACEEB&lᴇ&#ADCEEB&lᴛ&#C0CEEB&lʜ&#D3CEEB&lᴇ&#E6CEEB&lʀ&7]', rarity: rare, price: 50, lore: ['&fThe essence of the heavens.'] }
+  inferno: { name: 'Inferno', display: '&7[&#FF4500&lɪ&#FF6347&lɴ&#FF7F50&lꜰ&#FFA07A&lᴇ&#FFB38E&lʀ&#FFC6A2&lɴ&#FFD9B6&lᴏ&7]', rarity: epic, price: 85, lore: ['&fA blazing fire within.'] }
+  glacial: { name: 'Glacial', display: '&7[&#00FFFF&lɢ&#1E90FF&lʟ&#4169E1&lᴀ&#6495ED&lᴄ&#87CEFA&lɪ&#ADD8E6&lᴀ&#B0E0E6&lʟ&7]', rarity: epic, price: 85, lore: ['&fColder than ice.'] }
+  flora: { name: 'Flora', display: '&7[&#228B22&lꜰ&#3CB371&lʟ&#66CDAA&lᴏ&#98FB98&lʀ&#ADFF2F&lᴀ&7]', rarity: rare, price: 50, lore: ['&fOne with nature.'] }
+  terra: { name: 'Terra', display: '&7[&#A0522D&lᴛ&#8B4513&lᴇ&#800000&lʀ&#8B0000&lʀ&#A52A2A&lᴀ&7]', rarity: rare, price: 50, lore: ['&fStrength of the earth.'] }
+  volt: { name: 'Volt', display: '&7[&#FFFF00&l⚡ &e&lᴠᴏʟᴛ &#FFFF00&l⚡&7]', rarity: common, price: 30, lore: ['&fShockingly cool.'] }
+  mythic: { name: 'Mythic', display: '&7[&#DAA520&lᴍ&#C5B358&lʏ&#B0C18F&lᴛ&#9BCFC6&lʜ&#86DDFD&lɪ&#72ECFF&lᴄ&7]', rarity: rare, price: 50, lore: ['&fA true legend.'] }
+  legend: { name: 'Legend', display: '&6[&6&lʟᴇɢᴇɴᴅ&6]', rarity: special, price: -1, lore: ['&fStories will be told.'] }
+  divine: { name: 'Divine', display: '&f[&#B4D4FF&lᴅ&#A6C9FF&lɪ&#98BEFF&lᴠ&#8AB3FF&lɪ&#7CA8FF&lɴ&#6E9DFF&lᴇ&f]', rarity: rare, price: 50, lore: ['&fSent from the heavens.'] }
+  shadow: { name: 'Shadow', display: '&8[&#483D8B&lꜱ&#3A3A3A&lʜ&#2C2C2C&lᴀ&#1E1E1E&lᴅ&#101010&lᴏ&#020202&lᴡ&8]', rarity: rare, price: 50, lore: ['&fMaster of stealth.'] }
+  radiant: { name: 'Radiant', display: '&f[&#FFFFA0&lʀ&#FFFFB0&lᴀ&#FFFFC0&lᴅ&#FFFFD0&lɪ&#FFFFE0&lᴀ&#FFFFF0&lɴ&#FFFFFF&lᴛ&f]', rarity: epic, price: 85, lore: ['&fShining brightly.'] }
+  void: { name: 'Void', display: '&7[&#4B0082&lᴠ&#3D006A&lᴏ&#2F0052&lɪ&#21003A&lᴅ&7]', rarity: common, price: 30, lore: ['&fStare into the abyss.'] }
+  celestial: { name: 'Celestial', display: '&b[&#00BFFF&lᴄ&#1E90FF&lᴇ&#4169E1&lʟ&#6495ED&lᴇ&#87CEFA&lꜱ&#ADD8E6&lᴛ&#B0E0E6&lɪ&#C1FFC1&lᴀ&#D4FFD4&lʟ&b]', rarity: legendary, price: 130, lore: ['&fOf the stars.'] }
+  phantom: { name: 'Phantom', display: '&7[&#E6E6FA&lᴘ&#D8BFD8&lʜ&#C5B4E0&lᴀ&#B2A8E8&lɴ&#9F9CF0&lᴛ&#8C8FF8&lᴏ&#7982FF&lᴍ&7]', rarity: epic, price: 85, lore: ['&fNow you see me...'] }
+  aquatic: { name: 'Aquatic', display: '&3[&#00FFFF&lᴀ&#1E90FF&lǫ&#4169E1&lᴜ&#6495ED&lᴀ&#87CEFA&lᴛ&#ADD8E6&lɪ&#B0E0E6&lᴄ&3]', rarity: epic, price: 85, lore: ['&fFrom the depths.'] }
+  toxic: { name: 'Toxic', display: '&a[&#00FF00&lᴛ&#32CD32&lᴏ&#3CB371&lx&#2E8B57&lɪ&#228B22&lᴄ&a]', rarity: rare, price: 50, lore: ['&fHandle with care.'] }
+  blaze: { name: 'Blaze', display: '&c[&#FF4500&lʙ&#FF6347&lʟ&#FF7F50&lᴀ&#FFA07A&lᴢ&#FFB38E&lᴇ&c]', rarity: rare, price: 50, lore: ['&fBurn it all down.'] }
+  zenith: { name: 'Zenith', display: '&d[&#DA70D6&lᴢ&#BA55D3&lᴇ&#9932CC&lɴ&#8A2BE2&lɪ&#800080&lᴛ&#4B0082&lʜ&d]', rarity: rare, price: 50, lore: ['&fAt the very peak.'] }
+  chroma: { name: 'Chroma', display: '&c[&#FF0000&lᴄ&#FF7F00&lʜ&#FFFF00&lʀ&#00FF00&lᴏ&#0000FF&lᴍ&#4B0082&lᴀ&#8B00FF&c]', rarity: epic, price: 85, lore: ['&fA spectrum of color.'] }
+  holo: { name: 'Holo', display: '&b[&#00FFFF&lʜ&#40E0D0&lᴏ&#7FFFD4&lʟ&#AFEEEE&lᴏ&b]', rarity: common, price: 30, lore: ['&fA trick of the light.'] }
+  cyber: { name: 'Cyber', display: '&7[&#00FFFF&lᴄ&#00E5FF&lʏ&#00CCFF&lʙ&#00B2FF&lᴇ&#0099FF&lʀ&7]', rarity: rare, price: 50, lore: ['&fWelcome to the future.'] }
+  glitch: { name: 'Glitch', display: '&k|&5[&#FF00FF&lɢ&#BF00FF&lʟ&#8000FF&lɪ&#4000FF&lᴛ&#0000FF&lᴄ&#0040FF&lʜ&#0080FF&l]&k|', rarity: epic, price: 85, lore: ['&fS-s-system error.'] }
+  arcane: { name: 'Arcane', display: '&5[&#9400D3&lᴀ&#8A2BE2&lʀ&#800080&lᴄ&#4B0082&lᴀ&#483D8B&lɴ&#6A5ACD&lᴇ&5]', rarity: rare, price: 50, lore: ['&fAncient magic.'] }
+  ethereal: { name: 'Ethereal', display: '&e[&#F0E68C&lᴇ&#EEE8AA&lᴛ&#FAFAD2&lʜ&#FFFFF0&lᴇ&#FFFACD&lʀ&#FFEFD5&lᴇ&#FFE4B5&lᴀ&#FFDAB9&lʟ&e]', rarity: epic, price: 85, lore: ['&fDelicate and light.'] }
+  serenity: { name: 'Serenity', display: '&a[&#98FB98&lꜱ&#87CEFA&lᴇ&#ADD8E6&lʀ&#B0E0E6&lᴇ&#F0FFFF&lɴ&#E0FFFF&lɪ&#AFEEEE&lᴛ&#7FFFD4&lʏ&a]', rarity: epic, price: 85, lore: ['&fPeace and quiet.'] }
+  valor: { name: 'Valor', display: '&c[&#B22222&lᴠ&#CD5C5C&lᴀ&#F08080&lʟ&#FA8072&lᴏ&#E9967A&lʀ&c]', rarity: rare, price: 50, lore: ['&fCourage in the face of danger.'] }
+  fury: { name: 'Fury', display: '&4[&#8B0000&lꜰ&#A52A2A&lᴜ&#B22222&lʀ&#DC143C&lʏ&4]', rarity: common, price: 30, lore: ['&fUnleash your rage.'] }
+  royal: { name: 'Royal', display: '&e[&#FFD700&lʀ&#DAA520&lᴏ&#B8860B&lʏ&#ADFF2F&lᴀ&#7FFF00&lʟ&e]', rarity: rare, price: 50, lore: ['&fFit for a king or queen.'] }
+  noble: { name: 'Noble', display: '&6[&#D2691E&lɴ&#CD853F&lᴏ&#F4A460&lʙ&#DEB887&lʟ&#FFE4C4&lᴇ&6]', rarity: rare, price: 50, lore: ['&fA person of high rank.'] }
+  paladin: { name: 'Paladin', display: '&b[&#ADD8E6&lᴘ&#B0E0E6&lᴀ&#F0FFFF&lʟ&#FFFFFF&lᴀ&#F0FFFF&lᴅ&#B0E0E6&lɪ&#ADD8E6&lɴ&b]', rarity: epic, price: 85, lore: ['&fA holy knight.'] }
+  reaper: { name: 'Reaper', display: '&8[&#696969&lʀ&#A9A9A9&lᴇ&#D3D3D3&lᴀ&#F5F5F5&lᴘ&#D3D3D3&lᴇ&#A9A9A9&lʀ&#696969&l]', rarity: epic, price: 85, lore: ['&fYour time has come.'] }
+  sentinel: { name: 'Sentinel', display: '&7[&#C0C0C0&lꜱ&#D3D3D3&lᴇ&#DCDCDC&lɴ&#F5F5F5&lᴛ&#FFFFFF&lɪ&#F5F5F5&lɴ&#DCDCDC&lᴇ&#D3D3D3&lʟ&#C0C0C0&7]', rarity: legendary, price: 130, lore: ['&fThe silent watcher.'] }
+  berserker: { name: 'Berserker', display: '&4[&#FF0000&lʙ&#DC143C&lᴇ&#B22222&lʀ&#8B0000&lꜱ&#800000&lᴇ&#800000&lʀ&#8B0000&lᴋ&#B22222&lᴇ&#DC143C&lʀ&#FF0000&4]', rarity: legendary, price: 130, lore: ['&fConsumed by battle rage.'] }
+  drifter: { name: 'Drifter', display: '&7[&#808080&lᴅ&#A9A9A9&lʀ&#D3D3D3&lɪ&#F5F5F5&lꜰ&#D3D3D3&lᴛ&#A9A9A9&lᴇ&#808080&lʀ&7]', rarity: epic, price: 85, lore: ['&fA wandering soul.'] }
+  explorer: { name: 'Explorer', display: '&a[&#006400&lᴇ&#2E8B57&lx&#3CB371&lᴘ&#556B2F&lʟ&#6B8E23&lᴏ&#808000&lʀ&#9ACD32&lᴇ&#ADFF2F&lʀ&a]', rarity: epic, price: 85, lore: ['&fDiscovering new lands.'] }
+  guardian: { name: 'Guardian', display: '&b[&#000080&lɢ&#0000CD&lᴜ&#0000FF&lᴀ&#1E90FF&lʀ&#4169E1&lᴅ&#6495ED&lɪ&#87CEEB&lᴀ&#ADD8E6&lɴ&b]', rarity: epic, price: 85, lore: ['&fProtector of the realm.'] }
+  hunter: { name: 'Hunter', display: '&2[&#556B2F&lʜ&#6B8E23&lᴜ&#808000&lɴ&#9ACD32&lᴛ&#ADFF2F&lᴇ&#7FFF00&lʀ&2]', rarity: rare, price: 50, lore: ['&fMaster of the hunt.'] }
+  mage: { name: 'Mage', display: '&d[&#800080&lᴍ&#9932CC&lᴀ&#BA55D3&lɢ&#DA70D6&lᴇ&d]', rarity: common, price: 30, lore: ['&fWielder of powerful magic.'] }
+  rogue: { name: 'Rogue', display: '&8[&#2F4F4F&lʀ&#708090&lᴏ&#778899&lɢ&#A9A9A9&lᴜ&#C0C0C0&lᴇ&8]', rarity: rare, price: 50, lore: ['&fA master of deception.'] }
+  summoner: { name: 'Summoner', display: '&5[&#4B0082&lꜱ&#8A2BE2&lᴜ&#9932CC&lᴍ&#BA55D3&lᴍ&#DA70D6&lᴏ&#DB7093&lɴ&#C71585&lᴇ&#FF1493&lʀ&5]', rarity: epic, price: 85, lore: ['&fCalls forth powerful allies.'] }
+  warden: { name: 'Warden', display: '&1[&#00008B&lᴡ&#000080&lᴀ&#191970&lʀ&#4169E1&lᴅ&#6495ED&lᴇ&#87CEEB&lɴ&1]', rarity: rare, price: 50, lore: ['&fKeeper of the prison.'] }
+  wizard: { name: 'Wizard', display: '&9[&#1E90FF&lᴡ&#4169E1&lɪ&#6495ED&lᴢ&#87CEEB&lᴀ&#ADD8E6&lʀ&#B0E0E6&lᴅ&9]', rarity: rare, price: 50, lore: ['&fA wise and powerful spellcaster.'] }
+  champion: { name: 'Champion', display: '&6[&#FFD700&lᴄ&#FFA500&lʜ&#FF8C00&lᴀ&#FF7F50&lᴍ&#FF6347&lᴘ&#FF4500&lɪ&#FF0000&lᴏ&#DC143C&lɴ&6]', rarity: epic, price: 85, lore: ['&fThe people''s hero.'] }
+  elite: { name: 'Elite', display: '&c[&#DC143C&lᴇ&#FF0000&lʟ&#FF4500&lɪ&#FF6347&lᴛ&#FF7F50&lᴇ&c]', rarity: rare, price: 50, lore: ['&fThe best of the best.'] }
+  master: { name: 'Master', display: '&e[&#FFFF00&lᴍ&#FFD700&lᴀ&#FFA500&lꜱ&#FF8C00&lᴛ&#FF7F50&lᴇ&#FF6347&lʀ&e]', rarity: rare, price: 50, lore: ['&fA true expert.'] }
+  grandmaster: { name: 'Grandmaster', display: '&d[&#FF1493&lɢ&#C71585&lʀ&#DB7093&lᴀ&#DA70D6&lɴ&#BA55D3&lᴅ&#9932CC&lᴍ&#8A2BE2&lᴀ&#800080&lꜱ&#4B0082&lᴛ&#483D8B&lᴇ&#6A5ACD&lʀ&d]', rarity: legendary, price: 130, lore: ['&fReached the pinnacle of skill.'] }
+  veteran: { name: 'Veteran', display: '&7[&#808080&lᴠ&#A9A9A9&lᴇ&#696969&lᴛ&#808080&lᴇ&#A9A9A9&lʀ&#696969&lᴀ&#808080&lɴ&7]', rarity: special, price: -1, lore: ['&fBeen here since the beginning.'] }
+  pro: { name: 'Pro', display: '&b[&#00BFFF&lᴘ&#1E90FF&lʀ&#4169E1&lᴏ&b]', rarity: common, price: 30, lore: ['&fA professional player.'] }
+  mvp: { name: 'Mvp', display: '&a[&#00FF00&lᴍ&#32CD32&lᴠ&#3CB371&lᴘ&a]', rarity: common, price: 30, lore: ['&fMost valuable player.'] }
+  ace: { name: 'Ace', display: '&c[&#FF0000&lᴀ&#DC143C&lᴄ&#B22222&lᴇ&c]', rarity: common, price: 30, lore: ['&fThe best in the game.'] }
+  king: { name: 'King', display: '&6[&#FFD700&lᴋ&#DAA520&lɪ&#B8860B&lɴ&#8B4513&lɢ&6]', rarity: common, price: 30, lore: ['&fRuler of the server.'] }
+  queen: { name: 'Queen', display: '&d[&#FFC0CB&lǫ&#FFB6C1&lᴜ&#FF69B4&lᴇ&#FF1493&lᴇ&#DB7093&lɴ&d]', rarity: rare, price: 50, lore: ['&fRuler of the server.'] }
+  jester: { name: 'Jester', display: '&e[&#FFFF00&lᴊ&#ADFF2F&lᴇ&#7FFF00&lꜱ&#32CD32&lᴛ&#00FF00&lᴇ&#3CB371&lʀ&e]', rarity: rare, price: 50, lore: ['&fThe server''s comedian.'] }
+  artist: { name: 'Artist', display: '&b[&#00FFFF&lᴀ&#FF00FF&lʀ&#FFFF00&lᴛ&#00FF00&lɪ&#FF7F00&lꜱ&#FF0000&lᴛ&b]', rarity: rare, price: 50, lore: ['&fA master of creation.'] }
+  builder: { name: 'Builder', display: '&a[&#A0522D&lʙ&#D2691E&lᴜ&#CD853F&lɪ&#F4A460&lʟ&#DEB887&lᴅ&#FFE4C4&lᴇ&#FFF8DC&lʀ&a]', rarity: epic, price: 85, lore: ['&fLoves to build.'] }
+  engineer: { name: 'Engineer', display: '&c[&#A52A2A&lᴇ&#B22222&lɴ&#800000&lɢ&#8B0000&lɪ&#A52A2A&lɴ&#B22222&lᴇ&#800000&lᴇ&#8B0000&lʀ&c]', rarity: epic, price: 85, lore: ['&fA redstone master.'] }
+  farmer: { name: 'Farmer', display: '&e[&#FFFFE0&lꜰ&#F0E68C&lᴀ&#BDB76B&lʀ&#DAA520&lᴍ&#CD853F&lᴇ&#D2691E&lʀ&e]', rarity: rare, price: 50, lore: ['&fLoves to farm.'] }
+  miner: { name: 'Miner', display: '&8[&#696969&lᴍ&#808080&lɪ&#A9A9A9&lɴ&#C0C0C0&lᴇ&#D3D3D3&lʀ&8]', rarity: rare, price: 50, lore: ['&fNever enough diamonds.'] }
+  pvp: { name: 'Pvp', display: '&4[&#FF0000&lᴘ&#DC143C&lᴠ&#B22222&lᴘ&4]', rarity: common, price: 30, lore: ['&fLoves to fight.'] }
+  kawaii: { name: 'Kawaii', display: '&d[&#FFC0CB&lᴋ&#FFB6C1&lᴀ&#FF69B4&lᴡ&#FF1493&lᴀ&#DB7093&lɪ&#C71585&lɪ&d]', rarity: rare, price: 50, lore: ['&fSuper cute!'] }
+  senpai: { name: 'Senpai', display: '&b[&#ADD8E6&lꜱ&#B0E0E6&lᴇ&#87CEEB&lɴ&#87CEFA&lᴘ&#6495ED&lᴀ&#4169E1&lɪ&b]', rarity: rare, price: 50, lore: ['&fNotice me!'] }
+  yandere: { name: 'Yandere', display: '&c[&#DC143C&lʏ&#FF0000&lᴀ&#FF4500&lɴ&#FF6347&lᴅ&#FF7F50&lᴇ&#FFA07A&lʀ&#E9967A&lᴇ&c]', rarity: epic, price: 85, lore: ['&fA little... obsessed.'] }
+  tsundere: { name: 'Tsundere', display: '&d[&#FF1493&lᴛ&#C71585&lꜱ&#DB7093&lᴜ&#DA70D6&lɴ&#BA55D3&lᴅ&#9932CC&lᴇ&#8A2BE2&lʀ&#800080&lᴇ&d]', rarity: epic, price: 85, lore: ['&fIt''s not like I like you or anything!'] }
+  oniichan: { name: 'Onii-chan', display: '&9[&#4169E1&lᴏ&#6495ED&lɴ&#87CEEB&lɪ&#ADD8E6&lɪ&#B0E0E6&l- &#F0F8FF&lᴄ&#ADD8E6&lʜ&#87CEEB&lᴀ&#6495ED&lɴ&#4169E1&l]', rarity: legendary, price: 130, lore: ['&fBig brother.'] }
+  imouto: { name: 'Imouto', display: '&d[&#FF69B4&lɪ&#FF1493&lᴍ&#DB7093&lᴏ&#C71585&lᴜ&#DA70D6&lᴛ&#BA55D3&lᴏ&d]', rarity: rare, price: 50, lore: ['&fLittle sister.'] }
+  ghost: { name: 'Ghost', display: '&f[&#F8F8FF&lɢ&#F5F5F5&lʜ&#DCDCDC&lᴏ&#D3D3D3&lꜱ&#C0C0C0&lᴛ&f]', rarity: rare, price: 50, lore: ['&fBoo!'] }
+  vampire: { name: 'Vampire', display: '&4[&#800000&lᴠ&#8B0000&lᴀ&#A52A2A&lᴍ&#B22222&lᴘ&#DC143C&lɪ&#FF0000&lʀ&#FF4500&lᴇ&4]', rarity: epic, price: 85, lore: ['&fI vant to suck your blood!'] }
+  werewolf: { name: 'Werewolf', display: '&7[&#696969&lᴡ&#808080&lᴇ&#A9A9A9&lʀ&#C0C0C0&lᴇ&#A9A9A9&lᴡ&#808080&lᴏ&#696969&lʟ&#2F4F4F&lꜰ&7]', rarity: epic, price: 85, lore: ['&fAwooo!'] }
+  zombie: { name: 'Zombie', display: '&2[&#006400&lᴢ&#556B2F&lᴏ&#6B8E23&lᴍ&#808000&lʙ&#9ACD32&lɪ&#ADFF2F&lᴇ&2]', rarity: rare, price: 50, lore: ['&fBrains...'] }
+  alien: { name: 'Alien', display: '&a[&#00FF00&lᴀ&#7FFF00&lʟ&#ADFF2F&lɪ&#32CD32&lᴇ&#2E8B57&lɴ&a]', rarity: rare, price: 50, lore: ['&fWe come in peace.'] }
+  robot: { name: 'Robot', display: '&7[&#C0C0C0&lʀ&#A9A9A9&lᴏ&#808080&lʙ&#696969&lᴏ&#808080&lᴛ&7]', rarity: rare, price: 50, lore: ['&fBeep boop.'] }
+  pirate: { name: 'Pirate', display: '&e[&#DAA520&lᴘ&#B8860B&lɪ&#8B4513&lʀ&#A0522D&lᴀ&#CD853F&lᴛ&#D2691E&lᴇ&e]', rarity: rare, price: 50, lore: ['&fArrr!'] }
+  ninja: { name: 'Ninja', display: '&8[&#000000&lɴ&#1C1C1C&lɪ&#363636&lɴ&#505050&lᴊ&#6A6A6A&lᴀ&8]', rarity: rare, price: 50, lore: ['&fSwift and silent.'] }
+  samurai: { name: 'Samurai', display: '&c[&#B22222&lꜱ&#A52A2A&lᴀ&#8B0000&lᴍ&#800000&lᴜ&#8B0000&lʀ&#A52A2A&lᴀ&#B22222&lɪ&c]', rarity: epic, price: 85, lore: ['&fThe way of the warrior.'] }
+  viking: { name: 'Viking', display: '&b[&#4682B4&lᴠ&#5F9EA0&lɪ&#6495ED&lᴋ&#87CEEB&lɪ&#ADD8E6&lɴ&#B0E0E6&lɢ&b]', rarity: rare, price: 50, lore: ['&fTo Valhalla!'] }
+  spartan: { name: 'Spartan', display: '&6[&#B8860B&lꜱ&#CD853F&lᴘ&#D2691E&lᴀ&#DAA520&lʀ&#B8860B&lᴛ&#CD853F&lᴀ&#D2691E&lɴ&6]', rarity: epic, price: 85, lore: ['&fThis is Sparta!'] }
+  gladiator: { name: 'Gladiator', display: '&c[&#CD5C5C&lɢ&#BC8F8F&lʟ&#A0522D&lᴀ&#8B4513&lᴅ&#800000&lɪ&#8B0000&lᴀ&#A52A2A&lᴛ&#B22222&lᴏ&#CD5C5C&lʀ&c]', rarity: legendary, price: 130, lore: ['&fAre you not entertained?'] }
+  dragon: { name: 'Dragon', display: '&4[&#8B0000&lᴅ&#B22222&lʀ&#DC143C&lᴀ&#FF0000&lɢ&#FF4500&lᴏ&#FF6347&lɴ&4]', rarity: rare, price: 50, lore: ['&fA mythical beast.'] }
+  phoenix: { name: 'Phoenix', display: '&6[&#FFA500&lᴘ&#FF8C00&lʜ&#FF7F50&lᴏ&#FF6347&lᴇ&#FF4500&lɴ&#FF0000&lɪ&#DC143C&lx&6]', rarity: epic, price: 85, lore: ['&fRises from the ashes.'] }
+  oceanic: { name: 'Oceanic', display: '&b[&#00BFFF&lᴏ&#1E90FF&lᴄ&#4169E1&lᴇ&#6495ED&lᴀ&#87CEEB&lɴ&#ADD8E6&lɪ&#B0E0E6&lᴄ&b]', rarity: epic, price: 85, lore: ['&fAs deep as the sea.'] }
+  twilight: { name: 'Twilight', display: '&5[&#483D8B&lᴛ&#6A5ACD&lᴡ&#8A2BE2&lɪ&#9932CC&lʟ&#BA55D3&lɪ&#DA70D6&lɢ&#DB7093&lʜ&#C71585&lᴛ&5]', rarity: epic, price: 85, lore: ['&fBetween day and night.'] }
+  sunset: { name: 'Sunset', display: '&6[&#FF8C00&lꜱ&#FFA500&lᴜ&#FFD700&lɴ&#FFFF00&lꜱ&#FFD700&lᴇ&#FFA500&lᴛ&#FF8C00&l]', rarity: epic, price: 85, lore: ['&fA beautiful end to the day.'] }
+  sunrise: { name: 'Sunrise', display: '&e[&#FFFFE0&lꜱ&#FAFAD2&lᴜ&#FFEFD5&lɴ&#FFE4B5&lʀ&#FFDAB9&lɪ&#FFA07A&lꜱ&#FF7F50&lᴇ&e]', rarity: epic, price: 85, lore: ['&fA new day has begun.'] }
+  storm: { name: 'Storm', display: '&7[&#778899&lꜱ&#708090&lᴛ&#2F4F4F&lᴏ&#708090&lʀ&#778899&lᴍ&7]', rarity: rare, price: 50, lore: ['&fThe fury of the sky.'] }
+  winter: { name: 'Winter', display: '&f[&#FFFFFF&lᴡ&#F0F8FF&lɪ&#E6E6FA&lɴ&#D8BFD8&lᴛ&#DDA0DD&lᴇ&#DA70D6&lʀ&f]', rarity: seasonal, price: -1, lore: ['&fThe cold never bothered me anyway.'] }
+  spring: { name: 'Spring', display: '&a[&#98FB98&lꜱ&#ADFF2F&lᴘ&#7FFF00&lʀ&#32CD32&lɪ&#00FF00&lɴ&#3CB371&lɢ&a]', rarity: seasonal, price: -1, lore: ['&fThe world comes alive.'] }
+  summer: { name: 'Summer', display: '&e[&#FFFF00&lꜱ&#FFD700&lᴜ&#FFA500&lᴍ&#FF8C00&lᴍ&#FF7F50&lᴇ&#FF6347&lʀ&e]', rarity: seasonal, price: -1, lore: ['&fFun in the sun.'] }
+  autumn: { name: 'Autumn', display: '&6[&#D2691E&lᴀ&#CD853F&lᴜ&#A0522D&lᴛ&#8B4513&lᴜ&#800000&lᴍ&#8B0000&lɴ&6]', rarity: seasonal, price: -1, lore: ['&fFalling leaves.'] }
+  candy: { name: 'Candy', display: '&d[&#FFC0CB&lᴄ&#FFB6C1&lᴀ&#FF69B4&lɴ&#FF1493&lᴅ&#DB7093&lʏ&d]', rarity: rare, price: 50, lore: ['&fSweet as can be.'] }
+  cookie: { name: 'Cookie', display: '&6[&#D2691E&lᴄ&#CD853F&lᴏ&#A0522D&lᴏ&#8B4513&lᴋ&#800000&lɪ&#8B0000&lᴇ&6]', rarity: rare, price: 50, lore: ['&fGot milk?'] }
+  cupcake: { name: 'Cupcake', display: '&d[&#FFB6C1&lᴄ&#FF69B4&lᴜ&#FF1493&lᴘ&#DB7093&lᴄ&#C71585&lᴀ&#DA70D6&lᴋ&#BA55D3&lᴇ&d]', rarity: epic, price: 85, lore: ['&fA small treat.'] }
+  donut: { name: 'Donut', display: '&e[&#DEB887&lᴅ&#D2B48C&lᴏ&#BC8F8F&lɴ&#F4A460&lᴜ&#CD853F&lᴛ&e]', rarity: rare, price: 50, lore: ['&fMmm... donuts.'] }
+  ice-cream: { name: 'Ice Cream', display: '&f[&#F0FFF0&lɪ&#F5FFFA&lᴄ&#F0FFFF&lᴇ&#E0FFFF&l &#AFEEEE&lᴄ&#7FFFD4&lʀ&#66CDAA&lᴇ&#458B74&lᴀ&#2E8B57&lᴍ&f]', rarity: legendary, price: 130, lore: ['&fI scream for ice cream!'] }
+  pizza: { name: 'Pizza', display: '&6[&#FFD700&lᴘ&#FFA500&lɪ&#FF8C00&lᴢ&#FF7F50&lᴢ&#FF6347&lᴀ&6]', rarity: rare, price: 50, lore: ['&fEveryone loves pizza.'] }
+  sushi: { name: 'Sushi', display: '&c[&#FF4500&lꜱ&#FF6347&lᴜ&#FF7F50&lꜱ&#2E8B57&lʜ&#3CB371&lɪ&c]', rarity: rare, price: 50, lore: ['&fA Japanese delicacy.'] }
+  taco: { name: 'Taco', display: '&6[&#FFA500&lᴛ&#FFD700&lᴀ&#FFFF00&lᴄ&#ADFF2F&lᴏ&6]', rarity: common, price: 30, lore: ['&fIt''s taco Tuesday!'] }
+  comet: { name: 'Comet', display: '&b[&#00FFFF&l☄ COMET&b]', rarity: common, price: 30, lore: ['&fA shooting star.'] }
 
 # color = mã màu thay cho màu prefix rank (%gencosmetic_rank%, %gencosmetic_rankcolor%)
 rank-colors:

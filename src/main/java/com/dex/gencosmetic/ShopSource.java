@@ -49,7 +49,8 @@ final class ShopSource {
             String rarity = e.str("rarity", "").toLowerCase(Locale.ROOT);
             String color = colorOf(e);
             Object[] ph = {"name", name, "display", display, "color", color,
-                    "rarity", menu.str("goldshop.rarities." + rarity, rarity), "tier", e.str("tier", "")};
+                    "rarity", menu.str("goldshop.rarities." + rarity, rarity), "tier", e.str("tier", ""),
+                    "desc", e.list("lore").isEmpty() ? "" : e.list("lore").get(0)};
             String title = Text.fill(menu.str(base + ".name", "%display%"), ph);
             List<String> lore = Text.fill(menu.list(base + ".lore"), ph);
             Material icon = Icons.material(menu.str(base + ".material", e.str("material", "PAPER")), Material.PAPER);
