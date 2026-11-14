@@ -22,6 +22,21 @@ final class TabGlow {
     /** player -> custom prefix we set (to set it again after /tab reload, and not twice). */
     private final Map<UUID, String> applied = new ConcurrentHashMap<>();
     private boolean warned;
+    /** TAB's API objects and methods, looked up once. */
+    private Method getInstance;
+    private Method getPlayer;
+    private Method getNameTagManager;
+    private Method getCustomPrefix;
+    private Method setPrefix;
+    private Method getOriginalRawPrefix;
+
+    private void lookup(Object ntm) throws ReflectiveOperationException {
+        if (setPrefix != null && setPrefix.getDeclaringClass().isInstance(ntm)) return;
+        Class<?> tpClass = Class.forName("me.neznamy.tab.api.TabPlayer");
+        getCustomPrefix = ntm.getClass().getMethod("getCustomPrefix", tpClass);
+        setPrefix = ntm.getClass().getMethod("setPrefix", tpClass, String.class);
+        getOriginalRawPrefix = ntm.getClass().getMethod("getOriginalRawPrefix", tpClass);
+    }
 
     TabGlow(Logger log) {
         this.log = log;
@@ -35,22 +50,26 @@ final class TabGlow {
     void apply(Player p, String code) {
         if (!present()) return;
         try {
-            Class<?> apiClass = Class.forName("me.neznamy.tab.api.TabAPI");
-            Object api = apiClass.getMethod("getInstance").invoke(null);
+            if (getInstance == null) {
+                Class<?> apiClass = Class.forName("me.neznamy.tab.api.TabAPI");
+                getInstance = apiClass.getMethod("getInstance");
+                getPlayer = apiClass.getMethod("getPlayer", UUID.class);
+                getNameTagManager = apiClass.getMethod("getNameTagManager");
+            }
+            Object api = getInstance.invoke(null);
             if (api == null) return;
-            Object tp = apiClass.getMethod("getPlayer", UUID.class).invoke(api, p.getUniqueId());
-            Object ntm = apiClass.getMethod("getNameTagManager").invoke(api);
+            Object tp = getPlayer.invoke(api, p.getUniqueId());
+            Object ntm = getNameTagManager.invoke(api);
             if (tp == null || ntm == null) return;
-            Class<?> tpClass = Class.forName("me.neznamy.tab.api.TabPlayer");
-            Method custom = ntm.getClass().getMethod("getCustomPrefix", tpClass);
-            Method set = ntm.getClass().getMethod("setPrefix", tpClass, String.class);
-            String current = (String) custom.invoke(ntm, tp);
+            lookup(ntm);
+            Method set = setPrefix;
+            String current = (String) getCustomPrefix.invoke(ntm, tp);
             if (code == null) {
                 String mine = applied.remove(p.getUniqueId());
                 if (mine != null && mine.equals(current)) set.invoke(ntm, tp, null);
                 return;
             }
-            String raw = (String) ntm.getClass().getMethod("getOriginalRawPrefix", tpClass).invoke(ntm, tp);
+            String raw = (String) getOriginalRawPrefix.invoke(ntm, tp);
             String want = (raw == null ? "" : raw) + code;
             if (want.equals(current)) {
                 applied.put(p.getUniqueId(), want);
