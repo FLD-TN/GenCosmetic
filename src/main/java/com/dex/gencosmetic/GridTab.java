@@ -190,7 +190,16 @@ public final class GridTab implements MenuTab {
                 Material.GRAY_STAINED_GLASS_PANE));
         ItemStack lit = Icons.filler(Icons.material(menu().str("tabs." + id + ".marker-selected",
                 "LIME_STAINED_GLASS_PANE"), Material.LIME_STAINED_GLASS_PANE));
-        for (int s = 11; s <= 17; s++) pane.slot(s, gray, null);
+        // tabs.<id>.bar-slots of menu.yml (slots of the default frame), default the row under the categories
+        List<String> bar = menu().list("tabs." + id + ".bar-slots");
+        if (bar.isEmpty()) for (int s = 11; s <= 17; s++) pane.slot(s, gray, null);
+        else for (String s : bar) {
+            try {
+                pane.slot(Integer.parseInt(s.trim()), gray, null);
+            } catch (NumberFormatException ignored) {
+                // not a slot
+            }
+        }
         Cosmetics.Type t = Cosmetics.Type.TAGS;
         for (String key : cats.keys()) {
             Cfg c = cats.section(key);
