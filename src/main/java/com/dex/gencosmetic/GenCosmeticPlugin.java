@@ -100,8 +100,11 @@ public final class GenCosmeticPlugin extends JavaPlugin {
     }
 
     public void messages(CommandSender to, String key, Object... ph) {
+        String prefix = messages.str("prefix", "");
+        // the Cosmetic tag of an older jar, untouched: the GenPvP prefix
+        if (prefix.equals("&8(&#FF6EC7Cosmetic&8) ")) prefix = "&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) ";
         for (String line : messages.list(key)) {
-            if (!line.isEmpty()) to.sendMessage(Text.color(messages.str("prefix", "") + Text.fill(line, ph)));
+            if (!line.isEmpty()) to.sendMessage(Text.color(prefix + Text.fill(line, ph)));
         }
     }
 
