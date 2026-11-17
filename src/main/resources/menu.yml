@@ -36,7 +36,7 @@ tabs:
         - '&#FFAA00⬩ &fDanh hiệu từ Thường tới Huyền thoại'
         - '&#FFAA00⬩ &fDanh hiệu theo mùa & đặc biệt'
         - ''
-        - '&#FFD24C▸ &eChuột trái để mở'
+        - '&8[&#7CFC9AChuột trái để mở&8]'
     slots: [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
     prev: 49
     next: 51
@@ -57,7 +57,7 @@ tabs:
           - ''
           - '&7⬩ Đã mở: &a%owned%/%total%'
           - ''
-          - '&#FFD24C▸ &eChuột trái để mở nhóm này'
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       common:
         slot: 3
         rarity: common
@@ -71,7 +71,7 @@ tabs:
           - ''
           - '&#7CFC00⬩ Đã mở: %owned%/%total%'
           - ''
-          - '&#FFD24C▸ &eChuột trái để mở nhóm này'
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       rare:
         slot: 4
         rarity: rare
@@ -85,7 +85,7 @@ tabs:
           - ''
           - '&#4F86FF⬩ Đã mở: %owned%/%total%'
           - ''
-          - '&#FFD24C▸ &eChuột trái để mở nhóm này'
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       epic:
         slot: 5
         rarity: epic
@@ -99,7 +99,7 @@ tabs:
           - ''
           - '&#B57BFF⬩ Đã mở: %owned%/%total%'
           - ''
-          - '&#FFD24C▸ &eChuột trái để mở nhóm này'
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       legendary:
         slot: 6
         rarity: legendary
@@ -113,7 +113,7 @@ tabs:
           - ''
           - '&#FFAA00⬩ Đã mở: %owned%/%total%'
           - ''
-          - '&#FFD24C▸ &eChuột trái để mở nhóm này'
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       seasonal:
         slot: 7
         rarity: seasonal
@@ -131,7 +131,7 @@ tabs:
           - ''
           - '&#FF5555⬩ Đã mở: %owned%/%total%'
           - ''
-          - '&#FFD24C▸ &eChuột trái để mở nhóm này'
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       special:
         slot: 8
         rarity: special
@@ -148,7 +148,7 @@ tabs:
           - ''
           - '&#FF6EC7⬩ Đã mở: %owned%/%total%'
           - ''
-          - '&#FFD24C▸ &eChuột trái để mở nhóm này'
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
     item:
       name: '%display%'
       # chưa sở hữu / đã sở hữu
@@ -160,11 +160,11 @@ tabs:
       state-selected:
         - '&#7CFC9A✔ Đang đeo'
         - ''
-        - '&#FFD24C▸ &eChuột trái để tháo'
+        - '&8[&#FF8A8AChuột trái để tháo&8]'
       state-owned:
         - '&#7CFC9A✔ Đã sở hữu'
         - ''
-        - '&#FFD24C▸ &eChuột trái để đeo'
+        - '&8[&#7CFC9AChuột trái để đeo&8]'
       state-buy:
         - '&#FF6B6B✘ Chưa sở hữu'
         - ''
@@ -173,7 +173,7 @@ tabs:
         - ''
         - '&fGiá: &e%price% Xu'
         - ''
-        - '&#FFD24C▸ &eChuột trái để mua'
+        - '&8[&#7CFC9AChuột trái để mua&8]'
       state-locked:
         - '&#FF6B6B✘ Chưa sở hữu'
         - ''
@@ -209,7 +209,7 @@ tabs:
         - '&#FF5555⬩ &fNhiều kiểu thông báo'
         - '&#FF5555⬩ &fTuỳ chọn màu tên'
         - ''
-        - '&#FFD24C▸ &eChuột trái để mở'
+        - '&8[&#7CFC9AChuột trái để mở&8]'
     slots: [12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
     prev: 49
     next: 51
@@ -223,18 +223,18 @@ tabs:
       state-selected:
         - '&#7CFC9A✔ Đang đeo'
         - ''
-        - '&#FFD24C▸ &eChuột trái để tháo'
+        - '&8[&#FF8A8AChuột trái để tháo&8]'
       state-owned:
         - '&#7CFC9A✔ Đã sở hữu'
         - ''
-        - '&#FFD24C▸ &eChuột trái để đeo'
+        - '&8[&#7CFC9AChuột trái để đeo&8]'
       state-buy:
         - '&fBạn có thể mua'
         - '&fmón trang trí này bằng &eXu&f!'
         - ''
         - '&7⬩ &fGiá: &e%price% Xu'
         - ''
-        - '&#FFD24C▸ &eChuột trái để mua'
+        - '&8[&#7CFC9AChuột trái để mua&8]'
       state-locked:
         - '&#FF6B6B✘ Chưa sở hữu'
     footer:
@@ -248,7 +248,7 @@ tabs:
           - '&fĐổi màu tin hạ gục'
           - '&fđể nổi bật trong chat!'
           - ''
-          - '&#FFD24C▸ &eChuột trái để chọn màu'
+          - '&8[&#7CFC9AChuột trái để chọn màu&8]'
     # Trang phụ: màu tên trong kill message
     view2:
       type: kill-colors
@@ -262,13 +262,13 @@ tabs:
           - ''
         state-selected:
           - '&#7CFC9A✔ Đang đeo'
-          - '&#FFD24C▸ &eChuột trái để tháo'
+          - '&8[&#FF8A8AChuột trái để tháo&8]'
         state-owned:
-          - '&#FFD24C▸ &eChuột trái để đeo'
+          - '&8[&#7CFC9AChuột trái để đeo&8]'
         state-buy:
           - '&7⬩ &fGiá: &e%price% Xu'
           - ''
-          - '&#FFD24C▸ &eChuột trái để mua'
+          - '&8[&#7CFC9AChuột trái để mua&8]'
         state-locked:
           - '&#FF6B6B✘ Chưa sở hữu'
       footer:
@@ -277,7 +277,7 @@ tabs:
           action: view1
           name: '&#FF5555Về tin hạ gục'
           lore:
-            - '&#FFD24C▸ &eChuột trái để quay lại'
+            - '&8[&#7FDBFFChuột trái để quay lại&8]'
 
   # ------------------------------------------------------------------ Glow (ô 36)
   glow:
@@ -296,7 +296,7 @@ tabs:
         - '&#FFD24CGồm có:'
         - '&#FFD24C⬩ &fMàu tĩnh & màu chuyển động'
         - ''
-        - '&#FFD24C▸ &eChuột trái để mở'
+        - '&8[&#7CFC9AChuột trái để mở&8]'
     slots: [12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
     prev: 48
     next: 52
@@ -310,14 +310,14 @@ tabs:
         - ''
       state-selected:
         - '&#7CFC9A✔ Đang đeo'
-        - '&#FFD24C▸ &eChuột trái để tháo'
+        - '&8[&#FF8A8AChuột trái để tháo&8]'
       state-owned:
-        - '&#FFD24C▸ &eChuột trái để đeo'
+        - '&8[&#7CFC9AChuột trái để đeo&8]'
       state-buy:
         - '&#FF6B6B✘ Chưa sở hữu'
         - '&7⬩ &fGiá: &e%price% Xu'
         - ''
-        - '&#FFD24C▸ &eChuột trái để mua'
+        - '&8[&#7CFC9AChuột trái để mua&8]'
       state-locked:
         - '&#FF6B6B✘ Chưa sở hữu'
     footer:
@@ -347,7 +347,7 @@ tabs:
         - '&#FF5555Gồm có:'
         - '&#FF5555⬩ &fThông báo vào server độc đáo'
         - ''
-        - '&#FFD24C▸ &eChuột trái để mở'
+        - '&8[&#7CFC9AChuột trái để mở&8]'
     slots: [12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
     prev: 48
     next: 52
@@ -365,15 +365,15 @@ tabs:
       state-selected:
         - '&#7CFC9A✔ Đang đeo'
         - ''
-        - '&#FFD24C▸ &eChuột trái để tháo'
+        - '&8[&#FF8A8AChuột trái để tháo&8]'
       state-owned:
         - '&#7CFC9A✔ Đã sở hữu'
         - ''
-        - '&#FFD24C▸ &eChuột trái để đeo'
+        - '&8[&#7CFC9AChuột trái để đeo&8]'
       state-buy:
         - '&7⬩ &fGiá: &e%price% Xu'
         - ''
-        - '&#FFD24C▸ &eChuột trái để mua'
+        - '&8[&#7CFC9AChuột trái để mua&8]'
       state-locked:
         - '&#FF6B6B✘ Chưa sở hữu'
     footer:
