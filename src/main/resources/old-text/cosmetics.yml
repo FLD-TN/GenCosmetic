@@ -1,0 +1,510 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+tags:
+  nebula:
+    lore:
+    - '&fCosmic dust and gas.'
+  solar:
+    lore:
+    - '&fHarness the power of the sun.'
+  lunar:
+    lore:
+    - '&fBathed in moonlight.'
+  aether:
+    lore:
+    - '&fThe essence of the heavens.'
+  inferno:
+    lore:
+    - '&fA blazing fire within.'
+  glacial:
+    lore:
+    - '&fColder than ice.'
+  flora:
+    lore:
+    - '&fOne with nature.'
+  terra:
+    lore:
+    - '&fStrength of the earth.'
+  volt:
+    lore:
+    - '&fShockingly cool.'
+  mythic:
+    lore:
+    - '&fA true legend.'
+  legend:
+    lore:
+    - '&fStories will be told.'
+  divine:
+    lore:
+    - '&fSent from the heavens.'
+  shadow:
+    lore:
+    - '&fMaster of stealth.'
+  radiant:
+    lore:
+    - '&fShining brightly.'
+  void:
+    lore:
+    - '&fStare into the abyss.'
+  celestial:
+    lore:
+    - '&fOf the stars.'
+  phantom:
+    lore:
+    - '&fNow you see me...'
+  aquatic:
+    lore:
+    - '&fFrom the depths.'
+  toxic:
+    lore:
+    - '&fHandle with care.'
+  blaze:
+    lore:
+    - '&fBurn it all down.'
+  zenith:
+    lore:
+    - '&fAt the very peak.'
+  chroma:
+    lore:
+    - '&fA spectrum of color.'
+  holo:
+    lore:
+    - '&fA trick of the light.'
+  cyber:
+    lore:
+    - '&fWelcome to the future.'
+  glitch:
+    lore:
+    - '&fS-s-system error.'
+  arcane:
+    lore:
+    - '&fAncient magic.'
+  ethereal:
+    lore:
+    - '&fDelicate and light.'
+  serenity:
+    lore:
+    - '&fPeace and quiet.'
+  valor:
+    lore:
+    - '&fCourage in the face of danger.'
+  fury:
+    lore:
+    - '&fUnleash your rage.'
+  royal:
+    lore:
+    - '&fFit for a king or queen.'
+  noble:
+    lore:
+    - '&fA person of high rank.'
+  paladin:
+    lore:
+    - '&fA holy knight.'
+  reaper:
+    lore:
+    - '&fYour time has come.'
+  sentinel:
+    lore:
+    - '&fThe silent watcher.'
+  berserker:
+    lore:
+    - '&fConsumed by battle rage.'
+  drifter:
+    lore:
+    - '&fA wandering soul.'
+  explorer:
+    lore:
+    - '&fDiscovering new lands.'
+  guardian:
+    lore:
+    - '&fProtector of the realm.'
+  hunter:
+    lore:
+    - '&fMaster of the hunt.'
+  mage:
+    lore:
+    - '&fWielder of powerful magic.'
+  rogue:
+    lore:
+    - '&fA master of deception.'
+  summoner:
+    lore:
+    - '&fCalls forth powerful allies.'
+  warden:
+    lore:
+    - '&fKeeper of the prison.'
+  wizard:
+    lore:
+    - '&fA wise and powerful spellcaster.'
+  champion:
+    lore:
+    - '&fThe people''s hero.'
+  elite:
+    lore:
+    - '&fThe best of the best.'
+  master:
+    lore:
+    - '&fA true expert.'
+  grandmaster:
+    lore:
+    - '&fReached the pinnacle of skill.'
+  veteran:
+    lore:
+    - '&fBeen here since the beginning.'
+  pro:
+    lore:
+    - '&fA professional player.'
+  mvp:
+    lore:
+    - '&fMost valuable player.'
+  ace:
+    lore:
+    - '&fThe best in the game.'
+  king:
+    lore:
+    - '&fRuler of the server.'
+  queen:
+    lore:
+    - '&fRuler of the server.'
+  jester:
+    lore:
+    - '&fThe server''s comedian.'
+  artist:
+    lore:
+    - '&fA master of creation.'
+  builder:
+    lore:
+    - '&fLoves to build.'
+  engineer:
+    lore:
+    - '&fA redstone master.'
+  farmer:
+    lore:
+    - '&fLoves to farm.'
+  miner:
+    lore:
+    - '&fNever enough diamonds.'
+  pvp:
+    lore:
+    - '&fLoves to fight.'
+  kawaii:
+    lore:
+    - '&fSuper cute!'
+  senpai:
+    lore:
+    - '&fNotice me!'
+  yandere:
+    lore:
+    - '&fA little... obsessed.'
+  tsundere:
+    lore:
+    - '&fIt''s not like I like you or anything!'
+  oniichan:
+    lore:
+    - '&fBig brother.'
+  imouto:
+    lore:
+    - '&fLittle sister.'
+  ghost:
+    lore:
+    - '&fBoo!'
+  vampire:
+    lore:
+    - '&fI vant to suck your blood!'
+  werewolf:
+    lore:
+    - '&fAwooo!'
+  zombie:
+    lore:
+    - '&fBrains...'
+  alien:
+    lore:
+    - '&fWe come in peace.'
+  robot:
+    lore:
+    - '&fBeep boop.'
+  pirate:
+    lore:
+    - '&fArrr!'
+  ninja:
+    lore:
+    - '&fSwift and silent.'
+  samurai:
+    lore:
+    - '&fThe way of the warrior.'
+  viking:
+    lore:
+    - '&fTo Valhalla!'
+  spartan:
+    lore:
+    - '&fThis is Sparta!'
+  gladiator:
+    lore:
+    - '&fAre you not entertained?'
+  dragon:
+    lore:
+    - '&fA mythical beast.'
+  phoenix:
+    lore:
+    - '&fRises from the ashes.'
+  oceanic:
+    lore:
+    - '&fAs deep as the sea.'
+  twilight:
+    lore:
+    - '&fBetween day and night.'
+  sunset:
+    lore:
+    - '&fA beautiful end to the day.'
+  sunrise:
+    lore:
+    - '&fA new day has begun.'
+  storm:
+    lore:
+    - '&fThe fury of the sky.'
+  winter:
+    lore:
+    - '&fThe cold never bothered me anyway.'
+  spring:
+    lore:
+    - '&fThe world comes alive.'
+  summer:
+    lore:
+    - '&fFun in the sun.'
+  autumn:
+    lore:
+    - '&fFalling leaves.'
+  candy:
+    lore:
+    - '&fSweet as can be.'
+  cookie:
+    lore:
+    - '&fGot milk?'
+  cupcake:
+    lore:
+    - '&fA small treat.'
+  donut:
+    lore:
+    - '&fMmm... donuts.'
+  ice-cream:
+    lore:
+    - '&fI scream for ice cream!'
+  pizza:
+    lore:
+    - '&fEveryone loves pizza.'
+  sushi:
+    lore:
+    - '&fA Japanese delicacy.'
+  taco:
+    lore:
+    - '&fIt''s taco Tuesday!'
+  comet:
+    lore:
+    - '&fA shooting star.'
+kill-messages:
+  radioactive:
+    messages:
+    - '%victim% glitched out from %killer%''s radiation'
+    - '%victim% got microwaved by %killer%'
+    - '%victim% lost their atoms to %killer%'
+    - '%victim% did not survive the fallout caused by %killer%'
+  meatball:
+    messages:
+    - '%victim% got turned into a meatball by %killer%'
+    - '%victim% was grilled by %killer%'
+  inferno:
+    messages:
+    - '%victim% was turned to ash by %killer%'
+    - '%killer% roasted %victim%'
+  potato:
+    messages:
+    - '%victim% got mashed by %killer%'
+    - '%killer% baked %victim%'
+  feather:
+    messages:
+    - '%victim% was tickled to death by %killer%'
+    - '%killer% sent %victim% flying like a feather'
+  cannon:
+    messages:
+    - '%victim% was blasted out of a cannon by %killer%'
+  bubble:
+    messages:
+    - '%victim% popped like a bubble thanks to %killer%'
+  frost:
+    messages:
+    - '%victim% froze solid against %killer%'
+    - '%victim% was shattered into ice by %killer%'
+    - '%victim% could not escape the cold of %killer%'
+  galaxy:
+    messages:
+    - '%victim% was lost among the stars by %killer%'
+    - '%killer% pulled %victim% into a black hole'
+  blade:
+    messages:
+    - '%victim% was sliced in half by %killer%'
+    - '%killer% put %victim% to the sword'
+  tear:
+    messages:
+    - '%victim% cried their last tear before %killer%'
+  archer:
+    messages:
+    - '%victim% took an arrow from %killer%'
+  shadow:
+    messages:
+    - '%victim% was swallowed by the shadows of %killer%'
+    - '%victim% was consumed by %killer%''s shadow'
+  lightning:
+    messages:
+    - '%victim% was struck down by %killer%'
+  devil:
+    messages:
+    - '%victim% was dragged to hell by %killer%'
+  starfall:
+    messages:
+    - '%victim% was crushed by a falling star from %killer%'
+  redstone:
+    messages:
+    - '%victim% was short-circuited by %killer%'
+  ender:
+    messages:
+    - '%victim% was teleported into the void by %killer%'
+  king:
+    messages:
+    - '%victim% bowed before king %killer%'
+  jungle:
+    messages:
+    - '%victim% got lost in the jungle of %killer%'
+  tnt:
+    messages:
+    - '%victim% was blown up by %killer%'
+  sleepy:
+    messages:
+    - '%victim% was put to sleep by %killer%'
+  spear:
+    messages:
+    - '%victim% was skewered by %killer%'
+  rose:
+    messages:
+    - '%victim% received a deadly rose from %killer%'
+  sunflower:
+    messages:
+    - '%victim% was outshined by %killer%'
+  treasure:
+    messages:
+    - '%victim% was robbed by %killer%'
+  golden:
+    messages:
+    - '%victim% was buried by %killer%'
+  carrot:
+    messages:
+    - '%victim% was eaten like a carrot by %killer%'
+  egg:
+    messages:
+    - '%victim% got egged by %killer%'
+  firework:
+    messages:
+    - '%victim% went out with a bang thanks to %killer%'
+  sand:
+    messages:
+    - '%victim% was buried in sand by %killer%'
+  scholar:
+    messages:
+    - '%victim% was outsmarted by %killer%'
+  paper:
+    messages:
+    - '%victim% was folded like paper by %killer%'
+  cookie:
+    messages:
+    - '%victim% crumbled like a cookie before %killer%'
+  bone:
+    messages:
+    - '%victim% had their bones broken by %killer%'
+  pumpkin:
+    messages:
+    - '%victim% got carved by %killer%'
+kill-colors:
+  white:
+    name: White
+  red:
+    name: Red
+  gold:
+    name: Gold
+  yellow:
+    name: Yellow
+  aqua:
+    name: Aqua
+  blue:
+    name: Blue
+  pink:
+    name: Pink
+  purple:
+    name: Purple
+glow:
+  dark-red:
+    name: Dark Red
+  red:
+    name: Red
+  gold:
+    name: Gold
+  yellow:
+    name: Yellow
+  pink:
+    name: Pink
+  white:
+    name: White
+  dark-green:
+    name: Dark Green
+  purple:
+    name: Purple
+  dark-blue:
+    name: Dark Blue
+  blue:
+    name: Blue
+  aqua:
+    name: Aqua
+  cyan:
+    name: Dark Aqua
+  gray:
+    name: Gray
+  dark-gray:
+    name: Dark Gray
+join-messages:
+  bouncy:
+    tier: Tier 2
+    messages:
+    - '&a%player% bounced into the server!'
+  carry:
+    tier: Tier 3
+    messages:
+    - '&6%player% arrived to carry the team!'
+  adventure:
+    tier: Tier 2
+    messages:
+    - '&b%player% set out on a new adventure!'
+  royal:
+    tier: Tier 3
+    messages:
+    - '&e&lAll hail &6%player%&e!'
+  storm:
+    tier: Tier 2
+    messages:
+    - '&9%player% rolled in with the storm!'
+  ninja:
+    tier: Tier 1
+    messages:
+    - '&8%player% appeared out of nowhere...'
+  party:
+    tier: Tier 1
+    messages:
+    - '&d%player% brought the party!'
+  pirate:
+    tier: Tier 2
+    messages:
+    - '&6Ahoy! &e%player% docked at the server!'
+  dragon:
+    tier: Tier 3
+    messages:
+    - '&5%player% descended from the skies!'
+  miner:
+    tier: Tier 1
+    messages:
+    - '&7%player% dug their way into the server!'

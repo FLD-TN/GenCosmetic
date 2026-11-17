@@ -110,7 +110,7 @@ public final class GridTab implements MenuTab {
         String t = menu().str(base(viewer) + ".title", id);
         int pc = pageCount(viewer);
         if (pc <= 1 && !menu().bool(base(viewer) + ".always-page", false)) return t;
-        return t + Text.fill(menu().str(base(viewer) + ".page-format", " (Page %page%/%pages%)"),
+        return t + Text.fill(menu().str(base(viewer) + ".page-format", " (Trang %page%/%pages%)"),
                 "page", pages.getOrDefault(viewer.getUniqueId(), 0) + 1, "pages", pc);
     }
 
@@ -278,7 +278,7 @@ public final class GridTab implements MenuTab {
 
     private String messageLine(Cosmetics.Type t, String m, Player p) {
         if (t == Cosmetics.Type.JOIN_MESSAGES) return Text.fill(m, "player", p.getName());
-        return plugin.cosmetics().render(m, menu().str("preview-victim", "Player"), p.getName(),
+        return plugin.cosmetics().render(m, menu().str("preview-victim", "Người chơi"), p.getName(),
                 plugin.data().str("kill-colors-default", "&f"));
     }
 

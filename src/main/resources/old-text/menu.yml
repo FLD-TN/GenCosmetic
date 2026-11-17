@@ -1,0 +1,336 @@
+# Chữ mặc định của jar trước (tiếng Anh). Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+preview-victim: Player
+prev:
+  name: '&a◀ Previous Page'
+next:
+  name: '&aNext Page ▶'
+tabs:
+  tags:
+    title: Tags
+    icon:
+      name: '&#FFAA00Tags'
+      lore:
+      - ''
+      - '&fUnlock and equip stylish tags'
+      - '&fthat show after your name.'
+      - ''
+      - '&#FFAA00Features:'
+      - '&#FFAA00⬩ &fCommon to Legendary tags'
+      - '&#FFAA00⬩ &fSeasonal & special tags'
+      - ''
+      - '&#FFD24C▸ &eClick to open tags'
+    categories:
+      all:
+        name: '&fAll Tags'
+        lore:
+        - '&7Tags Category'
+        - ''
+        - '&fA selection of all the tags'
+        - '&favailable in one overview!'
+        - ''
+        - '&7⬩ Unlocked: &a%owned%/%total%'
+        - ''
+        - '&#FFD24C▸ &eClick to open this category'
+      common:
+        name: '&#7CFC00Common Tags'
+        lore:
+        - '&7Tags Category'
+        - ''
+        - '&#7CFC00A selection of all Common Tags'
+        - '&fin one overview!'
+        - ''
+        - '&#7CFC00⬩ Unlocked: %owned%/%total%'
+        - ''
+        - '&#FFD24C▸ &eClick to open this category'
+      rare:
+        name: '&#4F86FFRare Tags'
+        lore:
+        - '&7Tags Category'
+        - ''
+        - '&#4F86FFA selection of all Rare Tags'
+        - '&fin one overview!'
+        - ''
+        - '&#4F86FF⬩ Unlocked: %owned%/%total%'
+        - ''
+        - '&#FFD24C▸ &eClick to open this category'
+      epic:
+        name: '&#B57BFFEpic Tags'
+        lore:
+        - '&7Tags Category'
+        - ''
+        - '&#B57BFFA selection of all Epic Tags'
+        - '&fin one overview!'
+        - ''
+        - '&#B57BFF⬩ Unlocked: %owned%/%total%'
+        - ''
+        - '&#FFD24C▸ &eClick to open this category'
+      legendary:
+        name: '&#FFAA00Legendary Tags'
+        lore:
+        - '&7Tags Category'
+        - ''
+        - '&#FFAA00A selection of all Legendary Tags'
+        - '&fin one overview!'
+        - ''
+        - '&#FFAA00⬩ Unlocked: %owned%/%total%'
+        - ''
+        - '&#FFD24C▸ &eClick to open this category'
+      seasonal:
+        name: '&#FF5555Seasonal Tags'
+        lore:
+        - '&7Tags Category'
+        - ''
+        - '&#FF5555A collection of all Seasonal Tags'
+        - '&fincluding &eHoliday Events &fcontent.'
+        - ''
+        - '&fThese tags can only be obtained'
+        - '&fduring seasonal resets or limited'
+        - '&ftime events - making them exclusive.'
+        - ''
+        - '&#FF5555⬩ Unlocked: %owned%/%total%'
+        - ''
+        - '&#FFD24C▸ &eClick to open this category'
+      special:
+        name: '&#FF6EC7Special Tags'
+        lore:
+        - '&7Tags Category'
+        - ''
+        - '&#FF6EC7A selection of all Special Tags'
+        - '&fgranted to standout community members.'
+        - ''
+        - '&7&oThese tags are exclusive honors'
+        - '&7&ofor community contribution.'
+        - ''
+        - '&#FF6EC7⬩ Unlocked: %owned%/%total%'
+        - ''
+        - '&#FFD24C▸ &eClick to open this category'
+    item:
+      state-selected:
+      - '&aSelected!'
+      - ''
+      - '&#FFD24C▸ &eClick to unselect'
+      state-owned:
+      - '&aYou own this tag.'
+      - ''
+      - '&#FFD24C▸ &eClick to select'
+      state-buy:
+      - '&cYou do not own this tag.'
+      - ''
+      - '&fYou can purchase this'
+      - '&ftag using &eXu&f!'
+      - ''
+      - '&fPrice: &e%price% Xu'
+      - ''
+      - '&#FFD24C▸ &eClick Here to purchase'
+      state-locked:
+      - '&cYou do not own this tag.'
+      - ''
+      - '&7This tag cannot be bought.'
+    footer:
+      50:
+        name: '&#FFD24CTag Information'
+        lore:
+        - ''
+        - '&fTags are cosmetic &#FFD24Csuffixes &fthat'
+        - '&fappear in chat and let you stand out.'
+        - ''
+        - '&fHaving a stylish tag helps you get'
+        - '&#55FFFFnoticed &fand adds unique flair.'
+        - ''
+        - '&fAll tags are &#7CFC9Apermanent &fonce unlocked,'
+        - '&fwhether through the &#FFD24CGoldshop&f,'
+        - '&#55FFFFCrates&f, or limited-time events.'
+  kill-messages:
+    title: Kill Messages
+    icon:
+      name: '&#FF5555Kill Messages'
+      lore:
+      - ''
+      - '&fCustomize the messages shown'
+      - '&fwhen you defeat other players.'
+      - ''
+      - '&#FF5555Features:'
+      - '&#FF5555⬩ &fMultiple message styles'
+      - '&#FF5555⬩ &fCustom name colors'
+      - ''
+      - '&#FFD24C▸ &eClick to open kill messages menu'
+    item:
+      lore:
+      - '&7Kill Message'
+      - ''
+      - '%messages%'
+      - ''
+      state-selected:
+      - '&aSelected!'
+      - ''
+      - '&#FFD24C▸ &eClick to unselect'
+      state-owned:
+      - '&aYou own this cosmetic.'
+      - ''
+      - '&#FFD24C▸ &eClick to select'
+      state-buy:
+      - '&fYou can purchase'
+      - '&fthis cosmetic for &eXu&f!'
+      - ''
+      - '&7⬩ &fPrice: &e%price% Xu'
+      - ''
+      - '&#FFD24C▸ &eClick to purchase'
+      state-locked:
+      - '&cYou do not own this cosmetic.'
+    footer:
+      50:
+        name: '&#FFAA00Kill Message Colors'
+        lore:
+        - '&7Style'
+        - ''
+        - '&fStyle your kill message colors'
+        - '&fto show off in the chat!'
+        - ''
+        - '&#FFD24C▸ &eClick to choose colors'
+    view2:
+      title: Kill Message Colors
+      item:
+        lore:
+        - '&7Kill Message Color'
+        - ''
+        - '&fPreview: %color%Player &fwas slain by %color%%player%'
+        - ''
+        state-selected:
+        - '&aSelected!'
+        - '&#FFD24C▸ &eClick to unselect'
+        state-owned:
+        - '&#FFD24C▸ &eClick to select'
+        state-buy:
+        - '&7⬩ &fPrice: &e%price% Xu'
+        - ''
+        - '&#FFD24C▸ &eClick to purchase'
+        state-locked:
+        - '&cYou do not own this color.'
+      footer:
+        50:
+          name: '&#FF5555Back to Kill Messages'
+          lore:
+          - '&#FFD24C▸ &eClick to go back'
+  glow:
+    title: Select your Glow Color
+    icon:
+      name: '&#FFD24CGlow Color'
+      lore:
+      - ''
+      - '&fChoose a glowing aura color'
+      - '&fthat surrounds your player.'
+      - ''
+      - '&#FFD24CFeatures:'
+      - '&#FFD24C⬩ &fStatic & animated colors'
+      - ''
+      - '&#FFD24C▸ &eClick to open glow menu'
+    item:
+      name: '%gcolor%%name% Glow'
+      lore:
+      - '&7Glow Color'
+      - ''
+      - '&8▪ &7Preview: %gpreview%'
+      - ''
+      state-selected:
+      - '&aSelected!'
+      - '&#FFD24C▸ &eClick to unselect'
+      state-owned:
+      - '&#FFD24C▸ &eClick to select'
+      state-buy:
+      - '&cYou don''t own this color!'
+      - '&7⬩ &fPrice: &e%price% Xu'
+      - ''
+      - '&#FFD24C▸ &eClick to purchase'
+      state-locked:
+      - '&cYou don''t own this color!'
+    footer:
+      50:
+        name: '&#FFD24CGlow Colors Info'
+        lore:
+        - ''
+        - '&fGlow Colors give your name a'
+        - '&fbright glowing effect.'
+        - ''
+        - '&fUnlocked by:'
+        - '&#FFD24C⬩ &fBuying them with Xu'
+        - '&#FFD24C⬩ &fCrates and events'
+  join-messages:
+    title: Join Messages
+    icon:
+      name: '&#FF5555Join Messages'
+      lore:
+      - ''
+      - '&fPick a join message style that'
+      - '&fshows when you connect.'
+      - ''
+      - '&#FF5555Features:'
+      - '&#FF5555⬩ &fUnique join messages'
+      - ''
+      - '&#FFD24C▸ &eClick to open join messages'
+    item:
+      lore:
+      - '&7Join Message'
+      - ''
+      - '&fJoin the server in style with'
+      - '&fthis join message!'
+      - ''
+      - '&fPreview:'
+      - '%messages%'
+      - ''
+      state-selected:
+      - '&aSelected!'
+      - ''
+      - '&#FFD24C▸ &eClick to unselect'
+      state-owned:
+      - '&aYou own this cosmetic.'
+      - ''
+      - '&#FFD24C▸ &eClick to select'
+      state-buy:
+      - '&7⬩ &fPrice: &e%price% Xu'
+      - ''
+      - '&#FFD24C▸ &eClick to purchase'
+      state-locked:
+      - '&cLOCKED!'
+goldshop:
+  rarities:
+    common: '&a&lCommon'
+    rare: '&9&lRare'
+    epic: '&5&lEpic'
+    legendary: '&6&lLegendary'
+    seasonal: '&c&lSeasonal'
+    special: '&d&lSpecial'
+  tags:
+    lore:
+    - '&7Tag Voucher'
+    - ''
+    - '&fWant to stand out in style?'
+    - '&fUse this voucher to unlock'
+    - '&fa new tag for your character.'
+    - ''
+    - ' &fPreview: %display%'
+    - ' &fRarity: %rarity%'
+    - ' %desc%'
+    - ''
+    - '&c&lBe Aware! &fAfter claiming this'
+    - '&fVoucher, you will have access to'
+    - '&fthe tag and you can use it right away!'
+  glow:
+    lore:
+    - ''
+    - '%color%⬩ &fExpress the color within you with the'
+    - '%color%⬩ &fdullness color of %color%&l%name% Glow Color&f!'
+    - '%color%⬩ &fWhat''s stopping you from becoming more dull?'
+  kill-messages:
+    lore:
+    - ''
+    - '&fStand out from the crowd with'
+    - '&fthis fancy kill message!'
+    - ''
+    - '&fKill Messages: &a&l%name%'
+  join-messages:
+    lore:
+    - ''
+    - '&fMake an entrance with'
+    - '&fthis fancy join message!'
+    - ''
+    - '&fJoin Message: &d&l%name% &7(%tier%)'
