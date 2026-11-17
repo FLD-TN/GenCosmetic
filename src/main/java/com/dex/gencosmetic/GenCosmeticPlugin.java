@@ -104,7 +104,7 @@ public final class GenCosmeticPlugin extends JavaPlugin {
         // the Cosmetic tag of an older jar, untouched: the GenPvP prefix
         if (prefix.equals("&8(&#FF6EC7Cosmetic&8) ") || prefix.equals("&8(&#E09A00G&#E6AA1Ce&#ECB938n&#F3C954P&#F9D870v&#FFE88CP&8) ")
                 || prefix.equals("&8(&#E09A00G&#E6AA1CE&#ECB938N&#F3C954P&#F9D870V&#FFE88CP&8) ")
-                || prefix.equals("&8&l(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8&l)&8 ")) prefix = "&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8)&8 ";
+                || prefix.equals("&8&l(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8&l)&8 ") || prefix.equals("&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8)&8 ")) prefix = "&8(&#E09A00&lG&#E6AA1C&le&#ECB938&ln&#F3C954&lP&#F9D870&lv&#FFE88C&lP&8)  ";
         for (String line : messages.list(key)) {
             if (!line.isEmpty()) to.sendMessage(Text.color(prefix + Text.fill(line, ph)));
         }
