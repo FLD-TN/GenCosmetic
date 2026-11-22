@@ -19,6 +19,16 @@ tabs:
       - '&#FFAA00⬩ &fSeasonal & special tags'
       - ''
       - '&#FFD24C▸ &eClick to open tags'
+      lore~2:
+      - ''
+      - '&fMở khoá và đeo danh hiệu'
+      - '&fhiện sau tên của bạn.'
+      - ''
+      - '&#FFAA00Gồm có:'
+      - '&#FFAA00⬩ &fDanh hiệu từ Thường tới Huyền thoại'
+      - '&#FFAA00⬩ &fDanh hiệu theo mùa & đặc biệt'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
     categories:
       all:
         name: '&fAll Tags'
@@ -31,6 +41,15 @@ tabs:
         - '&7⬩ Unlocked: &a%owned%/%total%'
         - ''
         - '&#FFD24C▸ &eClick to open this category'
+        lore~2:
+        - '&7Nhóm danh hiệu'
+        - ''
+        - '&fToàn bộ danh hiệu'
+        - '&ftrong một trang!'
+        - ''
+        - '&7⬩ Đã mở: &a%owned%/%total%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       common:
         name: '&#7CFC00Common Tags'
         lore:
@@ -42,6 +61,15 @@ tabs:
         - '&#7CFC00⬩ Unlocked: %owned%/%total%'
         - ''
         - '&#FFD24C▸ &eClick to open this category'
+        lore~2:
+        - '&7Nhóm danh hiệu'
+        - ''
+        - '&#7CFC00Toàn bộ danh hiệu Thường'
+        - '&ftrong một trang!'
+        - ''
+        - '&#7CFC00⬩ Đã mở: %owned%/%total%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       rare:
         name: '&#4F86FFRare Tags'
         lore:
@@ -53,6 +81,15 @@ tabs:
         - '&#4F86FF⬩ Unlocked: %owned%/%total%'
         - ''
         - '&#FFD24C▸ &eClick to open this category'
+        lore~2:
+        - '&7Nhóm danh hiệu'
+        - ''
+        - '&#4F86FFToàn bộ danh hiệu Hiếm'
+        - '&ftrong một trang!'
+        - ''
+        - '&#4F86FF⬩ Đã mở: %owned%/%total%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       epic:
         name: '&#B57BFFEpic Tags'
         lore:
@@ -64,6 +101,15 @@ tabs:
         - '&#B57BFF⬩ Unlocked: %owned%/%total%'
         - ''
         - '&#FFD24C▸ &eClick to open this category'
+        lore~2:
+        - '&7Nhóm danh hiệu'
+        - ''
+        - '&#B57BFFToàn bộ danh hiệu Sử thi'
+        - '&ftrong một trang!'
+        - ''
+        - '&#B57BFF⬩ Đã mở: %owned%/%total%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       legendary:
         name: '&#FFAA00Legendary Tags'
         lore:
@@ -75,6 +121,15 @@ tabs:
         - '&#FFAA00⬩ Unlocked: %owned%/%total%'
         - ''
         - '&#FFD24C▸ &eClick to open this category'
+        lore~2:
+        - '&7Nhóm danh hiệu'
+        - ''
+        - '&#FFAA00Toàn bộ danh hiệu Huyền thoại'
+        - '&ftrong một trang!'
+        - ''
+        - '&#FFAA00⬩ Đã mở: %owned%/%total%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       seasonal:
         name: '&#FF5555Seasonal Tags'
         lore:
@@ -90,6 +145,19 @@ tabs:
         - '&#FF5555⬩ Unlocked: %owned%/%total%'
         - ''
         - '&#FFD24C▸ &eClick to open this category'
+        lore~2:
+        - '&7Nhóm danh hiệu'
+        - ''
+        - '&#FF5555Toàn bộ danh hiệu theo mùa'
+        - '&fgồm cả đồ &esự kiện lễ hội&f.'
+        - ''
+        - '&fNhững danh hiệu này chỉ có'
+        - '&ftrong lúc reset mùa hoặc'
+        - '&fsự kiện giới hạn, rất hiếm có.'
+        - ''
+        - '&#FF5555⬩ Đã mở: %owned%/%total%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
       special:
         name: '&#FF6EC7Special Tags'
         lore:
@@ -104,6 +172,18 @@ tabs:
         - '&#FF6EC7⬩ Unlocked: %owned%/%total%'
         - ''
         - '&#FFD24C▸ &eClick to open this category'
+        lore~2:
+        - '&7Nhóm danh hiệu'
+        - ''
+        - '&#FF6EC7Toàn bộ danh hiệu đặc biệt'
+        - '&fdành cho thành viên nổi bật của cộng đồng.'
+        - ''
+        - '&7Đây là vinh danh riêng'
+        - '&7cho người đóng góp cho cộng đồng.'
+        - ''
+        - '&#FF6EC7⬩ Đã mở: %owned%/%total%'
+        - ''
+        - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
     item:
       state-selected:
       - '&aSelected!'
@@ -154,6 +234,16 @@ tabs:
       - '&#FF5555⬩ &fCustom name colors'
       - ''
       - '&#FFD24C▸ &eClick to open kill messages menu'
+      lore~2:
+      - ''
+      - '&fĐổi kiểu thông báo hiện ra'
+      - '&fkhi bạn hạ gục người khác.'
+      - ''
+      - '&#FF5555Gồm có:'
+      - '&#FF5555⬩ &fNhiều kiểu thông báo'
+      - '&#FF5555⬩ &fTuỳ chọn màu tên'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
     item:
       lore:
       - '&7Kill Message'
@@ -177,6 +267,13 @@ tabs:
       - '&#FFD24C▸ &eClick to purchase'
       state-locked:
       - '&cYou do not own this cosmetic.'
+      state-buy~2:
+      - '&fBạn có thể mua'
+      - '&fmón trang trí này bằng &eXu&f!'
+      - ''
+      - '&7⬩ &fGiá: &e%price% Xu'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mua&8]'
     footer:
       50:
         name: '&#FFAA00Kill Message Colors'
@@ -206,6 +303,10 @@ tabs:
         - '&#FFD24C▸ &eClick to purchase'
         state-locked:
         - '&cYou do not own this color.'
+        state-buy~2:
+        - '&7⬩ &fGiá: &e%price% Xu'
+        - ''
+        - '&8[&#7CFC9AChuột trái để mua&8]'
       footer:
         50:
           name: '&#FF5555Back to Kill Messages'
@@ -224,6 +325,15 @@ tabs:
       - '&#FFD24C⬩ &fStatic & animated colors'
       - ''
       - '&#FFD24C▸ &eClick to open glow menu'
+      lore~2:
+      - ''
+      - '&fChọn màu hào quang phát sáng'
+      - '&fbao quanh nhân vật của bạn.'
+      - ''
+      - '&#FFD24CGồm có:'
+      - '&#FFD24C⬩ &fMàu tĩnh & màu chuyển động'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
     item:
       name: '%gcolor%%name% Glow'
       lore:
@@ -243,6 +353,11 @@ tabs:
       - '&#FFD24C▸ &eClick to purchase'
       state-locked:
       - '&cYou don''t own this color!'
+      state-buy~2:
+      - '&#FF6B6B✘ Chưa sở hữu'
+      - '&7⬩ &fGiá: &e%price% Xu'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mua&8]'
     footer:
       50:
         name: '&#FFD24CGlow Colors Info'
@@ -254,6 +369,15 @@ tabs:
         - '&fUnlocked by:'
         - '&#FFD24C⬩ &fBuying them with Xu'
         - '&#FFD24C⬩ &fCrates and events'
+      '50':
+        lore:
+        - ''
+        - '&fMàu phát sáng cho nhân vật'
+        - '&fviền sáng nổi bật.'
+        - ''
+        - '&fMở khoá bằng:'
+        - '&#FFD24C⬩ &fMua bằng Xu'
+        - '&#FFD24C⬩ &fCrate và sự kiện'
   join-messages:
     title: Join Messages
     icon:
@@ -267,6 +391,15 @@ tabs:
       - '&#FF5555⬩ &fUnique join messages'
       - ''
       - '&#FFD24C▸ &eClick to open join messages'
+      lore~2:
+      - ''
+      - '&fChọn kiểu thông báo hiện ra'
+      - '&fkhi bạn vào server.'
+      - ''
+      - '&#FF5555Gồm có:'
+      - '&#FF5555⬩ &fThông báo vào server độc đáo'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mở&8]'
     item:
       lore:
       - '&7Join Message'
@@ -291,6 +424,10 @@ tabs:
       - '&#FFD24C▸ &eClick to purchase'
       state-locked:
       - '&cLOCKED!'
+      state-buy~2:
+      - '&7⬩ &fGiá: &e%price% Xu'
+      - ''
+      - '&8[&#7CFC9AChuột trái để mua&8]'
 goldshop:
   rarities:
     common: '&a&lCommon'
@@ -320,6 +457,11 @@ goldshop:
     - '%color%⬩ &fExpress the color within you with the'
     - '%color%⬩ &fdullness color of %color%&l%name% Glow Color&f!'
     - '%color%⬩ &fWhat''s stopping you from becoming more dull?'
+    lore~2:
+    - ''
+    - '%color%⬩ &fThể hiện cá tính của bạn'
+    - '%color%⬩ &fbằng màu phát sáng %color%%name%&f!'
+    - '%color%⬩ &fNổi bật giữa đám đông ngay hôm nay.'
   kill-messages:
     lore:
     - ''
