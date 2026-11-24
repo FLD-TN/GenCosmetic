@@ -508,3 +508,15 @@ join-messages:
     tier: Tier 1
     messages:
     - '&7%player% dug their way into the server!'
+tags.blaze.lore~2:
+  - '&fRaid là đốt sạch, không chừa base nào.'
+tags.sentinel.lore~2:
+  - '&fLặng lẽ canh base, không gì lọt qua mắt.'
+tags.guardian.lore~2:
+  - '&fNgười giữ base, có mặt là bang yên tâm.'
+tags.artist.lore~2:
+  - '&fNghệ sĩ sáng tạo, base nào cũng đẹp.'
+tags.builder.lore~2:
+  - '&fMê xây dựng, base lúc nào cũng hoành tráng.'
+tags.spartan.lore~2:
+  - '&fÍt người nhưng giữ base tới cùng.'

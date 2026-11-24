@@ -54,7 +54,7 @@ tags:
   phantom: { name: 'Phantom', display: '&7[&#E6E6FA&lᴘ&#D8BFD8&lʜ&#C5B4E0&lᴀ&#B2A8E8&lɴ&#9F9CF0&lᴛ&#8C8FF8&lᴏ&#7982FF&lᴍ&7]', rarity: epic, price: 85, lore: ['&fVừa thấy đó đã biến mất, khó bắt khó giết.'] }
   aquatic: { name: 'Aquatic', display: '&3[&#00FFFF&lᴀ&#1E90FF&lǫ&#4169E1&lᴜ&#6495ED&lᴀ&#87CEFA&lᴛ&#ADD8E6&lɪ&#B0E0E6&lᴄ&3]', rarity: epic, price: 85, lore: ['&fDân biển cả, bơi giỏi hơn chạy.'] }
   toxic: { name: 'Toxic', display: '&a[&#00FF00&lᴛ&#32CD32&lᴏ&#3CB371&lx&#2E8B57&lɪ&#228B22&lᴄ&a]', rarity: rare, price: 50, lore: ['&fĐộc miệng, đụng vào là dính hoạ.'] }
-  blaze: { name: 'Blaze', display: '&c[&#FF4500&lʙ&#FF6347&lʟ&#FF7F50&lᴀ&#FFA07A&lᴢ&#FFB38E&lᴇ&c]', rarity: rare, price: 50, lore: ['&fRaid là đốt sạch, không chừa base nào.'] }
+  blaze: { name: 'Blaze', display: '&c[&#FF4500&lʙ&#FF6347&lʟ&#FF7F50&lᴀ&#FFA07A&lᴢ&#FFB38E&lᴇ&c]', rarity: rare, price: 50, lore: ['&fRaid là đốt sạch, không chừa căn cứ nào.'] }
   zenith: { name: 'Zenith', display: '&d[&#DA70D6&lᴢ&#BA55D3&lᴇ&#9932CC&lɴ&#8A2BE2&lɪ&#800080&lᴛ&#4B0082&lʜ&d]', rarity: rare, price: 50, lore: ['&fĐã đứng trên đỉnh, chỉ còn nhìn xuống.'] }
   chroma: { name: 'Chroma', display: '&c[&#FF0000&lᴄ&#FF7F00&lʜ&#FFFF00&lʀ&#00FF00&lᴏ&#0000FF&lᴍ&#4B0082&lᴀ&#8B00FF&c]', rarity: epic, price: 85, lore: ['&fĐủ mọi màu sắc, đủ mọi phong cách.'] }
   holo: { name: 'Holo', display: '&b[&#00FFFF&lʜ&#40E0D0&lᴏ&#7FFFD4&lʟ&#AFEEEE&lᴏ&b]', rarity: common, price: 30, lore: ['&fẢo ảnh khó nắm bắt, thật thật giả giả.'] }
@@ -69,11 +69,11 @@ tags:
   noble: { name: 'Noble', display: '&6[&#D2691E&lɴ&#CD853F&lᴏ&#F4A460&lʙ&#DEB887&lʟ&#FFE4C4&lᴇ&6]', rarity: rare, price: 50, lore: ['&fDòng dõi quý tộc, cư xử có đẳng cấp.'] }
   paladin: { name: 'Paladin', display: '&b[&#ADD8E6&lᴘ&#B0E0E6&lᴀ&#F0FFFF&lʟ&#FFFFFF&lᴀ&#F0FFFF&lᴅ&#B0E0E6&lɪ&#ADD8E6&lɴ&b]', rarity: epic, price: 85, lore: ['&fHiệp sĩ chính nghĩa, luôn bảo vệ đồng đội.'] }
   reaper: { name: 'Reaper', display: '&8[&#696969&lʀ&#A9A9A9&lᴇ&#D3D3D3&lᴀ&#F5F5F5&lᴘ&#D3D3D3&lᴇ&#A9A9A9&lʀ&#696969&l]', rarity: epic, price: 85, lore: ['&fGặp mặt là tới số, kẻ địch nghe tên đã sợ.'] }
-  sentinel: { name: 'Sentinel', display: '&7[&#C0C0C0&lꜱ&#D3D3D3&lᴇ&#DCDCDC&lɴ&#F5F5F5&lᴛ&#FFFFFF&lɪ&#F5F5F5&lɴ&#DCDCDC&lᴇ&#D3D3D3&lʟ&#C0C0C0&7]', rarity: legendary, price: 130, lore: ['&fLặng lẽ canh base, không gì lọt qua mắt.'] }
+  sentinel: { name: 'Sentinel', display: '&7[&#C0C0C0&lꜱ&#D3D3D3&lᴇ&#DCDCDC&lɴ&#F5F5F5&lᴛ&#FFFFFF&lɪ&#F5F5F5&lɴ&#DCDCDC&lᴇ&#D3D3D3&lʟ&#C0C0C0&7]', rarity: legendary, price: 130, lore: ['&fLặng lẽ canh căn cứ, không gì lọt qua mắt.'] }
   berserker: { name: 'Berserker', display: '&4[&#FF0000&lʙ&#DC143C&lᴇ&#B22222&lʀ&#8B0000&lꜱ&#800000&lᴇ&#800000&lʀ&#8B0000&lᴋ&#B22222&lᴇ&#DC143C&lʀ&#FF0000&4]', rarity: legendary, price: 130, lore: ['&fĐánh tới chết, không biết lùi bước.'] }
   drifter: { name: 'Drifter', display: '&7[&#808080&lᴅ&#A9A9A9&lʀ&#D3D3D3&lɪ&#F5F5F5&lꜰ&#D3D3D3&lᴛ&#A9A9A9&lᴇ&#808080&lʀ&7]', rarity: epic, price: 85, lore: ['&fLãng tử phiêu bạt, không ở yên một chỗ.'] }
   explorer: { name: 'Explorer', display: '&a[&#006400&lᴇ&#2E8B57&lx&#3CB371&lᴘ&#556B2F&lʟ&#6B8E23&lᴏ&#808000&lʀ&#9ACD32&lᴇ&#ADFF2F&lʀ&a]', rarity: epic, price: 85, lore: ['&fMê khám phá, góc nào của map cũng từng tới.'] }
-  guardian: { name: 'Guardian', display: '&b[&#000080&lɢ&#0000CD&lᴜ&#0000FF&lᴀ&#1E90FF&lʀ&#4169E1&lᴅ&#6495ED&lɪ&#87CEEB&lᴀ&#ADD8E6&lɴ&b]', rarity: epic, price: 85, lore: ['&fNgười giữ base, có mặt là bang yên tâm.'] }
+  guardian: { name: 'Guardian', display: '&b[&#000080&lɢ&#0000CD&lᴜ&#0000FF&lᴀ&#1E90FF&lʀ&#4169E1&lᴅ&#6495ED&lɪ&#87CEEB&lᴀ&#ADD8E6&lɴ&b]', rarity: epic, price: 85, lore: ['&fNgười giữ căn cứ, có mặt là bang yên tâm.'] }
   hunter: { name: 'Hunter', display: '&2[&#556B2F&lʜ&#6B8E23&lᴜ&#808000&lɴ&#9ACD32&lᴛ&#ADFF2F&lᴇ&#7FFF00&lʀ&2]', rarity: rare, price: 50, lore: ['&fThợ săn lão luyện, đã nhắm ai thì không thoát.'] }
   mage: { name: 'Mage', display: '&d[&#800080&lᴍ&#9932CC&lᴀ&#BA55D3&lɢ&#DA70D6&lᴇ&d]', rarity: common, price: 30, lore: ['&fDùng phép như cơm bữa, thuốc ném không trượt.'] }
   rogue: { name: 'Rogue', display: '&8[&#2F4F4F&lʀ&#708090&lᴏ&#778899&lɢ&#A9A9A9&lᴜ&#C0C0C0&lᴇ&8]', rarity: rare, price: 50, lore: ['&fLừa đâu trúng đó, đừng dại mà tin.'] }
@@ -91,8 +91,8 @@ tags:
   king: { name: 'King', display: '&6[&#FFD700&lᴋ&#DAA520&lɪ&#B8860B&lɴ&#8B4513&lɢ&6]', rarity: common, price: 30, lore: ['&fNgười cai trị server, ai cũng phải nể.'] }
   queen: { name: 'Queen', display: '&d[&#FFC0CB&lǫ&#FFB6C1&lᴜ&#FF69B4&lᴇ&#FF1493&lᴇ&#DB7093&lɴ&d]', rarity: rare, price: 50, lore: ['&fNgười cai trị server, ai cũng phải nể.'] }
   jester: { name: 'Jester', display: '&e[&#FFFF00&lᴊ&#ADFF2F&lᴇ&#7FFF00&lꜱ&#32CD32&lᴛ&#00FF00&lᴇ&#3CB371&lʀ&e]', rarity: rare, price: 50, lore: ['&fCây hài của server, có mặt là vui.'] }
-  artist: { name: 'Artist', display: '&b[&#00FFFF&lᴀ&#FF00FF&lʀ&#FFFF00&lᴛ&#00FF00&lɪ&#FF7F00&lꜱ&#FF0000&lᴛ&b]', rarity: rare, price: 50, lore: ['&fNghệ sĩ sáng tạo, base nào cũng đẹp.'] }
-  builder: { name: 'Builder', display: '&a[&#A0522D&lʙ&#D2691E&lᴜ&#CD853F&lɪ&#F4A460&lʟ&#DEB887&lᴅ&#FFE4C4&lᴇ&#FFF8DC&lʀ&a]', rarity: epic, price: 85, lore: ['&fMê xây dựng, base lúc nào cũng hoành tráng.'] }
+  artist: { name: 'Artist', display: '&b[&#00FFFF&lᴀ&#FF00FF&lʀ&#FFFF00&lᴛ&#00FF00&lɪ&#FF7F00&lꜱ&#FF0000&lᴛ&b]', rarity: rare, price: 50, lore: ['&fNghệ sĩ sáng tạo, căn cứ nào cũng đẹp.'] }
+  builder: { name: 'Builder', display: '&a[&#A0522D&lʙ&#D2691E&lᴜ&#CD853F&lɪ&#F4A460&lʟ&#DEB887&lᴅ&#FFE4C4&lᴇ&#FFF8DC&lʀ&a]', rarity: epic, price: 85, lore: ['&fMê xây dựng, căn cứ lúc nào cũng hoành tráng.'] }
   engineer: { name: 'Engineer', display: '&c[&#A52A2A&lᴇ&#B22222&lɴ&#800000&lɢ&#8B0000&lɪ&#A52A2A&lɴ&#B22222&lᴇ&#800000&lᴇ&#8B0000&lʀ&c]', rarity: epic, price: 85, lore: ['&fBậc thầy redstone, máy móc gì cũng làm được.'] }
   farmer: { name: 'Farmer', display: '&e[&#FFFFE0&lꜰ&#F0E68C&lᴀ&#BDB76B&lʀ&#DAA520&lᴍ&#CD853F&lᴇ&#D2691E&lʀ&e]', rarity: rare, price: 50, lore: ['&fChăm chỉ cày cuốc, kho lúc nào cũng đầy.'] }
   miner: { name: 'Miner', display: '&8[&#696969&lᴍ&#808080&lɪ&#A9A9A9&lɴ&#C0C0C0&lᴇ&#D3D3D3&lʀ&8]', rarity: rare, price: 50, lore: ['&fĐào mãi chưa đủ kim cương.'] }
@@ -113,7 +113,7 @@ tags:
   ninja: { name: 'Ninja', display: '&8[&#000000&lɴ&#1C1C1C&lɪ&#363636&lɴ&#505050&lᴊ&#6A6A6A&lᴀ&8]', rarity: rare, price: 50, lore: ['&fNhanh và lặng lẽ, ra tay không tiếng động.'] }
   samurai: { name: 'Samurai', display: '&c[&#B22222&lꜱ&#A52A2A&lᴀ&#8B0000&lᴍ&#800000&lᴜ&#8B0000&lʀ&#A52A2A&lᴀ&#B22222&lɪ&c]', rarity: epic, price: 85, lore: ['&fSống theo đạo võ sĩ, trọng danh dự.'] }
   viking: { name: 'Viking', display: '&b[&#4682B4&lᴠ&#5F9EA0&lɪ&#6495ED&lᴋ&#87CEEB&lɪ&#ADD8E6&lɴ&#B0E0E6&lɢ&b]', rarity: rare, price: 50, lore: ['&fChiến binh phương Bắc, chết cũng phải hiên ngang.'] }
-  spartan: { name: 'Spartan', display: '&6[&#B8860B&lꜱ&#CD853F&lᴘ&#D2691E&lᴀ&#DAA520&lʀ&#B8860B&lᴛ&#CD853F&lᴀ&#D2691E&lɴ&6]', rarity: epic, price: 85, lore: ['&fÍt người nhưng giữ base tới cùng.'] }
+  spartan: { name: 'Spartan', display: '&6[&#B8860B&lꜱ&#CD853F&lᴘ&#D2691E&lᴀ&#DAA520&lʀ&#B8860B&lᴛ&#CD853F&lᴀ&#D2691E&lɴ&6]', rarity: epic, price: 85, lore: ['&fÍt người nhưng giữ căn cứ tới cùng.'] }
   gladiator: { name: 'Gladiator', display: '&c[&#CD5C5C&lɢ&#BC8F8F&lʟ&#A0522D&lᴀ&#8B4513&lᴅ&#800000&lɪ&#8B0000&lᴀ&#A52A2A&lᴛ&#B22222&lᴏ&#CD5C5C&lʀ&c]', rarity: legendary, price: 130, lore: ['&fĐấu sĩ đấu trường, đánh cho cả server xem.'] }
   dragon: { name: 'Dragon', display: '&4[&#8B0000&lᴅ&#B22222&lʀ&#DC143C&lᴀ&#FF0000&lɢ&#FF4500&lᴏ&#FF6347&lɴ&4]', rarity: rare, price: 50, lore: ['&fMãnh thú huyền thoại, uy quyền khó ai sánh.'] }
   phoenix: { name: 'Phoenix', display: '&6[&#FFA500&lᴘ&#FF8C00&lʜ&#FF7F50&lᴏ&#FF6347&lᴇ&#FF4500&lɴ&#FF0000&lɪ&#DC143C&lx&6]', rarity: epic, price: 85, lore: ['&fBị hạ bao lần vẫn đứng dậy mạnh hơn.'] }
