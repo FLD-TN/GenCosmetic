@@ -196,10 +196,10 @@ tabs:
   # ------------------------------------------------------------------ Kill Messages (ô 27)
   kill-messages:
     type: kill-messages
-    title: 'Tin hạ gục'
+    title: 'Thông báo hạ'
     icon:
       material: RED_DYE
-      name: '&#FF5555Tin hạ gục'
+      name: '&#FF5555Thông báo hạ'
       lore:
         - ''
         - '&fĐổi kiểu thông báo hiện ra'
@@ -216,7 +216,7 @@ tabs:
     item:
       name: '&#FF5555%name%'
       lore:
-        - '&7Tin hạ gục'
+        - '&7Thông báo hạ'
         - ''
         - '%messages%'
         - ''
@@ -241,22 +241,22 @@ tabs:
       50:
         material: CRYING_OBSIDIAN
         action: view2
-        name: '&#FFAA00Màu tin hạ gục'
+        name: '&#FFAA00Màu thông báo hạ'
         lore:
           - '&7Kiểu dáng'
           - ''
-          - '&fĐổi màu tin hạ gục'
+          - '&fĐổi màu thông báo hạ'
           - '&fđể nổi bật trong chat!'
           - ''
           - '&8[&#7CFC9AChuột trái để chọn màu&8]'
     # Trang phụ: màu tên trong kill message
     view2:
       type: kill-colors
-      title: 'Màu tin hạ gục'
+      title: 'Màu thông báo hạ'
       item:
         name: '%color%%name%'
         lore:
-          - '&7Màu tin hạ gục'
+          - '&7Màu thông báo hạ'
           - ''
           - '&fXem trước: %color%Người chơi &fđã bị %color%%player% &fhạ gục'
           - ''
@@ -275,7 +275,7 @@ tabs:
         50:
           material: ARROW
           action: view1
-          name: '&#FF5555Về tin hạ gục'
+          name: '&#FF5555Về thông báo hạ'
           lore:
             - '&8[&#7FDBFFChuột trái để quay lại&8]'
 
@@ -335,10 +335,10 @@ tabs:
   # ------------------------------------------------------------------ Join Messages (ô 45)
   join-messages:
     type: join-messages
-    title: 'Tin vào server'
+    title: 'Thông báo khi vào máy chủ'
     icon:
       material: PAPER
-      name: '&#FF5555Tin vào server'
+      name: '&#FF5555Thông báo khi vào máy chủ'
       lore:
         - ''
         - '&fChọn kiểu thông báo hiện ra'
@@ -354,7 +354,7 @@ tabs:
     item:
       name: '&#55FF55%name% &7(%tier%)'
       lore:
-        - '&7Tin vào server'
+        - '&7Thông báo khi vào máy chủ'
         - ''
         - '&fVào server thật ấn tượng với'
         - '&fthông báo này!'
@@ -390,7 +390,7 @@ goldshop:
     special: '&dĐặc biệt'
   tags:
     material: NAME_TAG
-    name: '%display% &fTag Voucher'
+    name: '&fPhiếu Tag %display%'
     lore:
       - '&7Phiếu danh hiệu'
       - ''
@@ -413,19 +413,19 @@ goldshop:
       - '%color%&l◦%color% &fbằng màu phát sáng %color%%name%&f!'
       - '%color%&l◦%color% &fNổi bật giữa đám đông ngay hôm nay.'
   kill-messages:
-    name: '&a&l%name% Kill Message &fVoucher'
+    name: '&fPhiếu Thông báo hạ &a&l%name%'
     lore:
       - ''
       - '&fNổi bật giữa đám đông với'
-      - '&ftin hạ gục thật chất này!'
+      - '&fthông báo hạ thật chất này!'
       - ''
-      - '&fTin hạ gục: &a%name%'
+      - '&fThông báo hạ: &a%name%'
   join-messages:
-    name: '&d&l%name% Join Message &fVoucher'
+    name: '&fPhiếu Thông báo khi vào máy chủ &d&l%name%'
     lore:
       - ''
       - '&fVào server thật ấn tượng'
-      - '&fvới tin vào server này!'
+      - '&fvới thông báo khi vào máy chủ này!'
       - ''
-      - '&fTin vào server: &d%name% &7(%tier%)'
+      - '&fThông báo khi vào máy chủ: &d%name% &7(%tier%)'
 
