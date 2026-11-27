@@ -166,15 +166,18 @@ public final class Cosmetics implements Listener {
         Player p = event.getPlayer();
         update(p);
         String id = selected(p.getUniqueId(), Type.JOIN_MESSAGES);
-        if (id == null || !owns(p, Type.JOIN_MESSAGES, id)) return;
-        List<String> lines = entry(Type.JOIN_MESSAGES, id).list("messages");
-        if (lines.isEmpty()) return;
-        event.joinMessage(Text.color(Text.fill(lines.get(ThreadLocalRandom.current().nextInt(lines.size())),
-                "player", p.getName())));
+        List<String> lines = id == null || !owns(p, Type.JOIN_MESSAGES, id) ? List.of()
+                : entry(Type.JOIN_MESSAGES, id).list("messages");
+        String line = lines.isEmpty() ? cfg().str("default-join-message", "&7[&a+&7] &e%player% đã gia nhập chiến trường!")
+                : lines.get(ThreadLocalRandom.current().nextInt(lines.size()));
+        if (line.isEmpty()) return;
+        event.joinMessage(Text.color(Text.fill(line, "player", p.getName())));
     }
 
-    @EventHandler
+    @EventHandler(priority = EventPriority.HIGH)
     public void onQuit(PlayerQuitEvent event) {
+        String quit = cfg().str("quit-message", "&7[&c-&7] &e%player% vừa rời khỏi chiến trường!");
+        if (!quit.isEmpty()) event.quitMessage(Text.color(Text.fill(quit, "player", event.getPlayer().getName())));
         tagShown.remove(event.getPlayer().getUniqueId());
         glowCode.remove(event.getPlayer().getUniqueId());
         tabGlow().forget(event.getPlayer().getUniqueId());

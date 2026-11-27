@@ -520,3 +520,103 @@ tags.builder.lore~2:
   - '&fMê xây dựng, base lúc nào cũng hoành tráng.'
 tags.spartan.lore~2:
   - '&fÍt người nhưng giữ base tới cùng.'
+kill-messages.radioactive.messages~2:
+  - '%victim% bị phóng xạ của %killer% làm lỗi game'
+  - '%victim% bị %killer% cho vào lò vi sóng'
+  - '%victim% bị %killer% phân rã thành nguyên tử'
+  - '%victim% không sống nổi qua bụi phóng xạ của %killer%'
+kill-messages.meatball.messages~2:
+  - '%victim% bị %killer% vo thành thịt viên'
+  - '%victim% bị %killer% nướng chín'
+kill-messages.inferno.messages~2:
+  - '%victim% bị %killer% thiêu thành tro'
+  - '%killer% quay giòn %victim%'
+kill-messages.potato.messages~2:
+  - '%victim% bị %killer% nghiền như khoai'
+  - '%killer% nướng %victim% như khoai tây'
+kill-messages.feather.messages~2:
+  - '%victim% bị %killer% cù tới chết'
+  - '%killer% thổi %victim% bay như lông vũ'
+kill-messages.cannon.messages~2:
+  - '%victim% bị %killer% bắn văng bằng đại bác'
+kill-messages.bubble.messages~2:
+  - '%victim% bị %killer% chọc vỡ như bong bóng'
+kill-messages.galaxy.messages~2:
+  - '%victim% bị %killer% thả lạc giữa các vì sao'
+  - '%killer% kéo %victim% vào hố đen'
+kill-messages.blade.messages~2:
+  - '%victim% bị %killer% chém làm đôi'
+  - '%killer% kết liễu %victim% bằng một nhát kiếm'
+kill-messages.tear.messages~2:
+  - '%victim% rơi giọt nước mắt cuối trước %killer%'
+kill-messages.archer.messages~2:
+  - '%victim% lãnh một mũi tên của %killer%'
+kill-messages.shadow.messages~2:
+  - '%victim% bị bóng tối của %killer% nuốt chửng'
+  - '%victim% tan biến trong bóng của %killer%'
+kill-messages.lightning.messages~2:
+  - '%victim% bị %killer% giáng sét'
+kill-messages.devil.messages~2:
+  - '%victim% bị %killer% lôi xuống địa ngục'
+kill-messages.starfall.messages~2:
+  - '%victim% bị sao băng của %killer% đè bẹp'
+kill-messages.redstone.messages~2:
+  - '%victim% bị %killer% làm chập mạch'
+kill-messages.ender.messages~2:
+  - '%victim% bị %killer% dịch chuyển vào hư không'
+kill-messages.king.messages~2:
+  - '%victim% quỳ gối trước vua %killer%'
+kill-messages.jungle.messages~2:
+  - '%victim% lạc mất trong rừng rậm của %killer%'
+kill-messages.tnt.messages~2:
+  - '%victim% bị %killer% cho nổ tung'
+kill-messages.sleepy.messages~2:
+  - '%victim% bị %killer% cho ngủ luôn'
+kill-messages.spear.messages~2:
+  - '%victim% bị %killer% xiên như que thịt'
+kill-messages.rose.messages~2:
+  - '%victim% nhận đoá hồng chết chóc từ %killer%'
+kill-messages.sunflower.messages~2:
+  - '%victim% bị %killer% làm lu mờ'
+kill-messages.treasure.messages~2:
+  - '%victim% bị %killer% cướp sạch'
+kill-messages.golden.messages~2:
+  - '%victim% bị %killer% chôn vùi trong vàng'
+kill-messages.carrot.messages~2:
+  - '%victim% bị %killer% gặm như củ cà rốt'
+kill-messages.egg.messages~2:
+  - '%victim% bị %killer% ném trứng'
+kill-messages.firework.messages~2:
+  - '%victim% ra đi rực rỡ nhờ pháo hoa của %killer%'
+kill-messages.sand.messages~2:
+  - '%victim% bị %killer% vùi trong cát'
+kill-messages.scholar.messages~2:
+  - '%victim% bị %killer% chơi khôn hơn'
+kill-messages.paper.messages~2:
+  - '%victim% bị %killer% gấp như tờ giấy'
+kill-messages.cookie.messages~2:
+  - '%victim% vỡ vụn như bánh quy trước %killer%'
+kill-messages.bone.messages~2:
+  - '%victim% bị %killer% bẻ gãy xương'
+kill-messages.pumpkin.messages~2:
+  - '%victim% bị %killer% khắc như bí ngô'
+join-messages.bouncy.messages~2:
+  - '&a%player% tưng tưng nhảy vào server!'
+join-messages.carry.messages~2:
+  - '&6%player% đã tới để gánh team!'
+join-messages.adventure.messages~2:
+  - '&b%player% bắt đầu một chuyến phiêu lưu mới!'
+join-messages.royal.messages~2:
+  - '&e&lCả server cúi chào &6%player%&e!'
+join-messages.storm.messages~2:
+  - '&9%player% kéo tới cùng cơn bão!'
+join-messages.ninja.messages~2:
+  - '&8%player% bỗng từ đâu xuất hiện...'
+join-messages.party.messages~2:
+  - '&d%player% mang bữa tiệc tới rồi!'
+join-messages.pirate.messages~2:
+  - '&6Ahoy! &e%player% đã cập bến server!'
+join-messages.dragon.messages~2:
+  - '&5%player% đáp xuống từ trời cao!'
+join-messages.miner.messages~2:
+  - '&7%player% đào đường chui vào server!'

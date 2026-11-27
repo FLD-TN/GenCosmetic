@@ -152,50 +152,57 @@ rank-colors:
   gray: { name: 'Stone Gray', color: '&#9E9E9E', material: GRAY_DYE }
   blue: { name: 'Deep Blue', color: '&#3F5BFF', material: LAPIS_LAZULI }
 
-# messages: %victim% = người chết, %killer% = bạn (tô màu theo Kill Message Color)
+# messages: %victim% = người chết, %killer% = bạn (tô màu theo Kill Message Color), mỗi lần hạ lấy ngẫu nhiên 1 câu
 kill-messages:
   radioactive:
     name: 'Radioactive'
     material: SLIME_BALL
     messages:
-      - '%victim% bị phóng xạ của %killer% làm lỗi game'
+      - '%victim% bị phóng xạ của %killer% làm tan chảy'
       - '%victim% bị %killer% cho vào lò vi sóng'
       - '%victim% bị %killer% phân rã thành nguyên tử'
-      - '%victim% không sống nổi qua bụi phóng xạ của %killer%'
   meatball:
     name: 'Meatball'
     material: COOKED_BEEF
     messages:
       - '%victim% bị %killer% vo thành thịt viên'
-      - '%victim% bị %killer% nướng chín'
+      - '%victim% bị %killer% nướng chín tới'
+      - '%killer% băm %victim% làm nhân bánh'
   inferno:
     name: 'Inferno'
     material: BLAZE_POWDER
     messages:
       - '%victim% bị %killer% thiêu thành tro'
       - '%killer% quay giòn %victim%'
+      - '%victim% không chịu nổi biển lửa của %killer%'
   potato:
     name: 'Potato'
     material: BAKED_POTATO
     messages:
       - '%victim% bị %killer% nghiền như khoai'
       - '%killer% nướng %victim% như khoai tây'
+      - '%victim% bị %killer% gọt vỏ không thương tiếc'
   feather:
     name: 'Feather'
     material: FEATHER
     messages:
       - '%victim% bị %killer% cù tới chết'
       - '%killer% thổi %victim% bay như lông vũ'
+      - '%victim% nhẹ tênh bay khỏi chiến trường dưới tay %killer%'
   cannon:
     name: 'Cannon'
     material: FIRE_CHARGE
     messages:
       - '%victim% bị %killer% bắn văng bằng đại bác'
+      - '%killer% nạp %victim% vào nòng rồi khai hoả'
+      - '%victim% lãnh trọn phát đại bác của %killer%'
   bubble:
     name: 'Bubble'
     material: SLIME_BLOCK
     messages:
       - '%victim% bị %killer% chọc vỡ như bong bóng'
+      - '%killer% thổi %victim% thành bong bóng xà phòng'
+      - '%victim% vỡ tan như bọt biển trước %killer%'
   frost:
     name: 'Frost'
     material: PACKED_ICE
@@ -209,143 +216,196 @@ kill-messages:
     messages:
       - '%victim% bị %killer% thả lạc giữa các vì sao'
       - '%killer% kéo %victim% vào hố đen'
+      - '%victim% bị %killer% tiễn ra ngoài vũ trụ'
   blade:
     name: 'Blade'
     material: IRON_SWORD
     messages:
       - '%victim% bị %killer% chém làm đôi'
       - '%killer% kết liễu %victim% bằng một nhát kiếm'
+      - '%victim% chưa kịp thấy lưỡi kiếm của %killer%'
   tear:
     name: 'Tear'
     material: GHAST_TEAR
     messages:
       - '%victim% rơi giọt nước mắt cuối trước %killer%'
+      - '%killer% khiến %victim% khóc ròng'
+      - '%victim% chìm trong nước mắt dưới tay %killer%'
   archer:
     name: 'Archer'
     material: BOW
     messages:
       - '%victim% lãnh một mũi tên của %killer%'
+      - '%killer% bắn trúng hồng tâm %victim%'
+      - '%victim% bị %killer% găm tên từ xa'
   shadow:
     name: 'Shadow'
     material: COAL
     messages:
       - '%victim% bị bóng tối của %killer% nuốt chửng'
       - '%victim% tan biến trong bóng của %killer%'
+      - '%killer% ra tay từ trong bóng tối, %victim% gục ngã'
   lightning:
     name: 'Lightning'
     material: BLAZE_ROD
     messages:
       - '%victim% bị %killer% giáng sét'
+      - '%killer% gọi sấm sét xuống đầu %victim%'
+      - '%victim% cháy đen sau cú sét của %killer%'
   devil:
     name: 'Devil'
     material: NETHER_WART
     messages:
       - '%victim% bị %killer% lôi xuống địa ngục'
+      - '%killer% bán linh hồn %victim% cho quỷ dữ'
+      - '%victim% rơi vào lửa địa ngục của %killer%'
   starfall:
     name: 'Starfall'
     material: NETHER_STAR
     messages:
       - '%victim% bị sao băng của %killer% đè bẹp'
+      - '%killer% gọi mưa sao băng trút xuống %victim%'
+      - '%victim% hoá thành bụi sao dưới tay %killer%'
   redstone:
     name: 'Redstone'
     material: REDSTONE
     messages:
       - '%victim% bị %killer% làm chập mạch'
+      - '%killer% ngắt nguồn của %victim%'
+      - '%victim% bị %killer% đấu sai dây, cháy luôn'
   ender:
     name: 'Ender'
     material: ENDER_PEARL
     messages:
       - '%victim% bị %killer% dịch chuyển vào hư không'
+      - '%killer% ném %victim% qua cổng End'
+      - '%victim% biến mất không dấu vết dưới tay %killer%'
   king:
     name: 'King'
     material: GOLDEN_SWORD
     messages:
       - '%victim% quỳ gối trước vua %killer%'
+      - '%killer% xử trảm %victim% giữa triều đình'
+      - '%victim% không xứng chạm vào ngai vàng của %killer%'
   jungle:
     name: 'Jungle'
     material: JUNGLE_SAPLING
     messages:
       - '%victim% lạc mất trong rừng rậm của %killer%'
+      - '%killer% săn %victim% như con mồi giữa rừng'
+      - '%victim% bị dây leo của %killer% siết chặt'
   tnt:
     name: 'TNT'
     material: TNT
     messages:
       - '%victim% bị %killer% cho nổ tung'
+      - '%killer% châm ngòi, %victim% bay màu'
+      - '%victim% dẫm phải bãi TNT của %killer%'
   sleepy:
     name: 'Sleepy'
     material: RED_BED
     messages:
       - '%victim% bị %killer% cho ngủ luôn'
+      - '%killer% hát ru %victim% vào giấc ngủ ngàn thu'
+      - '%victim% vừa ngáp một cái đã bị %killer% hạ'
   spear:
     name: 'Spear'
     material: IRON_SPEAR
     messages:
       - '%victim% bị %killer% xiên như que thịt'
+      - '%killer% phóng giáo xuyên qua %victim%'
+      - '%victim% không né nổi mũi giáo của %killer%'
   rose:
     name: 'Rose'
     material: POPPY
     messages:
       - '%victim% nhận đoá hồng chết chóc từ %killer%'
+      - '%killer% tặng %victim% một vòng hoa tang'
+      - '%victim% vướng phải gai hồng của %killer%'
   sunflower:
     name: 'Sunflower'
     material: SUNFLOWER
     messages:
       - '%victim% bị %killer% làm lu mờ'
+      - '%killer% toả sáng, %victim% héo úa'
+      - '%victim% bị %killer% phơi khô dưới nắng'
   treasure:
     name: 'Treasure'
     material: EMERALD
     messages:
       - '%victim% bị %killer% cướp sạch'
+      - '%killer% đào được kho báu trên người %victim%'
+      - '%victim% trắng tay sau khi gặp %killer%'
   golden:
     name: 'Golden'
     material: GOLDEN_SHOVEL
     messages:
       - '%victim% bị %killer% chôn vùi trong vàng'
+      - '%killer% dựng tượng vàng tưởng niệm %victim%'
+      - '%victim% bị %killer% đập bằng thỏi vàng'
   carrot:
     name: 'Carrot'
     material: CARROT
     messages:
       - '%victim% bị %killer% gặm như củ cà rốt'
+      - '%killer% nhổ %victim% lên như nhổ cà rốt'
+      - '%victim% bị %killer% thái lát làm salad'
   egg:
     name: 'Egg'
     material: EGG
     messages:
       - '%victim% bị %killer% ném trứng'
+      - '%killer% đập vỡ %victim% như quả trứng'
+      - '%victim% bị %killer% chiên thành trứng ốp la'
   firework:
     name: 'Firework'
     material: FIREWORK_ROCKET
     messages:
       - '%victim% ra đi rực rỡ nhờ pháo hoa của %killer%'
+      - '%killer% bắn %victim% lên trời như pháo hoa'
+      - '%victim% nổ tung thành pháo bông dưới tay %killer%'
   sand:
     name: 'Sand'
     material: SAND
     messages:
       - '%victim% bị %killer% vùi trong cát'
+      - '%killer% chôn %victim% giữa sa mạc'
+      - '%victim% bị cát lún của %killer% nuốt mất'
   scholar:
     name: 'Scholar'
     material: BOOKSHELF
     messages:
       - '%victim% bị %killer% chơi khôn hơn'
+      - '%killer% dạy %victim% một bài học nhớ đời'
+      - '%victim% trượt bài kiểm tra của %killer%'
   paper:
     name: 'Paper'
     material: PAPER
     messages:
       - '%victim% bị %killer% gấp như tờ giấy'
+      - '%killer% vò nát %victim% rồi ném đi'
+      - '%victim% bị %killer% xé làm đôi'
   cookie:
     name: 'Cookie'
     material: COOKIE
     messages:
       - '%victim% vỡ vụn như bánh quy trước %killer%'
+      - '%killer% nhúng %victim% vào sữa'
+      - '%victim% bị %killer% ăn sạch không chừa vụn'
   bone:
     name: 'Bone'
     material: BONE
     messages:
       - '%victim% bị %killer% bẻ gãy xương'
+      - '%killer% chỉ để lại bộ xương của %victim%'
+      - '%victim% bị %killer% ném cho chó gặm'
   pumpkin:
     name: 'Pumpkin'
     material: CARVED_PUMPKIN
     messages:
       - '%victim% bị %killer% khắc như bí ngô'
+      - '%killer% biến %victim% thành đèn bí ngô'
+      - '%victim% bị %killer% bổ đôi như quả bí'
 
 # color = màu tên trong kill message
 kill-colors:
@@ -382,65 +442,90 @@ glow:
   ghost: { name: 'Ghost', colors: [white, gray], material: WHITE_WOOL, price: 130, animated: true }
   rainbow: { name: 'Rainbow', colors: [red, gold, yellow, green, aqua, blue, light_purple], material: BEACON, price: 215, animated: true }
 
-# messages: %player% = người vào; tier chỉ để hiển thị
+# Người chưa chọn thông báo nào (hoặc không sở hữu món đang chọn) dùng câu mặc định này. '' = để plugin khác / vanilla.
+default-join-message: '&7[&a+&7] &e%player% đã gia nhập chiến trường!'
+# Câu khi thoát server (mọi người). '' = để plugin khác / vanilla.
+quit-message: '&7[&c-&7] &e%player% vừa rời khỏi chiến trường!'
+
+# messages: %player% = người vào, mỗi lần vào lấy ngẫu nhiên 1 câu; tier chỉ để hiển thị
 join-messages:
   bouncy:
     name: 'Bouncy'
     tier: 'Bậc 2'
     material: SLIME_BLOCK
     messages:
-      - '&a%player% tưng tưng nhảy vào server!'
+      - '&a%player% tưng tưng nhảy vào chiến trường!'
+      - '&a%player% bật nhảy đáp xuống chiến trường!'
+      - '&a%player% nảy tưng tưng tới rồi đây!'
   carry:
     name: 'Carry'
     tier: 'Bậc 3'
     material: SADDLE
     messages:
       - '&6%player% đã tới để gánh team!'
+      - '&6Yên tâm đi, &e%player% &6tới gánh rồi!'
+      - '&6%player% có mặt, cả bang cứ việc ngồi chơi!'
   adventure:
     name: 'Adventure'
     tier: 'Bậc 2'
     material: FILLED_MAP
     messages:
       - '&b%player% bắt đầu một chuyến phiêu lưu mới!'
+      - '&b%player% xách balo lên đường chinh phục!'
+      - '&b%player% đặt chân tới vùng đất mới!'
   royal:
     name: 'Royal'
     tier: 'Bậc 3'
     material: GOLDEN_HELMET
     messages:
       - '&e&lCả server cúi chào &6%player%&e!'
+      - '&e&lNhà vua &6%player% &e&lđã giá lâm!'
+      - '&e&lMở đường! &6%player% &e&lđã tới!'
   storm:
     name: 'Storm'
     tier: 'Bậc 2'
     material: LIGHTNING_ROD
     messages:
       - '&9%player% kéo tới cùng cơn bão!'
+      - '&9Sấm chớp nổi lên, %player% đã tới!'
+      - '&9Trời tối sầm lại, %player% vừa xuất hiện!'
   ninja:
     name: 'Ninja'
     tier: 'Bậc 1'
     material: BLACK_DYE
     messages:
       - '&8%player% bỗng từ đâu xuất hiện...'
+      - '&8Không ai thấy %player% vào cả...'
+      - '&8%player% lặng lẽ trà trộn vào chiến trường...'
   party:
     name: 'Party'
     tier: 'Bậc 1'
     material: CAKE
     messages:
       - '&d%player% mang bữa tiệc tới rồi!'
+      - '&dQuẩy lên! %player% vừa tới!'
+      - '&d%player% tới cùng bánh kem và pháo giấy!'
   pirate:
     name: 'Pirate'
     tier: 'Bậc 2'
     material: OAK_BOAT
     messages:
       - '&6Ahoy! &e%player% đã cập bến server!'
+      - '&6Dô hò! &eThuyền của %player% vừa cập bến!'
+      - '&6Giương buồm! &eHải tặc %player% tới cướp kho báu!'
   dragon:
     name: 'Dragon'
     tier: 'Bậc 3'
     material: DRAGON_HEAD
     messages:
       - '&5%player% đáp xuống từ trời cao!'
+      - '&5Tiếng rồng gầm vang, %player% đã tới!'
+      - '&5%player% cưỡi rồng bay tới chiến trường!'
   miner:
     name: 'Miner'
     tier: 'Bậc 1'
     material: IRON_PICKAXE
     messages:
       - '&7%player% đào đường chui vào server!'
+      - '&7%player% chui lên từ dưới lòng đất!'
+      - '&7%player% vác cuốc tới chiến trường!'
