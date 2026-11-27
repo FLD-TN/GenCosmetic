@@ -762,3 +762,43 @@ kill-messages.bone.messages~3:
   - '%victim% bị %killer% bẻ gãy xương'
   - '%killer% chỉ để lại bộ xương của %victim%'
   - '%victim% bị %killer% ném cho chó gặm'
+join-messages.bouncy.messages~3:
+  - '&a%player% tưng tưng nhảy vào chiến trường!'
+  - '&a%player% bật nhảy đáp xuống chiến trường!'
+  - '&a%player% nảy tưng tưng tới rồi đây!'
+join-messages.carry.messages~3:
+  - '&6%player% đã tới để gánh team!'
+  - '&6Yên tâm đi, &e%player% &6tới gánh rồi!'
+  - '&6%player% có mặt, cả bang cứ việc ngồi chơi!'
+join-messages.adventure.messages~3:
+  - '&b%player% bắt đầu một chuyến phiêu lưu mới!'
+  - '&b%player% xách balo lên đường chinh phục!'
+  - '&b%player% đặt chân tới vùng đất mới!'
+join-messages.royal.messages~3:
+  - '&e&lCả server cúi chào &6%player%&e!'
+  - '&e&lNhà vua &6%player% &e&lđã giá lâm!'
+  - '&e&lMở đường! &6%player% &e&lđã tới!'
+join-messages.storm.messages~3:
+  - '&9%player% kéo tới cùng cơn bão!'
+  - '&9Sấm chớp nổi lên, %player% đã tới!'
+  - '&9Trời tối sầm lại, %player% vừa xuất hiện!'
+join-messages.ninja.messages~3:
+  - '&8%player% bỗng từ đâu xuất hiện...'
+  - '&8Không ai thấy %player% vào cả...'
+  - '&8%player% lặng lẽ trà trộn vào chiến trường...'
+join-messages.party.messages~3:
+  - '&d%player% mang bữa tiệc tới rồi!'
+  - '&dQuẩy lên! %player% vừa tới!'
+  - '&d%player% tới cùng bánh kem và pháo giấy!'
+join-messages.pirate.messages~3:
+  - '&6Ahoy! &e%player% đã cập bến server!'
+  - '&6Dô hò! &eThuyền của %player% vừa cập bến!'
+  - '&6Giương buồm! &eHải tặc %player% tới cướp kho báu!'
+join-messages.dragon.messages~3:
+  - '&5%player% đáp xuống từ trời cao!'
+  - '&5Tiếng rồng gầm vang, %player% đã tới!'
+  - '&5%player% cưỡi rồng bay tới chiến trường!'
+join-messages.miner.messages~3:
+  - '&7%player% đào đường chui vào server!'
+  - '&7%player% chui lên từ dưới lòng đất!'
+  - '&7%player% vác cuốc tới chiến trường!'

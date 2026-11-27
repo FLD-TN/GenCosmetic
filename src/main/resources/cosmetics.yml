@@ -456,78 +456,78 @@ join-messages:
     tier: 'Bậc 2'
     material: SLIME_BLOCK
     messages:
-      - '&a%player% tưng tưng nhảy vào chiến trường!'
-      - '&a%player% bật nhảy đáp xuống chiến trường!'
-      - '&a%player% nảy tưng tưng tới rồi đây!'
+      - '&a%player% nảy tưng tưng đáp xuống chiến trường!'
+      - '&a%player% vừa bật nảy vào server, né ra!'
+      - '&aCó ai thấy gì không? À, %player% vừa nhảy vào!'
   carry:
     name: 'Carry'
     tier: 'Bậc 3'
     material: SADDLE
     messages:
-      - '&6%player% đã tới để gánh team!'
-      - '&6Yên tâm đi, &e%player% &6tới gánh rồi!'
-      - '&6%player% có mặt, cả bang cứ việc ngồi chơi!'
+      - '&6%player% đã tới, team chuẩn bị được gánh!'
+      - '&6Đừng lo, %player% vào rồi, để đó tôi lo!'
+      - '&6Gọi gì mà gọi, %player% tới gánh team đây!'
   adventure:
     name: 'Adventure'
     tier: 'Bậc 2'
     material: FILLED_MAP
     messages:
-      - '&b%player% bắt đầu một chuyến phiêu lưu mới!'
-      - '&b%player% xách balo lên đường chinh phục!'
-      - '&b%player% đặt chân tới vùng đất mới!'
+      - '&b%player% chính thức bắt đầu chuyến phiêu lưu!'
+      - '&bBalo đã sẵn sàng, %player% lên đường!'
+      - '&b%player% vừa đặt chân tới vùng đất mới!'
   royal:
     name: 'Royal'
     tier: 'Bậc 3'
     material: GOLDEN_HELMET
     messages:
-      - '&e&lCả server cúi chào &6%player%&e!'
-      - '&e&lNhà vua &6%player% &e&lđã giá lâm!'
-      - '&e&lMở đường! &6%player% &e&lđã tới!'
+      - '&e&lTất cả quỳ xuống! &6%player% &e&lđã giá lâm!'
+      - '&e&lNhà vua đã tới! &6%player% &e&lmuôn năm!'
+      - '&e&lTrải thảm đỏ mau! &6%player% &e&lđang tới!'
   storm:
     name: 'Storm'
     tier: 'Bậc 2'
     material: LIGHTNING_ROD
     messages:
-      - '&9%player% kéo tới cùng cơn bão!'
-      - '&9Sấm chớp nổi lên, %player% đã tới!'
-      - '&9Trời tối sầm lại, %player% vừa xuất hiện!'
+      - '&9%player% vừa kéo tới cùng một cơn bão!'
+      - '&9Sấm chớp đùng đoàng, %player% xuất hiện!'
+      - '&9Có biến rồi! %player% vừa đáp xuống chiến trường!'
   ninja:
     name: 'Ninja'
     tier: 'Bậc 1'
     material: BLACK_DYE
     messages:
-      - '&8%player% bỗng từ đâu xuất hiện...'
-      - '&8Không ai thấy %player% vào cả...'
-      - '&8%player% lặng lẽ trà trộn vào chiến trường...'
+      - '&8%player% lặng lẽ xuất hiện, không ai hay biết...'
+      - '&8Ủa? %player% vào server từ lúc nào vậy?'
+      - '&8%player% đã trà trộn vào chiến trường mà không ai nhận ra...'
   party:
     name: 'Party'
     tier: 'Bậc 1'
     material: CAKE
     messages:
-      - '&d%player% mang bữa tiệc tới rồi!'
-      - '&dQuẩy lên! %player% vừa tới!'
-      - '&d%player% tới cùng bánh kem và pháo giấy!'
+      - '&d%player% mang bánh tới rồi, mở tiệc thôi!'
+      - '&dNhạc lên! %player% vừa nhập hội!'
+      - '&d%player% xuất hiện, server nay có tiệc!'
   pirate:
     name: 'Pirate'
     tier: 'Bậc 2'
     material: OAK_BOAT
     messages:
-      - '&6Ahoy! &e%player% đã cập bến server!'
-      - '&6Dô hò! &eThuyền của %player% vừa cập bến!'
-      - '&6Giương buồm! &eHải tặc %player% tới cướp kho báu!'
+      - '&6Ahoy! &eThuyền trưởng %player% đã cập bến!'
+      - '&6Dô hò! &e%player% vừa cập cảng, coi chừng mất đồ!'
+      - '&6Giương buồm! &eHải tặc %player% đã lên đảo!'
   dragon:
     name: 'Dragon'
     tier: 'Bậc 3'
     material: DRAGON_HEAD
     messages:
-      - '&5%player% đáp xuống từ trời cao!'
-      - '&5Tiếng rồng gầm vang, %player% đã tới!'
-      - '&5%player% cưỡi rồng bay tới chiến trường!'
+      - '&5%player% đáp xuống từ trên trời cao!'
+      - '&5Rồng gầm một tiếng, %player% đã xuất hiện!'
+      - '&5%player% cưỡi rồng tới, nhường đường nào!'
   miner:
     name: 'Miner'
     tier: 'Bậc 1'
     material: IRON_PICKAXE
     messages:
-      - '&7%player% đào đường chui vào server!'
-      - '&7%player% chui lên từ dưới lòng đất!'
-      - '&7%player% vác cuốc tới chiến trường!'
+      - '&7%player% đào một đường và chui vào server!'
+      - '&7Có tiếng đào đất! %player% vừa trồi lên!'
+      - '&7%player% vác cuốc tới rồi, ai cần đào thuê không?'
