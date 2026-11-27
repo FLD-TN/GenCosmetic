@@ -1,5 +1,5 @@
 # GenCosmetic - cosmetics.yml: dữ liệu các món. Bố cục / chữ menu ở menu.yml.
-# Mỗi món: name, price (Xu; 0 = miễn phí, -1 = không bán: chỉ có bằng quyền / lệnh /gencosmetic give),
+# Mỗi món: name, price (Xu; 0 = miễn phí, -1 = không bán: chỉ có bằng quyền / lệnh / phiếu),
 # permission (có quyền = sở hữu), material (icon khi chưa sở hữu), material-owned (khi đã sở hữu).
 # Quyền lẻ luôn có: gencosmetic.<loại>.<mã>. Đã mua thì giữ mãi (không mất khi reset mùa).
 # Số lượng và chữ là mẫu tạm (Pika: tag 210 Gold, kill message 600 Gold), sửa tự do.
@@ -21,6 +21,16 @@ glow-animation-ticks: 10
 # TAB), không có TAB thì tự tạo team. true = luôn tạo team riêng, false = không bao giờ.
 glow-teams: auto
 
+# Độ hiếm không bán (chỉ có bằng lệnh /gencosmetic give, phiếu /gencosmetic item, crate, quà)
+not-for-sale:
+  tags: [legendary]
+  kill-messages: [epic]
+  join-messages: [epic]
+# Giá theo độ hiếm (món không ghi price riêng)
+rarity-price:
+  kill-messages: { common: 70, rare: 100 }
+  join-messages: { common: 40, rare: 70 }
+
 default-price:
   tags: 30
   rank-colors: 70
@@ -32,8 +42,8 @@ default-price:
 
 # Tags lấy từ "100 Various Deluxe Tags Config" (Vexal Studios / Pallux), mã màu #RRGGBB đổi sang &#RRGGBB.
 # rarity theo độ cầu kỳ của tag (số màu gradient): <=4 common, 5-6 rare, 7-8 epic, >=9 legendary;
-# 4 mùa = seasonal, Legend / Veteran = special (price -1 = không bán, chỉ phát bằng quyền gencosmetic.tags.<id>).
-# rarity: common / rare / epic / legendary / seasonal / special (danh mục trong menu)
+# 4 mùa và Legend / Veteran xếp vào rare (chủ server 27/11/2026). legendary không bán (not-for-sale).
+# rarity: common / rare / epic / legendary (danh mục trong menu)
 tags:
   nebula: { name: 'Nebula', display: '&7[&#5F0A87&lɴ&#7D268A&lᴇ&#9B428D&lʙ&#B95E8F&lᴜ&#D77A92&lʟ&#F59695&lᴀ&7]', rarity: rare, price: 50, lore: ['&fKẻ mộng mơ, đầu óc luôn bay giữa các vì sao.'] }
   solar: { name: 'Solar', display: '&7[&#FFD700&lꜱ&#FFC300&lᴏ&#FFB500&lʟ&#FFAA00&lᴀ&#FF9C00&lʀ&7]', rarity: rare, price: 50, lore: ['&fNăng lượng bùng cháy, đi tới đâu sáng tới đó.'] }
@@ -45,7 +55,7 @@ tags:
   terra: { name: 'Terra', display: '&7[&#A0522D&lᴛ&#8B4513&lᴇ&#800000&lʀ&#8B0000&lʀ&#A52A2A&lᴀ&7]', rarity: rare, price: 50, lore: ['&fVững như đá, đánh mãi không ngã.'] }
   volt: { name: 'Volt', display: '&7[&#FFFF00&l⚡ &e&lᴠᴏʟᴛ &#FFFF00&l⚡&7]', rarity: common, price: 30, lore: ['&fNhanh như chớp, chưa kịp thấy đã trúng đòn.'] }
   mythic: { name: 'Mythic', display: '&7[&#DAA520&lᴍ&#C5B358&lʏ&#B0C18F&lᴛ&#9BCFC6&lʜ&#86DDFD&lɪ&#72ECFF&lᴄ&7]', rarity: rare, price: 50, lore: ['&fNgười đi vào giai thoại của server.'] }
-  legend: { name: 'Legend', display: '&6[&6&lʟᴇɢᴇɴᴅ&6]', rarity: special, price: -1, lore: ['&fTên bạn sẽ còn được nhắc mãi.'] }
+  legend: { name: 'Legend', display: '&6[&6&lʟᴇɢᴇɴᴅ&6]', rarity: rare, price: 50, lore: ['&fTên bạn sẽ còn được nhắc mãi.'] }
   divine: { name: 'Divine', display: '&f[&#B4D4FF&lᴅ&#A6C9FF&lɪ&#98BEFF&lᴠ&#8AB3FF&lɪ&#7CA8FF&lɴ&#6E9DFF&lᴇ&f]', rarity: rare, price: 50, lore: ['&fNhư được trời phái xuống, luôn gặp may.'] }
   shadow: { name: 'Shadow', display: '&8[&#483D8B&lꜱ&#3A3A3A&lʜ&#2C2C2C&lᴀ&#1E1E1E&lᴅ&#101010&lᴏ&#020202&lᴡ&8]', rarity: rare, price: 50, lore: ['&fBậc thầy ẩn mình, đánh lén là nghề.'] }
   radiant: { name: 'Radiant', display: '&f[&#FFFFA0&lʀ&#FFFFB0&lᴀ&#FFFFC0&lᴅ&#FFFFD0&lɪ&#FFFFE0&lᴀ&#FFFFF0&lɴ&#FFFFFF&lᴛ&f]', rarity: epic, price: 85, lore: ['&fLuôn tươi sáng, là niềm vui của cả bang.'] }
@@ -84,7 +94,7 @@ tags:
   elite: { name: 'Elite', display: '&c[&#DC143C&lᴇ&#FF0000&lʟ&#FF4500&lɪ&#FF6347&lᴛ&#FF7F50&lᴇ&c]', rarity: rare, price: 50, lore: ['&fTinh hoa trong tinh hoa.'] }
   master: { name: 'Master', display: '&e[&#FFFF00&lᴍ&#FFD700&lᴀ&#FFA500&lꜱ&#FF8C00&lᴛ&#FF7F50&lᴇ&#FF6347&lʀ&e]', rarity: rare, price: 50, lore: ['&fCao thủ thực thụ, làm gì cũng giỏi.'] }
   grandmaster: { name: 'Grandmaster', display: '&d[&#FF1493&lɢ&#C71585&lʀ&#DB7093&lᴀ&#DA70D6&lɴ&#BA55D3&lᴅ&#9932CC&lᴍ&#8A2BE2&lᴀ&#800080&lꜱ&#4B0082&lᴛ&#483D8B&lᴇ&#6A5ACD&lʀ&d]', rarity: legendary, price: 130, lore: ['&fĐạt tới đỉnh cao kỹ năng, khó ai sánh bằng.'] }
-  veteran: { name: 'Veteran', display: '&7[&#808080&lᴠ&#A9A9A9&lᴇ&#696969&lᴛ&#808080&lᴇ&#A9A9A9&lʀ&#696969&lᴀ&#808080&lɴ&7]', rarity: special, price: -1, lore: ['&fLão làng, có mặt từ những ngày đầu.'] }
+  veteran: { name: 'Veteran', display: '&7[&#808080&lᴠ&#A9A9A9&lᴇ&#696969&lᴛ&#808080&lᴇ&#A9A9A9&lʀ&#696969&lᴀ&#808080&lɴ&7]', rarity: rare, price: 50, lore: ['&fLão làng, có mặt từ những ngày đầu.'] }
   pro: { name: 'Pro', display: '&b[&#00BFFF&lᴘ&#1E90FF&lʀ&#4169E1&lᴏ&b]', rarity: common, price: 30, lore: ['&fChơi như tuyển thủ, không sai một nhịp.'] }
   mvp: { name: 'Mvp', display: '&a[&#00FF00&lᴍ&#32CD32&lᴠ&#3CB371&lᴘ&a]', rarity: common, price: 30, lore: ['&fCầu thủ xuất sắc nhất, gánh team mỗi trận.'] }
   ace: { name: 'Ace', display: '&c[&#FF0000&lᴀ&#DC143C&lᴄ&#B22222&lᴇ&c]', rarity: common, price: 30, lore: ['&fÁt chủ bài, giỏi nhất trong ván đấu.'] }
@@ -122,10 +132,10 @@ tags:
   sunset: { name: 'Sunset', display: '&6[&#FF8C00&lꜱ&#FFA500&lᴜ&#FFD700&lɴ&#FFFF00&lꜱ&#FFD700&lᴇ&#FFA500&lᴛ&#FF8C00&l]', rarity: epic, price: 85, lore: ['&fKết thúc trận đấu thật đẹp.'] }
   sunrise: { name: 'Sunrise', display: '&e[&#FFFFE0&lꜱ&#FAFAD2&lᴜ&#FFEFD5&lɴ&#FFE4B5&lʀ&#FFDAB9&lɪ&#FFA07A&lꜱ&#FF7F50&lᴇ&e]', rarity: epic, price: 85, lore: ['&fMỗi ngày là một khởi đầu mới.'] }
   storm: { name: 'Storm', display: '&7[&#778899&lꜱ&#708090&lᴛ&#2F4F4F&lᴏ&#708090&lʀ&#778899&lᴍ&7]', rarity: rare, price: 50, lore: ['&fCơn bão quét qua chiến trường.'] }
-  winter: { name: 'Winter', display: '&f[&#FFFFFF&lᴡ&#F0F8FF&lɪ&#E6E6FA&lɴ&#D8BFD8&lᴛ&#DDA0DD&lᴇ&#DA70D6&lʀ&f]', rarity: seasonal, price: -1, lore: ['&fLạnh mấy cũng chẳng sao, vẫn cứ là mình.'] }
-  spring: { name: 'Spring', display: '&a[&#98FB98&lꜱ&#ADFF2F&lᴘ&#7FFF00&lʀ&#32CD32&lɪ&#00FF00&lɴ&#3CB371&lɢ&a]', rarity: seasonal, price: -1, lore: ['&fTươi mới, mang sức sống cho cả bang.'] }
-  summer: { name: 'Summer', display: '&e[&#FFFF00&lꜱ&#FFD700&lᴜ&#FFA500&lᴍ&#FF8C00&lᴍ&#FF7F50&lᴇ&#FF6347&lʀ&e]', rarity: seasonal, price: -1, lore: ['&fVui vẻ, nắng nóng mấy cũng đi chơi.'] }
-  autumn: { name: 'Autumn', display: '&6[&#D2691E&lᴀ&#CD853F&lᴜ&#A0522D&lᴛ&#8B4513&lᴜ&#800000&lᴍ&#8B0000&lɴ&6]', rarity: seasonal, price: -1, lore: ['&fTrầm lắng, nhẹ nhàng như lá rơi.'] }
+  winter: { name: 'Winter', display: '&f[&#FFFFFF&lᴡ&#F0F8FF&lɪ&#E6E6FA&lɴ&#D8BFD8&lᴛ&#DDA0DD&lᴇ&#DA70D6&lʀ&f]', rarity: rare, price: 50, lore: ['&fLạnh mấy cũng chẳng sao, vẫn cứ là mình.'] }
+  spring: { name: 'Spring', display: '&a[&#98FB98&lꜱ&#ADFF2F&lᴘ&#7FFF00&lʀ&#32CD32&lɪ&#00FF00&lɴ&#3CB371&lɢ&a]', rarity: rare, price: 50, lore: ['&fTươi mới, mang sức sống cho cả bang.'] }
+  summer: { name: 'Summer', display: '&e[&#FFFF00&lꜱ&#FFD700&lᴜ&#FFA500&lᴍ&#FF8C00&lᴍ&#FF7F50&lᴇ&#FF6347&lʀ&e]', rarity: rare, price: 50, lore: ['&fVui vẻ, nắng nóng mấy cũng đi chơi.'] }
+  autumn: { name: 'Autumn', display: '&6[&#D2691E&lᴀ&#CD853F&lᴜ&#A0522D&lᴛ&#8B4513&lᴜ&#800000&lᴍ&#8B0000&lɴ&6]', rarity: rare, price: 50, lore: ['&fTrầm lắng, nhẹ nhàng như lá rơi.'] }
   candy: { name: 'Candy', display: '&d[&#FFC0CB&lᴄ&#FFB6C1&lᴀ&#FF69B4&lɴ&#FF1493&lᴅ&#DB7093&lʏ&d]', rarity: rare, price: 50, lore: ['&fNgọt ngào, nói chuyện ai cũng thích.'] }
   cookie: { name: 'Cookie', display: '&6[&#D2691E&lᴄ&#CD853F&lᴏ&#A0522D&lᴏ&#8B4513&lᴋ&#800000&lɪ&#8B0000&lᴇ&6]', rarity: rare, price: 50, lore: ['&fGiòn tan, ai gặp cũng muốn làm bạn.'] }
   cupcake: { name: 'Cupcake', display: '&d[&#FFB6C1&lᴄ&#FF69B4&lᴜ&#FF1493&lᴘ&#DB7093&lᴄ&#C71585&lᴀ&#DA70D6&lᴋ&#BA55D3&lᴇ&d]', rarity: epic, price: 85, lore: ['&fNhỏ xinh nhưng ai cũng quý.'] }
@@ -153,9 +163,11 @@ rank-colors:
   blue: { name: 'Deep Blue', color: '&#3F5BFF', material: LAPIS_LAZULI }
 
 # messages: %victim% = người chết, %killer% = bạn (tô màu theo Kill Message Color), mỗi lần hạ lấy ngẫu nhiên 1 câu
+# rarity: common / rare / epic (epic không bán)
 kill-messages:
   radioactive:
     name: 'Radioactive'
+    rarity: epic
     material: SLIME_BALL
     messages:
       - '%victim% bị phóng xạ của %killer% làm tan chảy'
@@ -163,6 +175,7 @@ kill-messages:
       - '%victim% bị %killer% phân rã thành nguyên tử'
   meatball:
     name: 'Meatball'
+    rarity: common
     material: COOKED_BEEF
     messages:
       - '%victim% bị %killer% vo tròn thành viên thịt băm'
@@ -170,6 +183,7 @@ kill-messages:
       - '%killer% băm %victim% làm nhân bánh'
   inferno:
     name: 'Inferno'
+    rarity: epic
     material: BLAZE_POWDER
     messages:
       - '%victim% bị %killer% hoá thành đống tro tàn'
@@ -177,6 +191,7 @@ kill-messages:
       - '%victim% không chịu nổi biển lửa của %killer%'
   potato:
     name: 'Potato'
+    rarity: common
     material: BAKED_POTATO
     messages:
       - '%victim% bị %killer% nghiền nát như khoai tây nghiền'
@@ -185,6 +200,7 @@ kill-messages:
       - '%killer% vừa thu hoạch được một củ khoai biết đi là %victim%'
   feather:
     name: 'Feather'
+    rarity: common
     material: FEATHER
     messages:
       - '%victim% bị %killer% cù lét tới mức đăng xuất khỏi cuộc đời'
@@ -192,6 +208,7 @@ kill-messages:
       - '%victim% nhẹ tênh bay khỏi chiến trường dưới tay %killer%'
   cannon:
     name: 'Cannon'
+    rarity: rare
     material: FIRE_CHARGE
     messages:
       - '%victim% bị %killer% bắn văng bằng đại bác'
@@ -199,6 +216,7 @@ kill-messages:
       - '%victim% ăn trọn cú đại bác của %killer%, hết cứu'
   bubble:
     name: 'Bubble'
+    rarity: common
     material: SLIME_BLOCK
     messages:
       - '%victim% bị %killer% chọc cái "póc" vỡ như bong bóng'
@@ -206,6 +224,7 @@ kill-messages:
       - '%victim% vỡ tan như bọt biển trước %killer%'
   frost:
     name: 'Frost'
+    rarity: epic
     material: PACKED_ICE
     messages:
       - '%victim% đóng băng trước %killer%'
@@ -213,6 +232,7 @@ kill-messages:
       - '%victim% gặp gió mùa đông bắc từ %killer%, chịu không nổi'
   galaxy:
     name: 'Galaxy'
+    rarity: epic
     material: NETHER_STAR
     messages:
       - '%victim% được %killer% gửi thẳng lên cung trăng'
@@ -220,6 +240,7 @@ kill-messages:
       - '%victim% bị %killer% tiễn ra ngoài vũ trụ'
   blade:
     name: 'Blade'
+    rarity: rare
     material: IRON_SWORD
     messages:
       - '%victim% bị %killer% chém làm đôi'
@@ -228,6 +249,7 @@ kill-messages:
       - '%killer% kết liễu %victim% gọn lẹ bằng một đường kiếm'
   tear:
     name: 'Tear'
+    rarity: rare
     material: GHAST_TEAR
     messages:
       - '%victim% khóc hết nước mắt trước khi nằm xuống dưới tay %killer%'
@@ -235,6 +257,7 @@ kill-messages:
       - '%victim% chìm trong nước mắt dưới tay %killer%'
   archer:
     name: 'Archer'
+    rarity: rare
     material: BOW
     messages:
       - '%victim% ăn một mũi tên thẳng vào tim từ %killer%'
@@ -242,6 +265,7 @@ kill-messages:
       - '%victim% bị %killer% găm tên từ xa'
   shadow:
     name: 'Shadow'
+    rarity: epic
     material: COAL
     messages:
       - '%victim% vừa bị bóng tối của %killer% nuốt chửng'
@@ -249,6 +273,7 @@ kill-messages:
       - '%victim% vừa bị %killer% thông bất thình lình từ phía sau'
   lightning:
     name: 'Lightning'
+    rarity: epic
     material: BLAZE_ROD
     messages:
       - '%victim% bị %killer% gọi sét đánh thẳng vào đầu'
@@ -256,6 +281,7 @@ kill-messages:
       - '%victim% đen thui sau cú sét của %killer%'
   devil:
     name: 'Devil'
+    rarity: epic
     material: NETHER_WART
     messages:
       - '%victim% bị %killer% lôi xuống thẳng tầng 18 địa ngục'
@@ -263,6 +289,7 @@ kill-messages:
       - '%victim% rơi vào lửa địa ngục của %killer%'
   starfall:
     name: 'Starfall'
+    rarity: epic
     material: NETHER_STAR
     messages:
       - '%victim% bị sao băng của %killer% rớt trúng đầu'
@@ -270,6 +297,7 @@ kill-messages:
       - '%victim% bị %killer% tiễn thành bụi sao'
   redstone:
     name: 'Redstone'
+    rarity: rare
     material: REDSTONE
     messages:
       - '%victim% bị %killer% làm chập mạch não'
@@ -277,6 +305,7 @@ kill-messages:
       - '%victim% bị %killer% đấu sai dây, cháy luôn'
   ender:
     name: 'Ender'
+    rarity: epic
     material: ENDER_PEARL
     messages:
       - '%victim% bị %killer% dịch chuyển vào hư không'
@@ -284,6 +313,7 @@ kill-messages:
       - '%victim% biến mất không một lời từ biệt dưới tay %killer%'
   king:
     name: 'King'
+    rarity: epic
     material: GOLDEN_SWORD
     messages:
       - '%victim% phải quỳ rạp trước hoàng đế %killer%'
@@ -291,6 +321,7 @@ kill-messages:
       - '%victim% không xứng chạm vào ngai vàng của %killer%'
   jungle:
     name: 'Jungle'
+    rarity: rare
     material: JUNGLE_SAPLING
     messages:
       - '%victim% lạc đường rồi bị %killer% tóm gọn trong rừng'
@@ -298,6 +329,7 @@ kill-messages:
       - '%victim% bị dây leo của %killer% trói chặt rồi tiễn đi'
   tnt:
     name: 'TNT'
+    rarity: rare
     material: TNT
     messages:
       - '%victim% bị %killer% cho nổ banh xác'
@@ -305,6 +337,7 @@ kill-messages:
       - '%victim% dẫm trúng mìn TNT của %killer%, toang'
   sleepy:
     name: 'Sleepy'
+    rarity: rare
     material: RED_BED
     messages:
       - '%victim% bị %killer% cho ngủ luôn'
@@ -312,6 +345,7 @@ kill-messages:
       - '%killer% hát ru nhẹ nhàng đưa %victim% vào giấc mộng đẹp'
   spear:
     name: 'Spear'
+    rarity: rare
     material: IRON_SPEAR
     messages:
       - '%victim% bị %killer% xiên thẳng như xiên nướng'
@@ -319,6 +353,7 @@ kill-messages:
       - '%victim% né không kịp mũi giáo của %killer%'
   rose:
     name: 'Rose'
+    rarity: rare
     material: POPPY
     messages:
       - '%victim% nhận đoá hồng "tiễn đưa" từ %killer%'
@@ -326,6 +361,7 @@ kill-messages:
       - '%victim% đâm trúng gai hoa hồng của %killer%, đứt tay rồi'
   sunflower:
     name: 'Sunflower'
+    rarity: rare
     material: SUNFLOWER
     messages:
       - '%victim% bị %killer% dìm cho không ngóc đầu lên nổi'
@@ -333,6 +369,7 @@ kill-messages:
       - '%victim% bị %killer% phơi nắng tới khô đét'
   treasure:
     name: 'Treasure'
+    rarity: epic
     material: EMERALD
     messages:
       - '%victim% bị %killer% vét sạch túi không còn xu nào'
@@ -340,6 +377,7 @@ kill-messages:
       - '%victim% trắng tay sau một pha gặp gỡ %killer%'
   golden:
     name: 'Golden'
+    rarity: rare
     material: GOLDEN_SHOVEL
     messages:
       - '%victim% bị %killer% chôn cất sang chảnh trong vàng'
@@ -347,6 +385,7 @@ kill-messages:
       - '%victim% bị %killer% gõ thẳng bằng thỏi vàng nguyên chất'
   carrot:
     name: 'Carrot'
+    rarity: common
     material: CARROT
     messages:
       - '%victim% bị %killer% gặm nham nhở như củ cà rốt'
@@ -354,6 +393,7 @@ kill-messages:
       - '%victim% bị %killer% thái lát trộn salad luôn'
   egg:
     name: 'Egg'
+    rarity: common
     material: EGG
     messages:
       - '%victim% bị %killer% chọi trứng thẳng mặt'
@@ -361,6 +401,7 @@ kill-messages:
       - '%victim% bị %killer% chiên thành trứng ốp la cháy cạnh'
   firework:
     name: 'Firework'
+    rarity: epic
     material: FIREWORK_ROCKET
     messages:
       - '%victim% ra đi rực rỡ như pháo hoa đêm giao thừa nhờ %killer%'
@@ -368,6 +409,7 @@ kill-messages:
       - '%victim% nổ tung rực rỡ dưới tay %killer%'
   sand:
     name: 'Sand'
+    rarity: common
     material: SAND
     messages:
       - '%victim% bị %killer% vùi trong cát'
@@ -375,6 +417,7 @@ kill-messages:
       - '%victim% bị %killer% vùi sâu dưới cát'
   scholar:
     name: 'Scholar'
+    rarity: common
     material: BOOKSHELF
     messages:
       - '%victim% bị %killer% cho ăn hành bằng IQ'
@@ -382,6 +425,7 @@ kill-messages:
       - '%victim% rớt môn trước đề bài của %killer%'
   paper:
     name: 'Paper'
+    rarity: common
     material: PAPER
     messages:
       - '%victim% bị %killer% gấp gọn như tờ giấy A4'
@@ -389,6 +433,7 @@ kill-messages:
       - '%victim% bị %killer% xé đôi không thương tiếc'
   cookie:
     name: 'Cookie'
+    rarity: common
     material: COOKIE
     messages:
       - '%victim% vỡ vụn như bánh quy trước %killer%'
@@ -396,6 +441,7 @@ kill-messages:
       - '%victim% bị %killer% chén sạch không chừa một mẩu'
   bone:
     name: 'Bone'
+    rarity: common
     material: BONE
     messages:
       - '%victim% bị %killer% bẻ gãy xương'
@@ -403,6 +449,7 @@ kill-messages:
       - '%killer% vừa tìm được món đồ chơi mới cho chó là %victim%'
   pumpkin:
     name: 'Pumpkin'
+    rarity: common
     material: CARVED_PUMPKIN
     messages:
       - '%victim% bị %killer% khắc như bí ngô'
@@ -449,11 +496,11 @@ default-join-message: '&8[&a+&8] &e%player% &bvừa gia nhập chiến trường
 # Câu khi thoát server (mọi người). '' = để plugin khác / vanilla.
 quit-message: '&8[&c-&8] &e%player% &bđã rời khỏi chiến trường!'
 
-# messages: %player% = người vào, mỗi lần vào lấy ngẫu nhiên 1 câu; tier chỉ để hiển thị
+# messages: %player% = người vào, mỗi lần vào lấy ngẫu nhiên 1 câu; rarity: common / rare / epic (epic không bán)
 join-messages:
   bouncy:
     name: 'Bouncy'
-    tier: 'Bậc 2'
+    rarity: rare
     material: SLIME_BLOCK
     messages:
       - '&a%player% nảy tưng tưng đáp xuống chiến trường!'
@@ -461,7 +508,7 @@ join-messages:
       - '&aCó ai thấy gì không? À, %player% vừa nhảy vào!'
   carry:
     name: 'Carry'
-    tier: 'Bậc 3'
+    rarity: epic
     material: SADDLE
     messages:
       - '&6%player% đã tới, team chuẩn bị được gánh!'
@@ -469,7 +516,7 @@ join-messages:
       - '&6Gọi gì mà gọi, %player% tới gánh team đây!'
   adventure:
     name: 'Adventure'
-    tier: 'Bậc 2'
+    rarity: rare
     material: FILLED_MAP
     messages:
       - '&b%player% chính thức bắt đầu chuyến phiêu lưu!'
@@ -477,7 +524,7 @@ join-messages:
       - '&b%player% vừa đặt chân tới vùng đất mới!'
   royal:
     name: 'Royal'
-    tier: 'Bậc 3'
+    rarity: epic
     material: GOLDEN_HELMET
     messages:
       - '&e&lTất cả quỳ xuống! &6%player% &e&lđã giá lâm!'
@@ -485,7 +532,7 @@ join-messages:
       - '&e&lTrải thảm đỏ mau! &6%player% &e&lđang tới!'
   storm:
     name: 'Storm'
-    tier: 'Bậc 2'
+    rarity: rare
     material: LIGHTNING_ROD
     messages:
       - '&9%player% vừa kéo tới cùng một cơn bão!'
@@ -493,7 +540,7 @@ join-messages:
       - '&9Có biến rồi! %player% vừa đáp xuống chiến trường!'
   ninja:
     name: 'Ninja'
-    tier: 'Bậc 1'
+    rarity: common
     material: BLACK_DYE
     messages:
       - '&8%player% lặng lẽ xuất hiện, không ai hay biết...'
@@ -501,7 +548,7 @@ join-messages:
       - '&8%player% đã trà trộn vào chiến trường mà không ai nhận ra...'
   party:
     name: 'Party'
-    tier: 'Bậc 1'
+    rarity: common
     material: CAKE
     messages:
       - '&d%player% mang bánh tới rồi, mở tiệc thôi!'
@@ -509,7 +556,7 @@ join-messages:
       - '&d%player% xuất hiện, server nay có tiệc!'
   pirate:
     name: 'Pirate'
-    tier: 'Bậc 2'
+    rarity: rare
     material: OAK_BOAT
     messages:
       - '&6Ahoy! &eThuyền trưởng %player% đã cập bến!'
@@ -517,7 +564,7 @@ join-messages:
       - '&6Giương buồm! &eHải tặc %player% đã lên đảo!'
   dragon:
     name: 'Dragon'
-    tier: 'Bậc 3'
+    rarity: epic
     material: DRAGON_HEAD
     messages:
       - '&5%player% đáp xuống từ trên trời cao!'
@@ -525,7 +572,7 @@ join-messages:
       - '&5%player% cưỡi rồng tới, nhường đường nào!'
   miner:
     name: 'Miner'
-    tier: 'Bậc 1'
+    rarity: common
     material: IRON_PICKAXE
     messages:
       - '&7%player% đào một đường và chui vào server!'
@@ -535,7 +582,7 @@ join-messages:
   # --- Bậc 1 ---
   villager:
     name: 'Villager'
-    tier: 'Bậc 1'
+    rarity: common
     material: EMERALD
     messages:
       - '&aHrrrrn! &e%player% &avừa mở cửa bước vào!'
@@ -543,7 +590,7 @@ join-messages:
       - '&a%player% xuất hiện với tiếng "HMMM" đầy uy tín!'
   afk:
     name: 'AFK'
-    tier: 'Bậc 1'
+    rarity: common
     material: CLOCK
     messages:
       - '&7%player% vừa vào server... chắc lại sắp treo máy!'
@@ -551,7 +598,7 @@ join-messages:
       - '&7%player% vào điểm danh rồi đi pha mì tôm!'
   chicken:
     name: 'Chicken'
-    tier: 'Bậc 1'
+    rarity: common
     material: EGG
     messages:
       - '&fCục tác! &e%player% &fđã đáp cánh xuống server!'
@@ -559,7 +606,7 @@ join-messages:
       - '&fGà chiến &e%player% &fchính thức nhập cuộc!'
   sleepy-join:
     name: 'Sleepy'
-    tier: 'Bậc 1'
+    rarity: common
     material: RED_BED
     messages:
       - '&d%player% vừa ngủ dậy đã vội mở máy vào server!'
@@ -568,7 +615,7 @@ join-messages:
   # --- Bậc 2 ---
   hacker:
     name: 'Hacker'
-    tier: 'Bậc 2'
+    rarity: rare
     material: COMMAND_BLOCK
     messages:
       - '&2[SYSTEM] &a%player% đã bypass thành công vào server!'
@@ -576,7 +623,7 @@ join-messages:
       - '&2%player% xâm nhập hệ thống cực mượt!'
   rich:
     name: 'Rich Kid'
-    tier: 'Bậc 2'
+    rarity: rare
     material: DIAMOND
     messages:
       - '&bTing ting! Đại gia &e%player% &bvừa nạp VIP vào server!'
@@ -584,7 +631,7 @@ join-messages:
       - '&b%player% bước vào với mùi tiền thoang thoảng!'
   tryhard:
     name: 'Tryhard'
-    tier: 'Bậc 2'
+    rarity: rare
     material: NETHERITE_SWORD
     messages:
       - '&cBật chế độ nghiêm túc, &e%player% &cđã vào phòng!'
@@ -592,7 +639,7 @@ join-messages:
       - '&cCẩn thận! Dân chơi hệ tryhard &e%player% &cđã tới!'
   ghost:
     name: 'Ghost'
-    tier: 'Bậc 2'
+    rarity: rare
     material: SOUL_LANTERN
     messages:
       - '&fTự nhiên thấy lạnh sống lưng... hoá ra &7%player% &fvừa vào!'
@@ -600,7 +647,7 @@ join-messages:
       - '&fHù! &7%player% &fđã xuất hiện sau lưng bạn!'
   zombie:
     name: 'Zombie'
-    tier: 'Bậc 2'
+    rarity: rare
     material: ZOMBIE_HEAD
     messages:
       - '&2%player% vừa bò lên từ dưới mồ!'
@@ -608,7 +655,7 @@ join-messages:
       - '&2Tưởng đã ngủm, ai ngờ %player% hồi sinh!'
   phantom:
     name: 'Phantom'
-    tier: 'Bậc 2'
+    rarity: rare
     material: PHANTOM_MEMBRANE
     messages:
       - '&5%player% vừa bay xuống từ cơn ác mộng!'
@@ -617,7 +664,7 @@ join-messages:
   # --- Bậc 3 ---
   boss:
     name: 'Final Boss'
-    tier: 'Bậc 3'
+    rarity: epic
     material: WITHER_SKELETON_SKULL
     messages:
       - '&4&l[CẢNH BÁO] &cTrùm cuối &e&l%player% &cđã thức tỉnh!'
@@ -625,7 +672,7 @@ join-messages:
       - '&4Cả server nín thở, &e&l%player% &4vừa bước vào!'
   anime:
     name: 'Main Character'
-    tier: 'Bậc 3'
+    rarity: epic
     material: ENCHANTED_GOLDEN_APPLE
     messages:
       - '&6&lNhân vật chính &e&l%player% &6&lđã tới giải cứu thế giới!'
@@ -633,7 +680,7 @@ join-messages:
       - '&6Plot armor đã bật, &e&l%player% &6chính thức tham chiến!'
   void:
     name: 'Void'
-    tier: 'Bậc 3'
+    rarity: epic
     material: CRYING_OBSIDIAN
     messages:
       - '&5&l%player% &dxé rách không gian bước ra từ hư vô!'
@@ -641,7 +688,7 @@ join-messages:
       - '&5%player% bước ra từ chiều không gian khác!'
   god:
     name: 'Godlike'
-    tier: 'Bậc 3'
+    rarity: epic
     material: BEACON
     messages:
       - '&e&l[THẦN THÁNH] &6&l%player% &e&lvừa hạ phàm!'
@@ -649,7 +696,7 @@ join-messages:
       - '&e&l%player% &exuất hiện, mọi quy luật đều bị phá vỡ!'
   warrior:
     name: 'Warrior'
-    tier: 'Bậc 3'
+    rarity: epic
     material: DIAMOND_SWORD
     messages:
       - '&cChiến thần %player% đã chính thức nhập cuộc!'
@@ -657,7 +704,7 @@ join-messages:
       - '&c%player% xuất hiện, trận chiến giờ mới bắt đầu!'
   astronaut:
     name: 'Astronaut'
-    tier: 'Bậc 3'
+    rarity: epic
     material: NETHER_STAR
     messages:
       - '&bPhi hành gia %player% vừa hạ cánh xuống Trái Đất!'

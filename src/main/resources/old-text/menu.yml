@@ -524,3 +524,17 @@ goldshop.join-messages.lore~2:
   - '&fvới tin vào server này!'
   - ''
   - '&fTin vào server: &d%name% &7(%tier%)'
+tabs.kill-messages.item.name: '&#FF5555%name%'
+tabs.join-messages.item.name: '&#55FF55%name% &7(%tier%)'
+goldshop.kill-messages.lore~3:
+  - ''
+  - '&fNổi bật giữa đám đông với'
+  - '&fthông báo hạ thật chất này!'
+  - ''
+  - '&fThông báo hạ: &a%name%'
+goldshop.join-messages.lore~3:
+  - ''
+  - '&fVào server thật ấn tượng'
+  - '&fvới thông báo khi vào máy chủ này!'
+  - ''
+  - '&fThông báo khi vào máy chủ: &d%name% &7(%tier%)'

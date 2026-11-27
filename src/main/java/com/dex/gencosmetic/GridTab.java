@@ -209,6 +209,8 @@ public final class GridTab implements MenuTab {
             for (String e : plugin.cosmetics().ids(t)) {
                 if (rarity.equalsIgnoreCase("all") || rarity.equalsIgnoreCase(plugin.cosmetics().entry(t, e).str("rarity", ""))) ids.add(e);
             }
+            // a rarity no tag has any more (seasonal / special of an older menu.yml) is not shown
+            if (ids.isEmpty() && !rarity.equalsIgnoreCase("all")) continue;
             int slot = c.integer("slot", 2);
             if (key.equals(current)) pane.slot(slot + 9, lit, null);
             pane.slot(slot, Icons.of(cats, key, Material.WHITE_CONCRETE, "owned", plugin.cosmetics().owned(p, t, ids),
@@ -227,7 +229,7 @@ public final class GridTab implements MenuTab {
         String color = c.str("color", "");
         Object[] ph = new Object[]{"name", c.str("name", e), "display", c.str("display", c.str("name", e)), "price",
                 Numbers.grouped(Math.max(0, price)), "color", color.startsWith("&") ? color : "", "player", p.getName(),
-                "rank", rank(p), "tier", c.str("tier", "")};
+                "rank", rank(p), "rarity", plugin.cosmetics().rarityName(c), "tier", plugin.cosmetics().rarityName(c)};
         String gcolor = "";
         String gpreview = "";
         if (t == Cosmetics.Type.GLOW) {

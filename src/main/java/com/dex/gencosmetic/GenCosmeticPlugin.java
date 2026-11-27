@@ -28,6 +28,7 @@ public final class GenCosmeticPlugin extends JavaPlugin {
     private volatile Cfg menu;
     private volatile Cfg messages;
     private Cosmetics cosmetics;
+    private Vouchers vouchers;
     private Object papi;
 
     @Override
@@ -38,6 +39,8 @@ public final class GenCosmeticPlugin extends JavaPlugin {
         reload();
         cosmetics = new Cosmetics(this);
         getServer().getPluginManager().registerEvents(cosmetics, this);
+        vouchers = new Vouchers(this);
+        getServer().getPluginManager().registerEvents(vouchers, this);
         getServer().getScheduler().runTaskTimer(this, cosmetics::tickGlow, 20L,
                 Math.max(2, data.integer("glow-animation-ticks", 10)));
         Bukkit.getScheduler().runTask(this, () -> {
@@ -144,6 +147,35 @@ public final class GenCosmeticPlugin extends JavaPlugin {
                 messages(s, "admin-done", "player", a[1], "type", type.key, "id", a[3]);
                 return true;
             }
+            case "item" -> {
+                if (a.length < 4) break;
+                Player target = Bukkit.getPlayerExact(a[1]);
+                Cosmetics.Type type = null;
+                for (Cosmetics.Type t : Cosmetics.Type.values()) if (t.key.equalsIgnoreCase(a[2])) type = t;
+                if (type == null || cosmetics.entry(type, a[3]) == null) {
+                    messages(s, "admin-bad-args");
+                    return true;
+                }
+                if (target == null) {
+                    messages(s, "voucher-offline");
+                    return true;
+                }
+                int amount = 1;
+                try {
+                    if (a.length > 4) amount = Math.max(1, Math.min(64, Integer.parseInt(a[4])));
+                } catch (NumberFormatException ignored) {
+                    // 1
+                }
+                var item = vouchers.create(type, a[3], amount);
+                // full inventory: the rest drops at his feet
+                for (var left : target.getInventory().addItem(item).values()) {
+                    target.getWorld().dropItemNaturally(target.getLocation(), left);
+                }
+                Cfg e = cosmetics.entry(type, a[3]);
+                messages(s, "voucher-given", "player", target.getName(), "amount", amount, "type", vouchers.typeName(type),
+                        "name", e.str("display", e.str("name", a[3])));
+                return true;
+            }
             default -> {
             }
         }
@@ -155,11 +187,13 @@ public final class GenCosmeticPlugin extends JavaPlugin {
     public List<String> onTabComplete(CommandSender s, Command command, String alias, String[] a) {
         List<String> out = new ArrayList<>();
         if (!command.getName().equalsIgnoreCase("gencosmetic") || !s.hasPermission("gencosmetic.admin")) return out;
-        if (a.length == 1) out.addAll(List.of("reload", "give", "take"));
+        if (a.length == 1) out.addAll(List.of("reload", "give", "take", "item"));
         else if (a.length == 2) for (Player p : Bukkit.getOnlinePlayers()) out.add(p.getName());
         else if (a.length == 3) for (Cosmetics.Type t : Cosmetics.Type.values()) out.add(t.key);
         else if (a.length == 4) {
             for (Cosmetics.Type t : Cosmetics.Type.values()) if (t.key.equalsIgnoreCase(a[2])) out.addAll(cosmetics.ids(t));
+        } else if (a.length == 5 && a[0].equalsIgnoreCase("item")) {
+            out.addAll(List.of("1", "5", "10", "64"));
         }
         String last = a[a.length - 1].toLowerCase(Locale.ROOT);
         out.removeIf(x -> !x.toLowerCase(Locale.ROOT).startsWith(last));

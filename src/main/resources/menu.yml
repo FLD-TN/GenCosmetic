@@ -2,7 +2,7 @@
 # Mỗi tab: type (loại dữ liệu trong cosmetics.yml), title, icon (cột trái), slots (ô hiện món, theo thứ tự),
 # prev / next (ô mũi tên trang), footer (ô: món + action), item (tên / lore / trạng thái của món).
 # action: goldshop | view2 (mở trang phụ) | view1 (quay lại) | tab:<id tab> | command:<lệnh>
-# Placeholder món: %name% %display% %price% %color% %player% %rank% %tier%; dòng '%messages%' = các câu của món,
+# Placeholder món: %name% %display% %price% %color% %player% %rank% %rarity%; dòng '%messages%' = các câu của món,
 # dòng '%lore%' = lore riêng của món.
 
 goldshop-tab: 'xushop:ranks'
@@ -114,41 +114,6 @@ tabs:
           - '&#FFAA00&l◦&#FFAA00 Đã mở: %owned%/%total%'
           - ''
           - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
-      seasonal:
-        slot: 7
-        rarity: seasonal
-        material: RED_CONCRETE
-        name: '&#FF5555Danh hiệu theo mùa'
-        lore:
-          - '&7Nhóm danh hiệu'
-          - ''
-          - '&#FF5555Toàn bộ danh hiệu theo mùa'
-          - '&fgồm cả đồ &esự kiện lễ hội&f.'
-          - ''
-          - '&fNhững danh hiệu này chỉ có'
-          - '&ftrong lúc reset mùa hoặc'
-          - '&fsự kiện giới hạn, rất hiếm có.'
-          - ''
-          - '&#FF5555&l◦&#FF5555 Đã mở: %owned%/%total%'
-          - ''
-          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
-      special:
-        slot: 8
-        rarity: special
-        material: MAGENTA_CONCRETE
-        name: '&#FF6EC7Danh hiệu đặc biệt'
-        lore:
-          - '&7Nhóm danh hiệu'
-          - ''
-          - '&#FF6EC7Toàn bộ danh hiệu đặc biệt'
-          - '&fdành cho thành viên nổi bật của cộng đồng.'
-          - ''
-          - '&7Đây là vinh danh riêng'
-          - '&7cho người đóng góp cho cộng đồng.'
-          - ''
-          - '&#FF6EC7&l◦&#FF6EC7 Đã mở: %owned%/%total%'
-          - ''
-          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
     item:
       name: '%display%'
       # chưa sở hữu / đã sở hữu
@@ -214,7 +179,7 @@ tabs:
     prev: 49
     next: 51
     item:
-      name: '&#FF5555%name%'
+      name: '&#FF5555%name% &8(%rarity%&8)'
       lore:
         - '&7Thông báo hạ'
         - ''
@@ -352,7 +317,7 @@ tabs:
     prev: 48
     next: 52
     item:
-      name: '&#55FF55%name% &7(%tier%)'
+      name: '&#55FF55%name% &8(%rarity%&8)'
       lore:
         - '&7Thông báo khi vào máy chủ'
         - ''
@@ -379,7 +344,7 @@ tabs:
     footer:
 
 # ------------------------------------------------------------------ Goldshop > Cosmetics (Pika "Voucher")
-# %name% %display% %color% %rarity% %tier%. GenCore thêm dòng giá + "Click to purchase".
+# %name% %display% %color% %rarity%. GenCore thêm dòng giá + "Click to purchase".
 goldshop:
   rarities:
     common: '&aThường'
@@ -419,7 +384,7 @@ goldshop:
       - '&fNổi bật giữa đám đông với'
       - '&fthông báo hạ thật chất này!'
       - ''
-      - '&fThông báo hạ: &a%name%'
+      - '&fThông báo hạ: &a%name% &8(%rarity%&8)'
   join-messages:
     name: '&fPhiếu Thông báo khi vào máy chủ &d&l%name%'
     lore:
@@ -427,5 +392,76 @@ goldshop:
       - '&fVào server thật ấn tượng'
       - '&fvới thông báo khi vào máy chủ này!'
       - ''
-      - '&fThông báo khi vào máy chủ: &d%name% &7(%tier%)'
+      - '&fThông báo khi vào máy chủ: &d%name% &8(%rarity%&8)'
 
+# ------------------------------------------------------------------ Phiếu cosmetic
+# /gencosmetic item <người> <loại> <mã> [số lượng]: phiếu làm quà / bỏ vào crate, chuột phải để mở khoá món.
+# Phiếu nhận ra bằng dữ liệu ẩn, sửa chữ ở đây không làm hỏng phiếu cũ.
+# %name% %display% %color% %rarity% %desc%; dòng '%messages%' = các câu của món; material trống = icon của món
+voucher:
+  sample-player: 'Bạn'
+  sample-victim: 'Người chơi'
+  types:
+    tags: 'Danh hiệu'
+    rank-colors: 'Màu rank'
+    kill-messages: 'Thông báo hạ'
+    kill-colors: 'Màu tên thông báo hạ'
+    glow: 'Glow'
+    join-messages: 'Thông báo khi vào máy chủ'
+  # thêm vào cuối lore mọi phiếu
+  lore-end:
+    - ''
+    - '&cLưu ý! &fDùng một lần, đã sở hữu'
+    - '&fthì phiếu không bị trừ.'
+    - ''
+    - '&8[&#7CFC9AChuột phải để mở khoá&8]'
+  tags:
+    material: NAME_TAG
+    name: '&fPhiếu Danh hiệu %display%'
+    lore:
+      - '&7Phiếu danh hiệu'
+      - ''
+      - ' &fXem trước: %display%'
+      - ' &fĐộ hiếm: %rarity%'
+      - ' %desc%'
+  rank-colors:
+    material: ''
+    name: '&fPhiếu Màu rank %color%%name%'
+    lore:
+      - '&7Phiếu màu rank'
+      - ''
+      - ' &fXem trước: %color%[Rank]'
+  kill-messages:
+    material: ''
+    name: '&fPhiếu Thông báo hạ &#FF5555%name%'
+    lore:
+      - '&7Phiếu thông báo hạ'
+      - ''
+      - ' &fĐộ hiếm: %rarity%'
+      - ''
+      - '&fXem trước:'
+      - '%messages%'
+  kill-colors:
+    material: ''
+    name: '&fPhiếu Màu tên %color%%name%'
+    lore:
+      - '&7Phiếu màu tên thông báo hạ'
+      - ''
+      - ' &fXem trước: %color%Bạn'
+  glow:
+    material: ''
+    name: '&fPhiếu Glow %color%%name%'
+    lore:
+      - '&7Phiếu màu phát sáng'
+      - ''
+      - ' &fMàu: %color%%name%'
+  join-messages:
+    material: ''
+    name: '&fPhiếu Thông báo khi vào &#55FF55%name%'
+    lore:
+      - '&7Phiếu thông báo khi vào máy chủ'
+      - ''
+      - ' &fĐộ hiếm: %rarity%'
+      - ''
+      - '&fXem trước:'
+      - '%messages%'

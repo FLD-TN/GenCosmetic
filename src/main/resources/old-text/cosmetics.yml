@@ -802,3 +802,15 @@ join-messages.miner.messages~3:
   - '&7%player% đào đường chui vào server!'
   - '&7%player% chui lên từ dưới lòng đất!'
   - '&7%player% vác cuốc tới chiến trường!'
+tags.legend.rarity: 'special'
+tags.legend.price: -1
+tags.veteran.rarity: 'special'
+tags.veteran.price: -1
+tags.winter.rarity: 'seasonal'
+tags.winter.price: -1
+tags.spring.rarity: 'seasonal'
+tags.spring.price: -1
+tags.summer.rarity: 'seasonal'
+tags.summer.price: -1
+tags.autumn.rarity: 'seasonal'
+tags.autumn.price: -1

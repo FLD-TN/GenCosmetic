@@ -1,0 +1,5 @@
+# Chữ mặc định của jar trước. Dòng nào trên server còn đúng chữ này thì dùng chữ mới của jar.
+admin-help:
+  - '&#FFD166/gencosmetic reload'
+  - '&#FFD166/gencosmetic give <người> <loại> <mã> &7- tặng (tags, rank-colors, kill-messages, kill-colors, glow, join-messages)'
+  - '&#FFD166/gencosmetic take <người> <loại> <mã> &7- thu lại'

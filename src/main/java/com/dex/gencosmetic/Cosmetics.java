@@ -71,9 +71,29 @@ public final class Cosmetics implements Listener {
         return cfg().keys(t.key);
     }
 
+    /**
+     * Price in Xu, -1 = not sold. A rarity listed in {@code not-for-sale.<type>} is never sold (legendary tags, epic
+     * kill / join messages: owner 27/11/2026); else the item's {@code price}, the {@code rarity-price.<type>.<rarity>},
+     * then {@code default-price.<type>}.
+     */
     public long price(Type t, String id) {
         Cfg e = entry(t, id);
-        return e == null ? -1 : e.longValue("price", cfg().longValue("default-price." + t.key, 0));
+        if (e == null) return -1;
+        String r = e.str("rarity", "").toLowerCase(Locale.ROOT);
+        if (!r.isEmpty()) {
+            for (String x : cfg().list("not-for-sale." + t.key)) if (x.trim().equalsIgnoreCase(r)) return -1;
+        }
+        if (e.has("price")) return e.longValue("price", 0);
+        if (!r.isEmpty() && cfg().has("rarity-price." + t.key + "." + r)) {
+            return cfg().longValue("rarity-price." + t.key + "." + r, 0);
+        }
+        return cfg().longValue("default-price." + t.key, 0);
+    }
+
+    /** Shown name of an item's rarity (menu.yml goldshop.rarities), "" when it has none. */
+    public String rarityName(Cfg e) {
+        String r = e == null ? "" : e.str("rarity", "").toLowerCase(Locale.ROOT);
+        return r.isEmpty() ? "" : plugin.menu().str("goldshop.rarities." + r, r);
     }
 
     public boolean owns(Player p, Type t, String id) {
