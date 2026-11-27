@@ -168,7 +168,7 @@ public final class Cosmetics implements Listener {
         String id = selected(p.getUniqueId(), Type.JOIN_MESSAGES);
         List<String> lines = id == null || !owns(p, Type.JOIN_MESSAGES, id) ? List.of()
                 : entry(Type.JOIN_MESSAGES, id).list("messages");
-        String line = lines.isEmpty() ? cfg().str("default-join-message", "&7[&a+&7] &e%player% đã gia nhập chiến trường!")
+        String line = lines.isEmpty() ? cfg().str("default-join-message", "&8[&a+&8] &e%player% &bvừa gia nhập chiến trường!")
                 : lines.get(ThreadLocalRandom.current().nextInt(lines.size()));
         if (line.isEmpty()) return;
         event.joinMessage(Text.color(Text.fill(line, "player", p.getName())));
@@ -176,7 +176,7 @@ public final class Cosmetics implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onQuit(PlayerQuitEvent event) {
-        String quit = cfg().str("quit-message", "&7[&c-&7] &e%player% vừa rời khỏi chiến trường!");
+        String quit = cfg().str("quit-message", "&8[&c-&8] &e%player% &bđã rời khỏi chiến trường!");
         if (!quit.isEmpty()) event.quitMessage(Text.color(Text.fill(quit, "player", event.getPlayer().getName())));
         tagShown.remove(event.getPlayer().getUniqueId());
         glowCode.remove(event.getPlayer().getUniqueId());

@@ -620,3 +620,5 @@ join-messages.dragon.messages~2:
   - '&5%player% đáp xuống từ trời cao!'
 join-messages.miner.messages~2:
   - '&7%player% đào đường chui vào server!'
+default-join-message: '&7[&a+&7] &e%player% đã gia nhập chiến trường!'
+quit-message: '&7[&c-&7] &e%player% vừa rời khỏi chiến trường!'

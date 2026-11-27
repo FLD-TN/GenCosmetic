@@ -443,9 +443,9 @@ glow:
   rainbow: { name: 'Rainbow', colors: [red, gold, yellow, green, aqua, blue, light_purple], material: BEACON, price: 215, animated: true }
 
 # Người chưa chọn thông báo nào (hoặc không sở hữu món đang chọn) dùng câu mặc định này. '' = để plugin khác / vanilla.
-default-join-message: '&7[&a+&7] &e%player% đã gia nhập chiến trường!'
+default-join-message: '&8[&a+&8] &e%player% &bvừa gia nhập chiến trường!'
 # Câu khi thoát server (mọi người). '' = để plugin khác / vanilla.
-quit-message: '&7[&c-&7] &e%player% vừa rời khỏi chiến trường!'
+quit-message: '&8[&c-&8] &e%player% &bđã rời khỏi chiến trường!'
 
 # messages: %player% = người vào, mỗi lần vào lấy ngẫu nhiên 1 câu; tier chỉ để hiển thị
 join-messages:
