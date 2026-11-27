@@ -622,3 +622,143 @@ join-messages.miner.messages~2:
   - '&7%player% đào đường chui vào server!'
 default-join-message: '&7[&a+&7] &e%player% đã gia nhập chiến trường!'
 quit-message: '&7[&c-&7] &e%player% vừa rời khỏi chiến trường!'
+kill-messages.radioactive.messages~3:
+  - '%victim% bị phóng xạ của %killer% làm tan chảy'
+  - '%victim% bị %killer% cho vào lò vi sóng'
+  - '%victim% bị %killer% phân rã thành nguyên tử'
+kill-messages.meatball.messages~3:
+  - '%victim% bị %killer% vo thành thịt viên'
+  - '%victim% bị %killer% nướng chín tới'
+  - '%killer% băm %victim% làm nhân bánh'
+kill-messages.inferno.messages~3:
+  - '%victim% bị %killer% thiêu thành tro'
+  - '%killer% quay giòn %victim%'
+  - '%victim% không chịu nổi biển lửa của %killer%'
+kill-messages.potato.messages~3:
+  - '%victim% bị %killer% nghiền như khoai'
+  - '%killer% nướng %victim% như khoai tây'
+  - '%victim% bị %killer% gọt vỏ không thương tiếc'
+kill-messages.feather.messages~3:
+  - '%victim% bị %killer% cù tới chết'
+  - '%killer% thổi %victim% bay như lông vũ'
+  - '%victim% nhẹ tênh bay khỏi chiến trường dưới tay %killer%'
+kill-messages.cannon.messages~3:
+  - '%victim% bị %killer% bắn văng bằng đại bác'
+  - '%killer% nạp %victim% vào nòng rồi khai hoả'
+  - '%victim% lãnh trọn phát đại bác của %killer%'
+kill-messages.bubble.messages~3:
+  - '%victim% bị %killer% chọc vỡ như bong bóng'
+  - '%killer% thổi %victim% thành bong bóng xà phòng'
+  - '%victim% vỡ tan như bọt biển trước %killer%'
+kill-messages.frost.messages~2:
+  - '%victim% đóng băng trước %killer%'
+  - '%victim% bị %killer% đập vỡ thành băng vụn'
+  - '%victim% không thoát nổi cái lạnh của %killer%'
+kill-messages.galaxy.messages~3:
+  - '%victim% bị %killer% thả lạc giữa các vì sao'
+  - '%killer% kéo %victim% vào hố đen'
+  - '%victim% bị %killer% tiễn ra ngoài vũ trụ'
+kill-messages.blade.messages~3:
+  - '%victim% bị %killer% chém làm đôi'
+  - '%killer% kết liễu %victim% bằng một nhát kiếm'
+  - '%victim% chưa kịp thấy lưỡi kiếm của %killer%'
+kill-messages.tear.messages~3:
+  - '%victim% rơi giọt nước mắt cuối trước %killer%'
+  - '%killer% khiến %victim% khóc ròng'
+  - '%victim% chìm trong nước mắt dưới tay %killer%'
+kill-messages.archer.messages~3:
+  - '%victim% lãnh một mũi tên của %killer%'
+  - '%killer% bắn trúng hồng tâm %victim%'
+  - '%victim% bị %killer% găm tên từ xa'
+kill-messages.shadow.messages~3:
+  - '%victim% bị bóng tối của %killer% nuốt chửng'
+  - '%victim% tan biến trong bóng của %killer%'
+  - '%killer% ra tay từ trong bóng tối, %victim% gục ngã'
+kill-messages.lightning.messages~3:
+  - '%victim% bị %killer% giáng sét'
+  - '%killer% gọi sấm sét xuống đầu %victim%'
+  - '%victim% cháy đen sau cú sét của %killer%'
+kill-messages.devil.messages~3:
+  - '%victim% bị %killer% lôi xuống địa ngục'
+  - '%killer% bán linh hồn %victim% cho quỷ dữ'
+  - '%victim% rơi vào lửa địa ngục của %killer%'
+kill-messages.starfall.messages~3:
+  - '%victim% bị sao băng của %killer% đè bẹp'
+  - '%killer% gọi mưa sao băng trút xuống %victim%'
+  - '%victim% hoá thành bụi sao dưới tay %killer%'
+kill-messages.redstone.messages~3:
+  - '%victim% bị %killer% làm chập mạch'
+  - '%killer% ngắt nguồn của %victim%'
+  - '%victim% bị %killer% đấu sai dây, cháy luôn'
+kill-messages.ender.messages~3:
+  - '%victim% bị %killer% dịch chuyển vào hư không'
+  - '%killer% ném %victim% qua cổng End'
+  - '%victim% biến mất không dấu vết dưới tay %killer%'
+kill-messages.king.messages~3:
+  - '%victim% quỳ gối trước vua %killer%'
+  - '%killer% xử trảm %victim% giữa triều đình'
+  - '%victim% không xứng chạm vào ngai vàng của %killer%'
+kill-messages.jungle.messages~3:
+  - '%victim% lạc mất trong rừng rậm của %killer%'
+  - '%killer% săn %victim% như con mồi giữa rừng'
+  - '%victim% bị dây leo của %killer% siết chặt'
+kill-messages.tnt.messages~3:
+  - '%victim% bị %killer% cho nổ tung'
+  - '%killer% châm ngòi, %victim% bay màu'
+  - '%victim% dẫm phải bãi TNT của %killer%'
+kill-messages.sleepy.messages~3:
+  - '%victim% bị %killer% cho ngủ luôn'
+  - '%killer% hát ru %victim% vào giấc ngủ ngàn thu'
+  - '%victim% vừa ngáp một cái đã bị %killer% hạ'
+kill-messages.spear.messages~3:
+  - '%victim% bị %killer% xiên như que thịt'
+  - '%killer% phóng giáo xuyên qua %victim%'
+  - '%victim% không né nổi mũi giáo của %killer%'
+kill-messages.rose.messages~3:
+  - '%victim% nhận đoá hồng chết chóc từ %killer%'
+  - '%killer% tặng %victim% một vòng hoa tang'
+  - '%victim% vướng phải gai hồng của %killer%'
+kill-messages.sunflower.messages~3:
+  - '%victim% bị %killer% làm lu mờ'
+  - '%killer% toả sáng, %victim% héo úa'
+  - '%victim% bị %killer% phơi khô dưới nắng'
+kill-messages.treasure.messages~3:
+  - '%victim% bị %killer% cướp sạch'
+  - '%killer% đào được kho báu trên người %victim%'
+  - '%victim% trắng tay sau khi gặp %killer%'
+kill-messages.golden.messages~3:
+  - '%victim% bị %killer% chôn vùi trong vàng'
+  - '%killer% dựng tượng vàng tưởng niệm %victim%'
+  - '%victim% bị %killer% đập bằng thỏi vàng'
+kill-messages.carrot.messages~3:
+  - '%victim% bị %killer% gặm như củ cà rốt'
+  - '%killer% nhổ %victim% lên như nhổ cà rốt'
+  - '%victim% bị %killer% thái lát làm salad'
+kill-messages.egg.messages~3:
+  - '%victim% bị %killer% ném trứng'
+  - '%killer% đập vỡ %victim% như quả trứng'
+  - '%victim% bị %killer% chiên thành trứng ốp la'
+kill-messages.firework.messages~3:
+  - '%victim% ra đi rực rỡ nhờ pháo hoa của %killer%'
+  - '%killer% bắn %victim% lên trời như pháo hoa'
+  - '%victim% nổ tung thành pháo bông dưới tay %killer%'
+kill-messages.sand.messages~3:
+  - '%victim% bị %killer% vùi trong cát'
+  - '%killer% chôn %victim% giữa sa mạc'
+  - '%victim% bị cát lún của %killer% nuốt mất'
+kill-messages.scholar.messages~3:
+  - '%victim% bị %killer% chơi khôn hơn'
+  - '%killer% dạy %victim% một bài học nhớ đời'
+  - '%victim% trượt bài kiểm tra của %killer%'
+kill-messages.paper.messages~3:
+  - '%victim% bị %killer% gấp như tờ giấy'
+  - '%killer% vò nát %victim% rồi ném đi'
+  - '%victim% bị %killer% xé làm đôi'
+kill-messages.cookie.messages~3:
+  - '%victim% vỡ vụn như bánh quy trước %killer%'
+  - '%killer% nhúng %victim% vào sữa'
+  - '%victim% bị %killer% ăn sạch không chừa vụn'
+kill-messages.bone.messages~3:
+  - '%victim% bị %killer% bẻ gãy xương'
+  - '%killer% chỉ để lại bộ xương của %victim%'
+  - '%victim% bị %killer% ném cho chó gặm'
