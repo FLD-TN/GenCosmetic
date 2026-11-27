@@ -90,8 +90,8 @@ public final class GridTab implements MenuTab {
         Cosmetics.Type t = type(p);
         List<String> all = plugin.cosmetics().ids(t);
         String cat = category.get(p.getUniqueId());
-        if (t != Cosmetics.Type.TAGS || cat == null) return all;
-        String rarity = menu().str("tabs." + id + ".categories." + cat + ".rarity", "all");
+        if (cat == null || menu().section(base(p) + ".categories") == null) return all;
+        String rarity = menu().str(base(p) + ".categories." + cat + ".rarity", "all");
         if (rarity.equalsIgnoreCase("all")) return all;
         List<String> out = new ArrayList<>();
         for (String e : all) {
@@ -120,7 +120,7 @@ public final class GridTab implements MenuTab {
     public void render(Player viewer, int ignored, Pane pane) {
         UUID u = viewer.getUniqueId();
         Cosmetics.Type t = type(viewer);
-        if (t == Cosmetics.Type.TAGS) drawCategories(viewer, pane);
+        if (menu().section(base(viewer) + ".categories") != null) drawCategories(viewer, pane);
         List<Integer> slots = slots(viewer);
         List<String> all = entries(viewer);
         int pc = pageCount(viewer);
@@ -182,7 +182,7 @@ public final class GridTab implements MenuTab {
     }
 
     private void drawCategories(Player p, Pane pane) {
-        Cfg cats = menu().section("tabs." + id + ".categories");
+        Cfg cats = menu().section(base(p) + ".categories");
         if (cats == null) return;
         UUID u = p.getUniqueId();
         String current = category.getOrDefault(u, cats.keys().isEmpty() ? null : cats.keys().get(0));
@@ -200,7 +200,7 @@ public final class GridTab implements MenuTab {
                 // not a slot
             }
         }
-        Cosmetics.Type t = Cosmetics.Type.TAGS;
+        Cosmetics.Type t = type(p);
         for (String key : cats.keys()) {
             Cfg c = cats.section(key);
             if (c == null) continue;
@@ -252,7 +252,7 @@ public final class GridTab implements MenuTab {
         List<String> lore = new ArrayList<>();
         for (String line : menu().list(b + ".lore")) {
             if (line.trim().equals("%messages%")) {
-                for (String m : c.list("messages")) lore.add(messageLine(t, m, p));
+                for (String m : c.list("messages")) lore.add(messageLine(t, c, m, p));
             } else if (line.trim().equals("%lore%")) {
                 lore.addAll(Text.fill(c.list("lore"), ph));
             } else {
@@ -278,10 +278,10 @@ public final class GridTab implements MenuTab {
         return icon;
     }
 
-    private String messageLine(Cosmetics.Type t, String m, Player p) {
+    private String messageLine(Cosmetics.Type t, Cfg c, String m, Player p) {
         if (t == Cosmetics.Type.JOIN_MESSAGES) return Text.fill(m, "player", p.getName());
         return plugin.cosmetics().render(m, menu().str("preview-victim", "Người chơi"), p.getName(),
-                plugin.data().str("kill-colors-default", "&f"));
+                plugin.data().str("kill-colors-default", "&f"), plugin.cosmetics().textColor(c));
     }
 
     /** The rank prefix without colours ({@code rank-placeholder}), for the rank colour preview. */

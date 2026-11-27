@@ -163,11 +163,12 @@ rank-colors:
   blue: { name: 'Deep Blue', color: '&#3F5BFF', material: LAPIS_LAZULI }
 
 # messages: %victim% = người chết, %killer% = bạn (tô màu theo Kill Message Color), mỗi lần hạ lấy ngẫu nhiên 1 câu
-# rarity: common / rare / epic (epic không bán)
+# rarity: common / rare / epic (epic không bán); text-color: màu chữ của câu (trống = kill-text-color)
 kill-messages:
   radioactive:
     name: 'Radioactive'
     rarity: epic
+    text-color: '&#7CFC00'
     material: SLIME_BALL
     messages:
       - '%victim% bị phóng xạ của %killer% làm tan chảy'
@@ -176,6 +177,7 @@ kill-messages:
   meatball:
     name: 'Meatball'
     rarity: common
+    text-color: '&#D08A5C'
     material: COOKED_BEEF
     messages:
       - '%victim% bị %killer% vo tròn thành viên thịt băm'
@@ -184,6 +186,7 @@ kill-messages:
   inferno:
     name: 'Inferno'
     rarity: epic
+    text-color: '&#FF7A1A'
     material: BLAZE_POWDER
     messages:
       - '%victim% bị %killer% hoá thành đống tro tàn'
@@ -192,6 +195,7 @@ kill-messages:
   potato:
     name: 'Potato'
     rarity: common
+    text-color: '&#E8C07D'
     material: BAKED_POTATO
     messages:
       - '%victim% bị %killer% nghiền nát như khoai tây nghiền'
@@ -201,6 +205,7 @@ kill-messages:
   feather:
     name: 'Feather'
     rarity: common
+    text-color: '&#E6E1D3'
     material: FEATHER
     messages:
       - '%victim% bị %killer% cù lét tới mức đăng xuất khỏi cuộc đời'
@@ -209,6 +214,7 @@ kill-messages:
   cannon:
     name: 'Cannon'
     rarity: rare
+    text-color: '&#FF9F43'
     material: FIRE_CHARGE
     messages:
       - '%victim% bị %killer% bắn văng bằng đại bác'
@@ -217,6 +223,7 @@ kill-messages:
   bubble:
     name: 'Bubble'
     rarity: common
+    text-color: '&#7FDBFF'
     material: SLIME_BLOCK
     messages:
       - '%victim% bị %killer% chọc cái "póc" vỡ như bong bóng'
@@ -225,6 +232,7 @@ kill-messages:
   frost:
     name: 'Frost'
     rarity: epic
+    text-color: '&#9BE7FF'
     material: PACKED_ICE
     messages:
       - '%victim% đóng băng trước %killer%'
@@ -233,6 +241,7 @@ kill-messages:
   galaxy:
     name: 'Galaxy'
     rarity: epic
+    text-color: '&#B57BFF'
     material: NETHER_STAR
     messages:
       - '%victim% được %killer% gửi thẳng lên cung trăng'
@@ -241,6 +250,7 @@ kill-messages:
   blade:
     name: 'Blade'
     rarity: rare
+    text-color: '&#C9D1D9'
     material: IRON_SWORD
     messages:
       - '%victim% bị %killer% chém làm đôi'
@@ -250,6 +260,7 @@ kill-messages:
   tear:
     name: 'Tear'
     rarity: rare
+    text-color: '&#8FB8FF'
     material: GHAST_TEAR
     messages:
       - '%victim% khóc hết nước mắt trước khi nằm xuống dưới tay %killer%'
@@ -258,6 +269,7 @@ kill-messages:
   archer:
     name: 'Archer'
     rarity: rare
+    text-color: '&#D2A86B'
     material: BOW
     messages:
       - '%victim% ăn một mũi tên thẳng vào tim từ %killer%'
@@ -266,6 +278,7 @@ kill-messages:
   shadow:
     name: 'Shadow'
     rarity: epic
+    text-color: '&#9A8CB8'
     material: COAL
     messages:
       - '%victim% vừa bị bóng tối của %killer% nuốt chửng'
@@ -274,6 +287,7 @@ kill-messages:
   lightning:
     name: 'Lightning'
     rarity: epic
+    text-color: '&#FFE45C'
     material: BLAZE_ROD
     messages:
       - '%victim% bị %killer% gọi sét đánh thẳng vào đầu'
@@ -282,6 +296,7 @@ kill-messages:
   devil:
     name: 'Devil'
     rarity: epic
+    text-color: '&#E04040'
     material: NETHER_WART
     messages:
       - '%victim% bị %killer% lôi xuống thẳng tầng 18 địa ngục'
@@ -290,6 +305,7 @@ kill-messages:
   starfall:
     name: 'Starfall'
     rarity: epic
+    text-color: '&#FFD27F'
     material: NETHER_STAR
     messages:
       - '%victim% bị sao băng của %killer% rớt trúng đầu'
@@ -298,6 +314,7 @@ kill-messages:
   redstone:
     name: 'Redstone'
     rarity: rare
+    text-color: '&#FF5555'
     material: REDSTONE
     messages:
       - '%victim% bị %killer% làm chập mạch não'
@@ -306,6 +323,7 @@ kill-messages:
   ender:
     name: 'Ender'
     rarity: epic
+    text-color: '&#2EC4B6'
     material: ENDER_PEARL
     messages:
       - '%victim% bị %killer% dịch chuyển vào hư không'
@@ -314,6 +332,7 @@ kill-messages:
   king:
     name: 'King'
     rarity: epic
+    text-color: '&#FFD24C'
     material: GOLDEN_SWORD
     messages:
       - '%victim% phải quỳ rạp trước hoàng đế %killer%'
@@ -322,6 +341,7 @@ kill-messages:
   jungle:
     name: 'Jungle'
     rarity: rare
+    text-color: '&#3CB371'
     material: JUNGLE_SAPLING
     messages:
       - '%victim% lạc đường rồi bị %killer% tóm gọn trong rừng'
@@ -330,6 +350,7 @@ kill-messages:
   tnt:
     name: 'TNT'
     rarity: rare
+    text-color: '&#FF4D4D'
     material: TNT
     messages:
       - '%victim% bị %killer% cho nổ banh xác'
@@ -338,6 +359,7 @@ kill-messages:
   sleepy:
     name: 'Sleepy'
     rarity: rare
+    text-color: '&#D7A1F9'
     material: RED_BED
     messages:
       - '%victim% bị %killer% cho ngủ luôn'
@@ -346,6 +368,7 @@ kill-messages:
   spear:
     name: 'Spear'
     rarity: rare
+    text-color: '&#B0BEC5'
     material: IRON_SPEAR
     messages:
       - '%victim% bị %killer% xiên thẳng như xiên nướng'
@@ -354,6 +377,7 @@ kill-messages:
   rose:
     name: 'Rose'
     rarity: rare
+    text-color: '&#FF6B9A'
     material: POPPY
     messages:
       - '%victim% nhận đoá hồng "tiễn đưa" từ %killer%'
@@ -362,6 +386,7 @@ kill-messages:
   sunflower:
     name: 'Sunflower'
     rarity: rare
+    text-color: '&#FFE066'
     material: SUNFLOWER
     messages:
       - '%victim% bị %killer% dìm cho không ngóc đầu lên nổi'
@@ -370,6 +395,7 @@ kill-messages:
   treasure:
     name: 'Treasure'
     rarity: epic
+    text-color: '&#2ECC71'
     material: EMERALD
     messages:
       - '%victim% bị %killer% vét sạch túi không còn xu nào'
@@ -378,6 +404,7 @@ kill-messages:
   golden:
     name: 'Golden'
     rarity: rare
+    text-color: '&#F5C542'
     material: GOLDEN_SHOVEL
     messages:
       - '%victim% bị %killer% chôn cất sang chảnh trong vàng'
@@ -386,6 +413,7 @@ kill-messages:
   carrot:
     name: 'Carrot'
     rarity: common
+    text-color: '&#FF9A3C'
     material: CARROT
     messages:
       - '%victim% bị %killer% gặm nham nhở như củ cà rốt'
@@ -394,6 +422,7 @@ kill-messages:
   egg:
     name: 'Egg'
     rarity: common
+    text-color: '&#F3E9D2'
     material: EGG
     messages:
       - '%victim% bị %killer% chọi trứng thẳng mặt'
@@ -402,6 +431,7 @@ kill-messages:
   firework:
     name: 'Firework'
     rarity: epic
+    text-color: '&#FF6EC7'
     material: FIREWORK_ROCKET
     messages:
       - '%victim% ra đi rực rỡ như pháo hoa đêm giao thừa nhờ %killer%'
@@ -410,6 +440,7 @@ kill-messages:
   sand:
     name: 'Sand'
     rarity: common
+    text-color: '&#E6D3A3'
     material: SAND
     messages:
       - '%victim% bị %killer% vùi trong cát'
@@ -418,6 +449,7 @@ kill-messages:
   scholar:
     name: 'Scholar'
     rarity: common
+    text-color: '&#C8A2C8'
     material: BOOKSHELF
     messages:
       - '%victim% bị %killer% cho ăn hành bằng IQ'
@@ -426,6 +458,7 @@ kill-messages:
   paper:
     name: 'Paper'
     rarity: common
+    text-color: '&#F0F0F0'
     material: PAPER
     messages:
       - '%victim% bị %killer% gấp gọn như tờ giấy A4'
@@ -434,6 +467,7 @@ kill-messages:
   cookie:
     name: 'Cookie'
     rarity: common
+    text-color: '&#C68E5A'
     material: COOKIE
     messages:
       - '%victim% vỡ vụn như bánh quy trước %killer%'
@@ -442,6 +476,7 @@ kill-messages:
   bone:
     name: 'Bone'
     rarity: common
+    text-color: '&#E8E4D8'
     material: BONE
     messages:
       - '%victim% bị %killer% bẻ gãy xương'
@@ -450,6 +485,7 @@ kill-messages:
   pumpkin:
     name: 'Pumpkin'
     rarity: common
+    text-color: '&#FF8C1A'
     material: CARVED_PUMPKIN
     messages:
       - '%victim% bị %killer% khắc như bí ngô'

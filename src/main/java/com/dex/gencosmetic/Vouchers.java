@@ -57,7 +57,7 @@ final class Vouchers implements Listener {
         List<String> lore = new ArrayList<>();
         for (String line : menu().list(base + ".lore")) {
             if (line.trim().equals("%messages%")) {
-                for (String m : e.list("messages")) lore.add(sample(t, m));
+                for (String m : e.list("messages")) lore.add(sample(t, e, m));
             } else {
                 lore.add(Text.fill(line, ph));
             }
@@ -74,11 +74,11 @@ final class Vouchers implements Listener {
         return item;
     }
 
-    private String sample(Cosmetics.Type t, String m) {
+    private String sample(Cosmetics.Type t, Cfg e, String m) {
         String me = menu().str("voucher.sample-player", "Bạn");
         if (t == Cosmetics.Type.JOIN_MESSAGES) return Text.fill(m, "player", me);
         return plugin.cosmetics().render(m, menu().str("voucher.sample-victim", "Người chơi"), me,
-                plugin.data().str("kill-colors-default", "&f"));
+                plugin.data().str("kill-colors-default", "&f"), plugin.cosmetics().textColor(e));
     }
 
     /** First colour of a glow as a legacy code. */

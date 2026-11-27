@@ -172,12 +172,18 @@ public final class Cosmetics implements Listener {
         String cid = selected(killer.getUniqueId(), Type.KILL_COLORS);
         if (cid != null && owns(killer, Type.KILL_COLORS, cid)) nameColor = entry(Type.KILL_COLORS, cid).str("color", nameColor);
         String line = lines.get(ThreadLocalRandom.current().nextInt(lines.size()));
-        event.deathMessage(Text.color(render(line, victim.getName(), killer.getName(), nameColor)));
+        event.deathMessage(Text.color(render(line, victim.getName(), killer.getName(), nameColor,
+                textColor(entry(Type.KILL_MESSAGES, style)))));
     }
 
     /** "%victim% got microwaved by %killer%": names in the kill colour, the rest in {@code kill-text-color}. */
-    public String render(String line, String victim, String killer, String nameColor) {
-        String text = cfg().str("kill-text-color", "&f");
+    /** Text colour of a kill message: its own {@code text-color}, else {@code kill-text-color}. */
+    public String textColor(Cfg e) {
+        String own = e == null ? "" : e.str("text-color", "");
+        return own.isBlank() ? cfg().str("kill-text-color", "&f") : own;
+    }
+
+    public String render(String line, String victim, String killer, String nameColor, String text) {
         return text + line.replace("%victim%", nameColor + victim + text).replace("%killer%", nameColor + killer + text);
     }
 

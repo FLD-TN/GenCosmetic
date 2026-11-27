@@ -34,7 +34,6 @@ tabs:
         - ''
         - '&#FFAA00Gồm có:'
         - '&#FFAA00&l◦&#FFAA00 &fDanh hiệu từ Thường tới Huyền thoại'
-        - '&#FFAA00&l◦&#FFAA00 &fDanh hiệu theo mùa & đặc biệt'
         - ''
         - '&8[&#7CFC9AChuột trái để mở&8]'
     slots: [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
@@ -171,13 +170,73 @@ tabs:
         - '&fkhi bạn hạ gục người khác.'
         - ''
         - '&#FF5555Gồm có:'
-        - '&#FF5555&l◦&#FF5555 &fNhiều kiểu thông báo'
+        - '&#FF5555&l◦&#FF5555 &fThông báo từ Thường tới Sử thi'
         - '&#FF5555&l◦&#FF5555 &fTuỳ chọn màu tên'
         - ''
         - '&8[&#7CFC9AChuột trái để mở&8]'
-    slots: [12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
+    slots: [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
     prev: 49
     next: 51
+    marker: GRAY_STAINED_GLASS_PANE
+    marker-selected: LIME_STAINED_GLASS_PANE
+    # Hàng danh mục (ô 2-5) như tab Danh hiệu. rarity: all hoặc rarity của món. %owned% %total%
+    categories:
+      all:
+        slot: 2
+        rarity: all
+        material: LIGHT_GRAY_CONCRETE
+        name: '&fTất cả thông báo hạ'
+        lore:
+          - '&7Nhóm thông báo hạ'
+          - ''
+          - '&fToàn bộ thông báo hạ'
+          - '&ftrong một trang!'
+          - ''
+          - '&7&l◦&7 Đã mở: &a%owned%/%total%'
+          - ''
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
+      common:
+        slot: 3
+        rarity: common
+        material: LIME_CONCRETE
+        name: '&#7CFC00Thông báo hạ Thường'
+        lore:
+          - '&7Nhóm thông báo hạ'
+          - ''
+          - '&#7CFC00Toàn bộ thông báo hạ Thường'
+          - '&ftrong một trang!'
+          - ''
+          - '&#7CFC00&l◦&#7CFC00 Đã mở: %owned%/%total%'
+          - ''
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
+      rare:
+        slot: 4
+        rarity: rare
+        material: BLUE_CONCRETE
+        name: '&#4F86FFThông báo hạ Hiếm'
+        lore:
+          - '&7Nhóm thông báo hạ'
+          - ''
+          - '&#4F86FFToàn bộ thông báo hạ Hiếm'
+          - '&ftrong một trang!'
+          - ''
+          - '&#4F86FF&l◦&#4F86FF Đã mở: %owned%/%total%'
+          - ''
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
+      epic:
+        slot: 5
+        rarity: epic
+        material: PURPLE_CONCRETE
+        name: '&#B57BFFThông báo hạ Sử thi'
+        lore:
+          - '&7Nhóm thông báo hạ'
+          - ''
+          - '&#B57BFFToàn bộ thông báo hạ Sử thi'
+          - '&ftrong một trang!'
+          - ''
+          - '&#B57BFF&l◦&#B57BFF Đã mở: %owned%/%total%'
+          - ''
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
     item:
       name: '&#FF5555%name% &8(%rarity%&8)'
       lore:
@@ -310,12 +369,72 @@ tabs:
         - '&fkhi bạn vào server.'
         - ''
         - '&#FF5555Gồm có:'
-        - '&#FF5555&l◦&#FF5555 &fThông báo vào server độc đáo'
+        - '&#FF5555&l◦&#FF5555 &fThông báo từ Thường tới Sử thi'
         - ''
         - '&8[&#7CFC9AChuột trái để mở&8]'
-    slots: [12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
-    prev: 48
-    next: 52
+    slots: [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
+    prev: 49
+    next: 51
+    marker: GRAY_STAINED_GLASS_PANE
+    marker-selected: LIME_STAINED_GLASS_PANE
+    # Hàng danh mục (ô 2-5) như tab Danh hiệu. rarity: all hoặc rarity của món. %owned% %total%
+    categories:
+      all:
+        slot: 2
+        rarity: all
+        material: LIGHT_GRAY_CONCRETE
+        name: '&fTất cả thông báo vào'
+        lore:
+          - '&7Nhóm thông báo vào'
+          - ''
+          - '&fToàn bộ thông báo vào'
+          - '&ftrong một trang!'
+          - ''
+          - '&7&l◦&7 Đã mở: &a%owned%/%total%'
+          - ''
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
+      common:
+        slot: 3
+        rarity: common
+        material: LIME_CONCRETE
+        name: '&#7CFC00Thông báo vào Thường'
+        lore:
+          - '&7Nhóm thông báo vào'
+          - ''
+          - '&#7CFC00Toàn bộ thông báo vào Thường'
+          - '&ftrong một trang!'
+          - ''
+          - '&#7CFC00&l◦&#7CFC00 Đã mở: %owned%/%total%'
+          - ''
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
+      rare:
+        slot: 4
+        rarity: rare
+        material: BLUE_CONCRETE
+        name: '&#4F86FFThông báo vào Hiếm'
+        lore:
+          - '&7Nhóm thông báo vào'
+          - ''
+          - '&#4F86FFToàn bộ thông báo vào Hiếm'
+          - '&ftrong một trang!'
+          - ''
+          - '&#4F86FF&l◦&#4F86FF Đã mở: %owned%/%total%'
+          - ''
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
+      epic:
+        slot: 5
+        rarity: epic
+        material: PURPLE_CONCRETE
+        name: '&#B57BFFThông báo vào Sử thi'
+        lore:
+          - '&7Nhóm thông báo vào'
+          - ''
+          - '&#B57BFFToàn bộ thông báo vào Sử thi'
+          - '&ftrong một trang!'
+          - ''
+          - '&#B57BFF&l◦&#B57BFF Đã mở: %owned%/%total%'
+          - ''
+          - '&8[&#7CFC9AChuột trái để mở nhóm này&8]'
     item:
       name: '&#55FF55%name% &8(%rarity%&8)'
       lore:
