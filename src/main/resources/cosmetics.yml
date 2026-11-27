@@ -531,3 +531,135 @@ join-messages:
       - '&7%player% đào một đường và chui vào server!'
       - '&7Có tiếng đào đất! %player% vừa trồi lên!'
       - '&7%player% vác cuốc tới rồi, ai cần đào thuê không?'
+  # Thêm 27/11/2026 (chủ server viết)
+  # --- Bậc 1 ---
+  villager:
+    name: 'Villager'
+    tier: 'Bậc 1'
+    material: EMERALD
+    messages:
+      - '&aHrrrrn! &e%player% &avừa mở cửa bước vào!'
+      - '&a%player% tới rồi, chuẩn bị ép giá dân làng thôi!'
+      - '&a%player% xuất hiện với tiếng "HMMM" đầy uy tín!'
+  afk:
+    name: 'AFK'
+    tier: 'Bậc 1'
+    material: CLOCK
+    messages:
+      - '&7%player% vừa vào server... chắc lại sắp treo máy!'
+      - '&7%player% đã online, nhưng hồn thì chưa chắc!'
+      - '&7%player% vào điểm danh rồi đi pha mì tôm!'
+  chicken:
+    name: 'Chicken'
+    tier: 'Bậc 1'
+    material: EGG
+    messages:
+      - '&fCục tác! &e%player% &fđã đáp cánh xuống server!'
+      - '&f%player% lạch bạch chạy vào sân chơi!'
+      - '&fGà chiến &e%player% &fchính thức nhập cuộc!'
+  sleepy-join:
+    name: 'Sleepy'
+    tier: 'Bậc 1'
+    material: RED_BED
+    messages:
+      - '&d%player% vừa ngủ dậy đã vội mở máy vào server!'
+      - '&dNgáp một cái rõ dài, &e%player% &dđã online!'
+      - '&d%player% mắt nhắm mắt mở bước vào sân chơi!'
+  # --- Bậc 2 ---
+  hacker:
+    name: 'Hacker'
+    tier: 'Bậc 2'
+    material: COMMAND_BLOCK
+    messages:
+      - '&2[SYSTEM] &a%player% đã bypass thành công vào server!'
+      - '&2010101... &a%player% vừa giải mã xong cổng vào!'
+      - '&2%player% xâm nhập hệ thống cực mượt!'
+  rich:
+    name: 'Rich Kid'
+    tier: 'Bậc 2'
+    material: DIAMOND
+    messages:
+      - '&bTing ting! Đại gia &e%player% &bvừa nạp VIP vào server!'
+      - '&bTránh đường cho chủ tịch &e%player% &bđi qua!'
+      - '&b%player% bước vào với mùi tiền thoang thoảng!'
+  tryhard:
+    name: 'Tryhard'
+    tier: 'Bậc 2'
+    material: NETHERITE_SWORD
+    messages:
+      - '&cBật chế độ nghiêm túc, &e%player% &cđã vào phòng!'
+      - '&c%player% vào server với 200% công lực!'
+      - '&cCẩn thận! Dân chơi hệ tryhard &e%player% &cđã tới!'
+  ghost:
+    name: 'Ghost'
+    tier: 'Bậc 2'
+    material: SOUL_LANTERN
+    messages:
+      - '&fTự nhiên thấy lạnh sống lưng... hoá ra &7%player% &fvừa vào!'
+      - '&7%player% &fxuyên tường bước vào server!'
+      - '&fHù! &7%player% &fđã xuất hiện sau lưng bạn!'
+  zombie:
+    name: 'Zombie'
+    tier: 'Bậc 2'
+    material: ZOMBIE_HEAD
+    messages:
+      - '&2%player% vừa bò lên từ dưới mồ!'
+      - '&aNão đâu? À không, %player% vào server rồi!'
+      - '&2Tưởng đã ngủm, ai ngờ %player% hồi sinh!'
+  phantom:
+    name: 'Phantom'
+    tier: 'Bậc 2'
+    material: PHANTOM_MEMBRANE
+    messages:
+      - '&5%player% vừa bay xuống từ cơn ác mộng!'
+      - '&8Đêm nay không ai được ngủ yên, %player% tới rồi!'
+      - '&5Một cái bóng lướt qua... chính là %player%!'
+  # --- Bậc 3 ---
+  boss:
+    name: 'Final Boss'
+    tier: 'Bậc 3'
+    material: WITHER_SKELETON_SKULL
+    messages:
+      - '&4&l[CẢNH BÁO] &cTrùm cuối &e&l%player% &cđã thức tỉnh!'
+      - '&4Nhạc nền nổi lên... &c&l%player% &4chính thức xuất trận!'
+      - '&4Cả server nín thở, &e&l%player% &4vừa bước vào!'
+  anime:
+    name: 'Main Character'
+    tier: 'Bậc 3'
+    material: ENCHANTED_GOLDEN_APPLE
+    messages:
+      - '&6&lNhân vật chính &e&l%player% &6&lđã tới giải cứu thế giới!'
+      - '&6%player% xuất hiện cùng hào quang nhân vật chính!'
+      - '&6Plot armor đã bật, &e&l%player% &6chính thức tham chiến!'
+  void:
+    name: 'Void'
+    tier: 'Bậc 3'
+    material: CRYING_OBSIDIAN
+    messages:
+      - '&5&l%player% &dxé rách không gian bước ra từ hư vô!'
+      - '&5Bóng tối bao trùm, &d&l%player% &5đã giáng thế!'
+      - '&5%player% bước ra từ chiều không gian khác!'
+  god:
+    name: 'Godlike'
+    tier: 'Bậc 3'
+    material: BEACON
+    messages:
+      - '&e&l[THẦN THÁNH] &6&l%player% &e&lvừa hạ phàm!'
+      - '&eÁnh sáng chói loá, đấng &6&l%player% &eđã tới!'
+      - '&e&l%player% &exuất hiện, mọi quy luật đều bị phá vỡ!'
+  warrior:
+    name: 'Warrior'
+    tier: 'Bậc 3'
+    material: DIAMOND_SWORD
+    messages:
+      - '&cChiến thần %player% đã chính thức nhập cuộc!'
+      - '&4Mài kiếm đi! %player% vừa tới chiến trường!'
+      - '&c%player% xuất hiện, trận chiến giờ mới bắt đầu!'
+  astronaut:
+    name: 'Astronaut'
+    tier: 'Bậc 3'
+    material: NETHER_STAR
+    messages:
+      - '&bPhi hành gia %player% vừa hạ cánh xuống Trái Đất!'
+      - '&3Tín hiệu từ vũ trụ đã kết nối: %player%!'
+      - '&b%player% vừa hoàn thành chuyến du hành liên ngân hà!'
