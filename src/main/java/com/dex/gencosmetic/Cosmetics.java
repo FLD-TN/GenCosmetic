@@ -189,7 +189,7 @@ public final class Cosmetics implements Listener {
         List<String> lines = id == null || !owns(p, Type.JOIN_MESSAGES, id) ? List.of()
                 : entry(Type.JOIN_MESSAGES, id).list("messages");
         String line = lines.isEmpty() ? cfg().str("default-join-message", "&8[&a+&8] &e%player% &bvừa gia nhập chiến trường!")
-                : lines.get(ThreadLocalRandom.current().nextInt(lines.size()));
+                : cfg().str("join-prefix", "&8[&a+&8] ") + lines.get(ThreadLocalRandom.current().nextInt(lines.size()));
         if (line.isEmpty()) return;
         event.joinMessage(Text.color(Text.fill(line, "player", p.getName())));
     }

@@ -493,6 +493,8 @@ glow:
 
 # Người chưa chọn thông báo nào (hoặc không sở hữu món đang chọn) dùng câu mặc định này. '' = để plugin khác / vanilla.
 default-join-message: '&8[&a+&8] &e%player% &bvừa gia nhập chiến trường!'
+# Đứng trước câu của món Thông báo khi vào máy chủ (giống câu mặc định). '' = không có
+join-prefix: '&8[&a+&8] '
 # Câu khi thoát server (mọi người). '' = để plugin khác / vanilla.
 quit-message: '&8[&c-&8] &e%player% &bđã rời khỏi chiến trường!'
 
