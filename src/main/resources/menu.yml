@@ -584,3 +584,25 @@ voucher:
       - ''
       - '&fXem trước:'
       - '%messages%'
+
+# Phiếu ngẫu nhiên (/gencosmetic randomitem <người> <loại> [số]): chuột phải = 1 món chưa có của loại đó, độ hiếm bất kỳ.
+# %type% = tên loại (voucher.types)
+voucher-random:
+  name: '&fPhiếu &e%type% &fngẫu nhiên'
+  materials:
+    tags: NAME_TAG
+    kill-messages: PAPER
+    join-messages: PAPER
+    glow: GLOWSTONE_DUST
+    kill-colors: RED_DYE
+    rank-colors: WHITE_DYE
+  lore:
+    - '&7Phiếu ngẫu nhiên'
+    - ''
+    - '&fChuột phải để nhận ngẫu nhiên'
+    - '&f1 %type% bạn chưa có.'
+    - ''
+    - '&cLưu ý! &fCó hết rồi thì'
+    - '&fphiếu không bị trừ.'
+    - ''
+    - '&8[&#7CFC9AChuột phải để mở&8]'

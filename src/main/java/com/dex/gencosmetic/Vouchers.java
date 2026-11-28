@@ -96,6 +96,51 @@ final class Vouchers implements Listener {
         return "&f";
     }
 
+    /**
+     * A random phiếu (owner 28/11/2026, rank rewards): right click = one cosmetic of that type the player does not own
+     * yet, any rarity, picked at random. Owning them all = nothing taken.
+     */
+    ItemStack createRandom(Cosmetics.Type t, int amount) {
+        String base = "voucher-random";
+        Object[] ph = {"type", typeName(t)};
+        String mat = menu().str(base + ".materials." + t.key, t == Cosmetics.Type.TAGS ? "NAME_TAG" : "PAPER");
+        List<String> lore = new ArrayList<>(Text.fill(menu().list(base + ".lore"), ph));
+        ItemStack item = Icons.of(Icons.material(mat, Material.PAPER),
+                Text.fill(menu().str(base + ".name", "&fPhiếu &e%type% &fngẫu nhiên"), ph), lore);
+        ItemMeta meta = item.getItemMeta();
+        meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, "random:" + t.key);
+        meta.setEnchantmentGlintOverride(true);
+        meta.setMaxStackSize(64);
+        item.setItemMeta(meta);
+        item.setAmount(Math.max(1, Math.min(64, amount)));
+        return item;
+    }
+
+    private void redeemRandom(Player p, ItemStack item, String typeKey) {
+        Cosmetics.Type t = null;
+        for (Cosmetics.Type x : Cosmetics.Type.values()) if (x.key.equals(typeKey)) t = x;
+        if (t == null) {
+            plugin.messages(p, "voucher-invalid");
+            return;
+        }
+        Cosmetics cos = plugin.cosmetics();
+        List<String> left = new ArrayList<>();
+        for (String id : cos.ids(t)) if (!cos.owns(p, t, id)) left.add(id);
+        if (left.isEmpty()) {
+            plugin.messages(p, "voucher-random-all", "type", typeName(t));
+            return;
+        }
+        String id = left.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(left.size()));
+        Cfg e = cos.entry(t, id);
+        cos.give(p.getUniqueId(), t, id);
+        item.setAmount(item.getAmount() - 1);
+        cos.update(p);
+        String rarity = cos.rarityName(e);
+        plugin.messages(p, "voucher-random-got", "type", typeName(t), "name", e.str("display", e.str("name", id)),
+                "rarity", rarity.isEmpty() ? "" : " &8(" + rarity + "&8)");
+        p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 0.7f, 1.4f);
+    }
+
     /** {@code <type>:<id>} of a phiếu, null when the item is none. */
     String read(ItemStack item) {
         if (item == null || !item.hasItemMeta()) return null;
@@ -119,6 +164,10 @@ final class Vouchers implements Listener {
     }
 
     private void redeem(Player p, ItemStack item, String tag) {
+        if (tag.startsWith("random:")) {
+            redeemRandom(p, item, tag.substring(7));
+            return;
+        }
         String[] parts = tag.split(":", 2);
         Cosmetics.Type t = null;
         for (Cosmetics.Type x : Cosmetics.Type.values()) if (x.key.equals(parts[0])) t = x;

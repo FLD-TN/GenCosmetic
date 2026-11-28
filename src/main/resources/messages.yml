@@ -16,6 +16,7 @@ admin-help:
   - '&#FFD166/gencosmetic give <người> <loại> <mã> &7- tặng (tags, rank-colors, kill-messages, kill-colors, glow, join-messages)'
   - '&#FFD166/gencosmetic take <người> <loại> <mã> &7- thu lại'
   - '&#FFD166/gencosmetic item <người> <loại> <mã> [số] &7- phát phiếu (quà, crate)'
+  - '&#FFD166/gencosmetic randomitem <người> <loại> [số] &7- phiếu ngẫu nhiên (món chưa có)'
 # Phiếu: %type% loại món, %name% tên món
 voucher-redeemed: '&#7CFC9A✔ Đã mở khoá %type% &f%name%&#7CFC9A, chọn trong menu Trang trí'
 voucher-already: '&#FF6B6B✘ Bạn đã sở hữu %type% &f%name% &#FF6B6Brồi, phiếu chưa bị dùng'
@@ -23,3 +24,6 @@ voucher-invalid: '&#FF6B6B✘ Món của phiếu này không còn tồn tại, h
 # %player% %amount% %type% %name%
 voucher-given: '&#7CFC9A✔ Đã phát &fx%amount% &#7CFC9Aphiếu %type% &f%name% &#7CFC9Acho &f%player%'
 voucher-offline: '&#FF6B6B✘ Người chơi phải đang online để nhận phiếu'
+# Phiếu ngẫu nhiên (/gencosmetic randomitem): %type% loại, %name% món nhận được, %rarity% độ hiếm
+voucher-random-got: '&#7CFC9A✔ Phiếu ngẫu nhiên: bạn nhận được %type% &f%name%%rarity%&#7CFC9A!'
+voucher-random-all: '&#FFD166(!) Bạn đã có hết %type%, phiếu chưa bị dùng'

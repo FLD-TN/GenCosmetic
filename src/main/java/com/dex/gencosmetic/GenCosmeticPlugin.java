@@ -147,6 +147,32 @@ public final class GenCosmeticPlugin extends JavaPlugin {
                 messages(s, "admin-done", "player", a[1], "type", type.key, "id", a[3]);
                 return true;
             }
+            case "randomitem" -> {
+                if (a.length < 3) break;
+                Player target = Bukkit.getPlayerExact(a[1]);
+                Cosmetics.Type type = null;
+                for (Cosmetics.Type t : Cosmetics.Type.values()) if (t.key.equalsIgnoreCase(a[2])) type = t;
+                if (type == null) {
+                    messages(s, "admin-bad-args");
+                    return true;
+                }
+                if (target == null) {
+                    messages(s, "voucher-offline");
+                    return true;
+                }
+                int amount = 1;
+                try {
+                    if (a.length > 3) amount = Math.max(1, Math.min(64, Integer.parseInt(a[3])));
+                } catch (NumberFormatException ignored) {
+                    // 1
+                }
+                for (var left : target.getInventory().addItem(vouchers.createRandom(type, amount)).values()) {
+                    target.getWorld().dropItemNaturally(target.getLocation(), left);
+                }
+                messages(s, "voucher-given", "player", target.getName(), "amount", amount, "type", vouchers.typeName(type),
+                        "name", "?");
+                return true;
+            }
             case "item" -> {
                 if (a.length < 4) break;
                 Player target = Bukkit.getPlayerExact(a[1]);
@@ -187,11 +213,13 @@ public final class GenCosmeticPlugin extends JavaPlugin {
     public List<String> onTabComplete(CommandSender s, Command command, String alias, String[] a) {
         List<String> out = new ArrayList<>();
         if (!command.getName().equalsIgnoreCase("gencosmetic") || !s.hasPermission("gencosmetic.admin")) return out;
-        if (a.length == 1) out.addAll(List.of("reload", "give", "take", "item"));
+        if (a.length == 1) out.addAll(List.of("reload", "give", "take", "item", "randomitem"));
         else if (a.length == 2) for (Player p : Bukkit.getOnlinePlayers()) out.add(p.getName());
         else if (a.length == 3) for (Cosmetics.Type t : Cosmetics.Type.values()) out.add(t.key);
         else if (a.length == 4) {
             for (Cosmetics.Type t : Cosmetics.Type.values()) if (t.key.equalsIgnoreCase(a[2])) out.addAll(cosmetics.ids(t));
+        } else if (a.length == 4 && a[0].equalsIgnoreCase("randomitem")) {
+            out.addAll(List.of("1", "2", "5"));
         } else if (a.length == 5 && a[0].equalsIgnoreCase("item")) {
             out.addAll(List.of("1", "5", "10", "64"));
         }
