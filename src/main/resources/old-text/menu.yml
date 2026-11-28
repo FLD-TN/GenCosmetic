@@ -611,3 +611,27 @@ tabs.join-messages.slots:
   - '43'
 tabs.join-messages.prev: 48
 tabs.join-messages.next: 52
+tabs.join-messages.icon.name~3: '&#FF5555Thông báo khi vào máy chủ'
+tabs.join-messages.icon.lore~4:
+  - ''
+  - '&fChọn kiểu thông báo hiện ra'
+  - '&fkhi bạn vào server.'
+  - ''
+  - '&#FF5555Gồm có:'
+  - '&#FF5555&l◦&#FF5555 &fThông báo từ Thường tới Sử thi'
+  - ''
+  - '&8[&#7CFC9AChuột trái để mở&8]'
+voucher.types.tags: 'Danh hiệu'
+voucher.types.rank-colors: 'Màu rank'
+voucher.types.kill-messages: 'Thông báo hạ'
+voucher.types.kill-colors: 'Màu tên thông báo hạ'
+voucher.types.glow: 'Glow'
+voucher.types.join-messages: 'Thông báo khi vào máy chủ'
+voucher-random.name: '&fPhiếu &e%type% &fngẫu nhiên'
+voucher-random.lore:
+  - '&7Phiếu ngẫu nhiên'
+  - ''
+  - '&fChuột phải để nhận'
+  - '&f1 %type% ngẫu nhiên.'
+  - ''
+  - '&8[&#7CFC9AChuột phải để mở&8]'

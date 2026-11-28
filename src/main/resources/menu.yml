@@ -362,14 +362,14 @@ tabs:
     title: 'Thông báo khi vào máy chủ'
     icon:
       material: PAPER
-      name: '&#FF5555Thông báo khi vào máy chủ'
+      name: '&#5CE1E6Thông báo khi vào máy chủ'
       lore:
         - ''
         - '&fChọn kiểu thông báo hiện ra'
         - '&fkhi bạn vào server.'
         - ''
-        - '&#FF5555Gồm có:'
-        - '&#FF5555&l◦&#FF5555 &fThông báo từ Thường tới Sử thi'
+        - '&#5CE1E6Gồm có:'
+        - '&#5CE1E6&l◦&#5CE1E6 &fThông báo từ Thường tới Sử thi'
         - ''
         - '&8[&#7CFC9AChuột trái để mở&8]'
     slots: [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
@@ -521,12 +521,12 @@ voucher:
   sample-player: 'Bạn'
   sample-victim: 'Người chơi'
   types:
-    tags: 'Danh hiệu'
-    rank-colors: 'Màu rank'
-    kill-messages: 'Thông báo hạ'
-    kill-colors: 'Màu tên thông báo hạ'
-    glow: 'Glow'
-    join-messages: 'Thông báo khi vào máy chủ'
+    tags: '&#FFAA00Danh hiệu'
+    rank-colors: '&#FF8AD8Màu rank'
+    kill-messages: '&#FF5555Thông báo hạ'
+    kill-colors: '&#FF9F43Màu tên thông báo hạ'
+    glow: '&#55FFFFGlow'
+    join-messages: '&#5CE1E6Thông báo khi vào máy chủ'
   # thêm vào cuối lore mọi phiếu
   lore-end:
     - ''
@@ -589,7 +589,7 @@ voucher:
 # (mọi độ hiếm, đã có hay chưa đều có thể ra).
 # %type% = tên loại (voucher.types)
 voucher-random:
-  name: '&fPhiếu &e%type% &fngẫu nhiên'
+  name: '&#FFD24CPhiếu %type% &7ngẫu nhiên'
   materials:
     tags: NAME_TAG
     kill-messages: PAPER
@@ -601,6 +601,6 @@ voucher-random:
     - '&7Phiếu ngẫu nhiên'
     - ''
     - '&fChuột phải để nhận'
-    - '&f1 %type% ngẫu nhiên.'
+    - '&f1 %type% &7ngẫu nhiên.'
     - ''
     - '&8[&#7CFC9AChuột phải để mở&8]'
