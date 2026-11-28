@@ -585,7 +585,8 @@ voucher:
       - '&fXem trước:'
       - '%messages%'
 
-# Phiếu ngẫu nhiên (/gencosmetic randomitem <người> <loại> [số]): chuột phải = 1 món chưa có của loại đó, độ hiếm bất kỳ.
+# Phiếu ngẫu nhiên (/gencosmetic randomitem <người> <loại> [số]): chuột phải = 1 món ngẫu nhiên của loại đó
+# (mọi độ hiếm, đã có hay chưa đều có thể ra).
 # %type% = tên loại (voucher.types)
 voucher-random:
   name: '&fPhiếu &e%type% &fngẫu nhiên'
@@ -599,10 +600,7 @@ voucher-random:
   lore:
     - '&7Phiếu ngẫu nhiên'
     - ''
-    - '&fChuột phải để nhận ngẫu nhiên'
-    - '&f1 %type% bạn chưa có.'
-    - ''
-    - '&cLưu ý! &fCó hết rồi thì'
-    - '&fphiếu không bị trừ.'
+    - '&fChuột phải để nhận'
+    - '&f1 %type% ngẫu nhiên.'
     - ''
     - '&8[&#7CFC9AChuột phải để mở&8]'

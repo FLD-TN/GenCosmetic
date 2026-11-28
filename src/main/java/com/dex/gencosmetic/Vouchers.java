@@ -97,8 +97,8 @@ final class Vouchers implements Listener {
     }
 
     /**
-     * A random phiếu (owner 28/11/2026, rank rewards): right click = one cosmetic of that type the player does not own
-     * yet, any rarity, picked at random. Owning them all = nothing taken.
+     * A random phiếu (owner 28/11/2026, rank rewards): right click = one cosmetic of that type picked at random among
+     * all of them, any rarity, owned or not (owner: owning it already does not matter).
      */
     ItemStack createRandom(Cosmetics.Type t, int amount) {
         String base = "voucher-random";
@@ -124,20 +124,21 @@ final class Vouchers implements Listener {
             return;
         }
         Cosmetics cos = plugin.cosmetics();
-        List<String> left = new ArrayList<>();
-        for (String id : cos.ids(t)) if (!cos.owns(p, t, id)) left.add(id);
-        if (left.isEmpty()) {
-            plugin.messages(p, "voucher-random-all", "type", typeName(t));
+        List<String> all = cos.ids(t);
+        if (all.isEmpty()) {
+            plugin.messages(p, "voucher-invalid");
             return;
         }
-        String id = left.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(left.size()));
+        String id = all.get(java.util.concurrent.ThreadLocalRandom.current().nextInt(all.size()));
         Cfg e = cos.entry(t, id);
+        boolean had = cos.owns(p, t, id);
         cos.give(p.getUniqueId(), t, id);
         item.setAmount(item.getAmount() - 1);
         cos.update(p);
         String rarity = cos.rarityName(e);
         plugin.messages(p, "voucher-random-got", "type", typeName(t), "name", e.str("display", e.str("name", id)),
                 "rarity", rarity.isEmpty() ? "" : " &8(" + rarity + "&8)");
+        if (had) plugin.messages(p, "voucher-random-had");
         p.playSound(p.getLocation(), org.bukkit.Sound.ENTITY_PLAYER_LEVELUP, 0.7f, 1.4f);
     }
 
