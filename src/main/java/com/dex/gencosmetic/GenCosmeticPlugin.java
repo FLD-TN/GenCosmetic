@@ -86,12 +86,52 @@ public final class GenCosmeticPlugin extends JavaPlugin {
 
     public void reload() {
         data = Cfg.load(this, "cosmetics.yml");
+        migrateLayout();
         menu = Cfg.load(this, "menu.yml");
         messages = Cfg.load(this, "messages.yml");
     }
 
     public Cfg data() {
         return data;
+    }
+
+    /**
+     * Owner 29/11/2026: arrows to 29 / 35, the info button to 51 (the hopper filter takes 49). A menu.yml older than
+     * layout-version 2 is moved once: only buttons still where the old layout had them (prev 48/49, next 51/52,
+     * footer 50), anything edited by hand stays; a copy is kept as menu.yml.bak-layout.
+     */
+    private void migrateLayout() {
+        java.io.File f = new java.io.File(getDataFolder(), "menu.yml");
+        if (!f.isFile()) return;
+        org.bukkit.configuration.file.YamlConfiguration y = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(f);
+        if (y.getInt("layout-version", 1) >= 2) return;
+        org.bukkit.configuration.ConfigurationSection tabs = y.getConfigurationSection("tabs");
+        if (tabs != null) {
+            for (String id : tabs.getKeys(false)) {
+                for (String base : java.util.List.of("tabs." + id, "tabs." + id + ".view2")) {
+                    if (!y.isConfigurationSection(base)) continue;
+                    int prev = y.getInt(base + ".prev", -1);
+                    int next = y.getInt(base + ".next", -1);
+                    if (prev == 48 || prev == 49) y.set(base + ".prev", 29);
+                    if (next == 51 || next == 52) y.set(base + ".next", 35);
+                    String foot = base + ".footer";
+                    if (y.isConfigurationSection(foot + ".50") && !y.isSet(foot + ".51")) {
+                        Object button = y.get(foot + ".50");
+                        y.set(foot + ".50", null);
+                        y.set(foot + ".51", button);
+                    }
+                }
+            }
+        }
+        y.set("layout-version", 2);
+        try {
+            java.nio.file.Files.copy(f.toPath(), new java.io.File(getDataFolder(), "menu.yml.bak-layout").toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            y.save(f);
+            getLogger().info("menu.yml: arrows moved to 29 / 35, info button to 51 (filter on 49)");
+        } catch (java.io.IOException ex) {
+            getLogger().warning("Cannot update menu.yml layout: " + ex.getMessage());
+        }
     }
 
     public Cfg menu() {

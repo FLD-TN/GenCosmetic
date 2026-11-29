@@ -18,6 +18,31 @@ next:
   name: '&aTrang sau ▶'
   lore: []
 
+# Bố cục 29/11/2026: mũi tên trang trước ô 29, trang sau ô 35, nút thông tin ô 51, bộ lọc ô 49. layout-version để
+# plugin chuyển 1 lần các menu.yml cũ (chỉ dời nút còn ở chỗ cũ, phần đã sửa tay giữ nguyên)
+layout-version: 2
+
+# Bộ lọc (phễu) của mọi tab trang trí: Tất cả / Đã sở hữu / Chưa sở hữu, dùng cùng nhóm đang chọn (vd Huyền thoại).
+# Chuột trái = chế độ kế, chuột phải = chế độ trước. %mode% = chế độ đang chọn, %modes% = danh sách chế độ
+filter:
+  enabled: true
+  slot: 49
+  material: HOPPER
+  name: '&#7FDBFFBộ lọc &8(%mode%&8)'
+  lore:
+    - '&7Lọc theo sở hữu'
+    - ''
+    - '%modes%'
+    - ''
+    - '&8[&#7CFC9AChuột trái để đổi&8]'
+    - '&8[&#7FDBFFChuột phải để quay lại&8]'
+  active: '&a&l◦&a %mode%'
+  inactive: '&7&l◦&7 %mode%'
+  modes:
+    all: 'Tất cả'
+    owned: 'Đã sở hữu'
+    not-owned: 'Chưa sở hữu'
+
 tabs:
   # ------------------------------------------------------------------ Tags (ô 0)
   tags:
@@ -37,8 +62,8 @@ tabs:
         - ''
         - '&8[&#7CFC9AChuột trái để mở&8]'
     slots: [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
-    prev: 49
-    next: 51
+    prev: 29
+    next: 35
     marker: GRAY_STAINED_GLASS_PANE
     marker-selected: LIME_STAINED_GLASS_PANE
     # Hàng danh mục (ô 2-8). rarity: all hoặc rarity của tag. %owned% %total%
@@ -146,7 +171,7 @@ tabs:
         - ''
         - '&7Danh hiệu này không bán.'
     footer:
-      50:
+      51:
         material: BOOK
         name: '&#FFD24CThông tin danh hiệu'
         lore:
@@ -178,8 +203,8 @@ tabs:
         - ''
         - '&8[&#7CFC9AChuột trái để mở&8]'
     slots: [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
-    prev: 49
-    next: 51
+    prev: 29
+    next: 35
     marker: GRAY_STAINED_GLASS_PANE
     marker-selected: LIME_STAINED_GLASS_PANE
     # Hàng danh mục (ô 2-5) như tab Danh hiệu. rarity: all hoặc rarity của món. %owned% %total%
@@ -265,7 +290,7 @@ tabs:
       state-locked:
         - '&#FF6B6B✘ Chưa sở hữu'
     footer:
-      50:
+      51:
         material: CRYING_OBSIDIAN
         action: view2
         name: '&#FFAA00Màu thông báo hạ'
@@ -299,7 +324,7 @@ tabs:
         state-locked:
           - '&#FF6B6B✘ Chưa sở hữu'
       footer:
-        50:
+        51:
           material: ARROW
           action: view1
           name: '&#FF5555Về thông báo hạ'
@@ -325,8 +350,8 @@ tabs:
         - ''
         - '&8[&#7CFC9AChuột trái để mở&8]'
     slots: [12, 13, 14, 15, 16, 21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
-    prev: 48
-    next: 52
+    prev: 29
+    next: 35
     # %gcolor% = mã màu glow, %gpreview% = tên bạn theo (các) màu glow
     item:
       name: '%gcolor%Phát sáng %name%'
@@ -348,7 +373,7 @@ tabs:
       state-locked:
         - '&#FF6B6B✘ Chưa sở hữu'
     footer:
-      50:
+      51:
         material: ENDER_EYE
         name: '&#FFD24CThông tin màu phát sáng'
         lore:
@@ -376,8 +401,8 @@ tabs:
         - ''
         - '&8[&#7CFC9AChuột trái để mở&8]'
     slots: [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
-    prev: 49
-    next: 51
+    prev: 29
+    next: 35
     marker: GRAY_STAINED_GLASS_PANE
     marker-selected: LIME_STAINED_GLASS_PANE
     # Hàng danh mục (ô 2-5) như tab Danh hiệu. rarity: all hoặc rarity của món. %owned% %total%

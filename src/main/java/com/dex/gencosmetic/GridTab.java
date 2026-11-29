@@ -34,6 +34,9 @@ public final class GridTab implements MenuTab {
     private final Map<UUID, String> category = new HashMap<>();
     /** Viewers looking at the second view ({@code view2}). */
     private final Map<UUID, Boolean> second = new HashMap<>();
+    /** Owned filter (owner 29/11/2026): 0 = all, 1 = owned, 2 = not owned; kept while the viewer stays on the tab. */
+    private final Map<UUID, Integer> filter = new HashMap<>();
+    private static final String[] FILTERS = {"all", "owned", "not-owned"};
 
     public GridTab(GenCosmeticPlugin plugin, String id) {
         this.plugin = plugin;
@@ -65,6 +68,7 @@ public final class GridTab implements MenuTab {
         pages.remove(viewer.getUniqueId());
         category.remove(viewer.getUniqueId());
         second.remove(viewer.getUniqueId());
+        filter.remove(viewer.getUniqueId());
     }
 
     @Override
@@ -87,6 +91,16 @@ public final class GridTab implements MenuTab {
     }
 
     private List<String> entries(Player p) {
+        int f = filter.getOrDefault(p.getUniqueId(), 0);
+        List<String> list = byCategory(p);
+        if (f == 0) return list;
+        Cosmetics.Type t = type(p);
+        List<String> out = new ArrayList<>();
+        for (String e : list) if (plugin.cosmetics().owns(p, t, e) == (f == 1)) out.add(e);
+        return out;
+    }
+
+    private List<String> byCategory(Player p) {
         Cosmetics.Type t = type(p);
         List<String> all = plugin.cosmetics().ids(t);
         String cat = category.get(p.getUniqueId());
@@ -134,8 +148,8 @@ public final class GridTab implements MenuTab {
                 if (click == ClickType.LEFT) click(viewer, t, e, pane);
             });
         }
-        int prev = menu().integer("tabs." + id + ".prev", 48);
-        int next = menu().integer("tabs." + id + ".next", 52);
+        int prev = menu().integer("tabs." + id + ".prev", 29);
+        int next = menu().integer("tabs." + id + ".next", 35);
         if (page > 0) pane.slot(prev, Icons.of(menu(), "prev", Material.ARROW), click -> {
             pages.put(u, page - 1);
             pane.redraw();
@@ -144,6 +158,7 @@ public final class GridTab implements MenuTab {
             pages.put(u, page + 1);
             pane.redraw();
         });
+        drawFilter(viewer, pane);
         Cfg footer = menu().section(base(viewer) + ".footer");
         if (footer == null) footer = menu().section("tabs." + id + ".footer");
         if (footer != null) {
@@ -161,6 +176,34 @@ public final class GridTab implements MenuTab {
                 pane.slot(slot, icon, click -> action(viewer, action, pane));
             }
         }
+    }
+
+    /** The hopper (menu.yml filter): left = next mode, right = previous; the page goes back to 1. */
+    private void drawFilter(Player p, Pane pane) {
+        if (!menu().bool("filter.enabled", true)) return;
+        UUID u = p.getUniqueId();
+        int cur = filter.getOrDefault(u, 0);
+        List<String> lore = new ArrayList<>();
+        for (String line : menu().list("filter.lore")) {
+            if (!line.contains("%modes%")) {
+                lore.add(line);
+                continue;
+            }
+            for (int i = 0; i < FILTERS.length; i++) {
+                String name = menu().str("filter.modes." + FILTERS[i], FILTERS[i]);
+                lore.add(Text.fill(menu().str(i == cur ? "filter.active" : "filter.inactive",
+                        i == cur ? "&a&l◦&a %mode%" : "&7&l◦&7 %mode%"), "mode", name));
+            }
+        }
+        String mode = menu().str("filter.modes." + FILTERS[cur], FILTERS[cur]);
+        ItemStack icon = Icons.of(Icons.material(menu().str("filter.material", "HOPPER"), Material.HOPPER),
+                Text.fill(menu().str("filter.name", "&#7FDBFFBộ lọc &8(%mode%&8)"), "mode", mode), lore);
+        pane.slot(menu().integer("filter.slot", 49), icon, click -> {
+            int n = click == ClickType.RIGHT ? (cur + FILTERS.length - 1) % FILTERS.length : (cur + 1) % FILTERS.length;
+            filter.put(u, n);
+            pages.put(u, 0);
+            pane.redraw();
+        });
     }
 
     private void action(Player p, String action, Pane pane) {
