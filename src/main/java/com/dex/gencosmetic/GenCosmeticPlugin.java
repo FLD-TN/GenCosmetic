@@ -105,16 +105,23 @@ public final class GenCosmeticPlugin extends JavaPlugin {
         if (!f.isFile()) return;
         org.bukkit.configuration.file.YamlConfiguration y = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(f);
         int version = y.getInt("layout-version", 1);
-        if (version >= 3) return;
+        String join = "tabs.join-messages.footer.51";
+        // the join book is checked on its own (a server file could reach layout-version 3 without it): added once,
+        // join-info-book: true marks it so a book removed by hand stays removed
+        boolean needBook = !y.getBoolean("join-info-book", false) && y.isConfigurationSection("tabs.join-messages.footer")
+                && !y.isSet(join);
+        if (version >= 3 && !needBook) return;
         if (version < 2) moveButtons(y);
         // layout 3 (owner 30/11/2026): the info book of Thông báo khi vào (ô 51) when the server file has none there
-        String join = "tabs.join-messages.footer.51";
-        if (y.isConfigurationSection("tabs.join-messages") && !y.isSet(join)) {
+        if (needBook) {
             try (var in = getResource("menu.yml")) {
                 if (in != null) {
                     var bundled = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(
                             new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
-                    if (bundled.isConfigurationSection(join)) y.createSection(join, bundled.getConfigurationSection(join).getValues(false));
+                    if (bundled.isConfigurationSection(join)) {
+                        y.createSection(join, bundled.getConfigurationSection(join).getValues(true));
+                        y.set("join-info-book", true);
+                    }
                 }
             } catch (java.io.IOException ignored) {
                 // keep going without it
