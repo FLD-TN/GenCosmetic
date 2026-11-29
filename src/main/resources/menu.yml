@@ -291,7 +291,7 @@ tabs:
         - '&#FF6B6B✘ Chưa sở hữu'
     footer:
       51:
-        material: CRYING_OBSIDIAN
+        material: BOOK
         action: view2
         name: '&#FFAA00Màu thông báo hạ'
         lore:
@@ -374,7 +374,7 @@ tabs:
         - '&#FF6B6B✘ Chưa sở hữu'
     footer:
       51:
-        material: ENDER_EYE
+        material: BOOK
         name: '&#FFD24CThông tin màu phát sáng'
         lore:
           - ''
@@ -403,6 +403,18 @@ tabs:
     slots: [21, 22, 23, 24, 25, 30, 31, 32, 33, 34, 39, 40, 41, 42, 43]
     prev: 29
     next: 35
+    footer:
+      51:
+        material: BOOK
+        name: '&#FFD24CThông tin thông báo khi vào'
+        lore:
+          - ''
+          - '&fThông báo hiện cho cả máy chủ'
+          - '&fmỗi khi bạn vào chơi.'
+          - ''
+          - '&fMở khoá bằng:'
+          - '&#FFD24C&l◦&#FFD24C &fMua bằng Xu'
+          - '&#FFD24C&l◦&#FFD24C &fRank và phiếu ngẫu nhiên'
     marker: GRAY_STAINED_GLASS_PANE
     marker-selected: LIME_STAINED_GLASS_PANE
     # Hàng danh mục (ô 2-5) như tab Danh hiệu. rarity: all hoặc rarity của món. %owned% %total%

@@ -638,3 +638,5 @@ voucher-random.lore:
 tabs.tags.item.lore:
   - '%lore%'
   - ''
+tabs.kill-messages.footer.51.material: 'CRYING_OBSIDIAN'
+tabs.glow.footer.51.material: 'ENDER_EYE'
