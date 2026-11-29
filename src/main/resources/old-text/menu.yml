@@ -635,3 +635,6 @@ voucher-random.lore:
   - '&f1 %type% ngẫu nhiên.'
   - ''
   - '&8[&#7CFC9AChuột phải để mở&8]'
+tabs.tags.item.lore:
+  - '%lore%'
+  - ''

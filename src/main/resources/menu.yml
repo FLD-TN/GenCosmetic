@@ -121,6 +121,9 @@ tabs:
       lore:
         - '%lore%'
         - ''
+        - '&7Xem trước khi chat:'
+        - '&f%player% %display% &7►&8► &fXin chào mọi người!'
+        - ''
       state-selected:
         - '&#7CFC9A✔ Đang đeo'
         - ''
