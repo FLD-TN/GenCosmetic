@@ -104,7 +104,35 @@ public final class GenCosmeticPlugin extends JavaPlugin {
         java.io.File f = new java.io.File(getDataFolder(), "menu.yml");
         if (!f.isFile()) return;
         org.bukkit.configuration.file.YamlConfiguration y = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(f);
-        if (y.getInt("layout-version", 1) >= 2) return;
+        int version = y.getInt("layout-version", 1);
+        if (version >= 3) return;
+        if (version < 2) moveButtons(y);
+        // layout 3 (owner 30/11/2026): the info book of Thông báo khi vào (ô 51) when the server file has none there
+        String join = "tabs.join-messages.footer.51";
+        if (y.isConfigurationSection("tabs.join-messages") && !y.isSet(join)) {
+            try (var in = getResource("menu.yml")) {
+                if (in != null) {
+                    var bundled = org.bukkit.configuration.file.YamlConfiguration.loadConfiguration(
+                            new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+                    if (bundled.isConfigurationSection(join)) y.createSection(join, bundled.getConfigurationSection(join).getValues(false));
+                }
+            } catch (java.io.IOException ignored) {
+                // keep going without it
+            }
+        }
+        y.set("layout-version", 3);
+        try {
+            java.nio.file.Files.copy(f.toPath(), new java.io.File(getDataFolder(), "menu.yml.bak-layout").toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            y.save(f);
+            getLogger().info("menu.yml: layout updated (arrows 29 / 35, info 51, filter 49, join info book)");
+        } catch (java.io.IOException ex) {
+            getLogger().warning("Cannot update menu.yml layout: " + ex.getMessage());
+        }
+    }
+
+    /** Layout 2: arrows 48/49 and 51/52 to 29 / 35, footer button 50 to 51. */
+    private void moveButtons(org.bukkit.configuration.file.YamlConfiguration y) {
         org.bukkit.configuration.ConfigurationSection tabs = y.getConfigurationSection("tabs");
         if (tabs != null) {
             for (String id : tabs.getKeys(false)) {
@@ -122,15 +150,6 @@ public final class GenCosmeticPlugin extends JavaPlugin {
                     }
                 }
             }
-        }
-        y.set("layout-version", 2);
-        try {
-            java.nio.file.Files.copy(f.toPath(), new java.io.File(getDataFolder(), "menu.yml.bak-layout").toPath(),
-                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-            y.save(f);
-            getLogger().info("menu.yml: arrows moved to 29 / 35, info button to 51 (filter on 49)");
-        } catch (java.io.IOException ex) {
-            getLogger().warning("Cannot update menu.yml layout: " + ex.getMessage());
         }
     }
 

@@ -20,7 +20,7 @@ next:
 
 # Bố cục 29/11/2026: mũi tên trang trước ô 29, trang sau ô 35, nút thông tin ô 51, bộ lọc ô 49. layout-version để
 # plugin chuyển 1 lần các menu.yml cũ (chỉ dời nút còn ở chỗ cũ, phần đã sửa tay giữ nguyên)
-layout-version: 2
+layout-version: 3
 
 # Bộ lọc (phễu) của mọi tab trang trí: Tất cả / Đã sở hữu / Chưa sở hữu, dùng cùng nhóm đang chọn (vd Huyền thoại).
 # Chuột trái = chế độ kế, chuột phải = chế độ trước. %mode% = chế độ đang chọn, %modes% = danh sách chế độ
