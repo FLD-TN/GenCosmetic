@@ -814,3 +814,7 @@ tags.summer.rarity: 'seasonal'
 tags.summer.price: -1
 tags.autumn.rarity: 'seasonal'
 tags.autumn.price: -1
+rarity-price.kill-messages.rare: 100
+rarity-price.join-messages.common: 40
+rarity-price.join-messages.rare: 70
+glow.rainbow.price: 215

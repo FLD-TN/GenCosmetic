@@ -28,8 +28,8 @@ not-for-sale:
   join-messages: [epic]
 # Giá theo độ hiếm (món không ghi price riêng)
 rarity-price:
-  kill-messages: { common: 70, rare: 100 }
-  join-messages: { common: 40, rare: 70 }
+  kill-messages: { common: 70, rare: 90 }
+  join-messages: { common: 70, rare: 90 }
 
 default-price:
   tags: 30
@@ -525,7 +525,7 @@ glow:
   blaze: { name: 'Blaze', colors: [dark_red, red, gold], material: MAGMA_BLOCK, price: 130, animated: true }
   matrix: { name: 'Matrix', colors: [green, dark_green, black], material: SCULK, price: 130, animated: true }
   ghost: { name: 'Ghost', colors: [white, gray], material: WHITE_WOOL, price: 130, animated: true }
-  rainbow: { name: 'Rainbow', colors: [red, gold, yellow, green, aqua, blue, light_purple], material: BEACON, price: 215, animated: true }
+  rainbow: { name: 'Rainbow', colors: [red, gold, yellow, green, aqua, blue, light_purple], material: BEACON, price: -1, animated: true }
 
 # Người chưa chọn thông báo nào (hoặc không sở hữu món đang chọn) dùng câu mặc định này. '' = để plugin khác / vanilla.
 default-join-message: '&8[&a+&8] &e%player% &bvừa gia nhập chiến trường!'

@@ -640,3 +640,15 @@ tabs.tags.item.lore:
   - ''
 tabs.kill-messages.footer.51.material: 'CRYING_OBSIDIAN'
 tabs.glow.footer.51.material: 'ENDER_EYE'
+goldshop.kill-messages.lore~4:
+  - ''
+  - '&fNổi bật giữa đám đông với'
+  - '&fthông báo hạ thật chất này!'
+  - ''
+  - '&fThông báo hạ: &a%name% &8(%rarity%&8)'
+goldshop.join-messages.lore~4:
+  - ''
+  - '&fVào server thật ấn tượng'
+  - '&fvới thông báo khi vào máy chủ này!'
+  - ''
+  - '&fThông báo khi vào máy chủ: &d%name% &8(%rarity%&8)'

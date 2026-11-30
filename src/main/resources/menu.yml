@@ -544,6 +544,9 @@ goldshop:
       - '&fthông báo hạ thật chất này!'
       - ''
       - '&fThông báo hạ: &a%name% &8(%rarity%&8)'
+      - ''
+      - '&fXem trước:'
+      - '%messages%'
   join-messages:
     name: '&fPhiếu Thông báo khi vào máy chủ &d&l%name%'
     lore:
@@ -552,6 +555,9 @@ goldshop:
       - '&fvới thông báo khi vào máy chủ này!'
       - ''
       - '&fThông báo khi vào máy chủ: &d%name% &8(%rarity%&8)'
+      - ''
+      - '&fXem trước:'
+      - '%messages%'
 
 # ------------------------------------------------------------------ Phiếu cosmetic
 # /gencosmetic item <người> <loại> <mã> [số lượng]: phiếu làm quà / bỏ vào crate, chuột phải để mở khoá món.

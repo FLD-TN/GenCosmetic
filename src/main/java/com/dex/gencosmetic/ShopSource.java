@@ -27,7 +27,7 @@ final class ShopSource {
     static void register(GenCosmeticPlugin plugin) {
         for (String[] c : CATEGORIES) {
             Cosmetics.Type t = Cosmetics.Type.valueOf(c[1]);
-            GenMenuApi.registerShopCategory(c[0], p -> entries(plugin, c[0], t));
+            GenMenuApi.registerShopCategory(c[0], p -> entries(plugin, c[0], t, p));
             // same button as the Cosmetics menu tab (item, name, colour)
             GenMenuApi.registerShopCategoryIcon(c[0], p -> Icons.of(plugin.menu(), "tabs." + c[0] + ".icon",
                     Material.PAPER));
@@ -41,7 +41,7 @@ final class ShopSource {
         }
     }
 
-    private static List<ShopEntry> entries(GenCosmeticPlugin plugin, String key, Cosmetics.Type t) {
+    private static List<ShopEntry> entries(GenCosmeticPlugin plugin, String key, Cosmetics.Type t, Player viewer) {
         Cfg menu = plugin.menu();
         String base = "goldshop." + key;
         List<ShopEntry> out = new ArrayList<>();
@@ -58,13 +58,29 @@ final class ShopSource {
                     "rarity", menu.str("goldshop.rarities." + rarity, rarity), "tier", e.str("tier", ""),
                     "desc", e.list("lore").isEmpty() ? "" : e.list("lore").get(0)};
             String title = Text.fill(menu.str(base + ".name", "%display%"), ph);
-            List<String> lore = Text.fill(menu.list(base + ".lore"), ph);
+            // '%messages%' = the lines of the kill / join message as they will show (owner 30/11/2026: no need to
+            // open the Cosmetics menu to see them), with the viewer's name
+            List<String> lore = new ArrayList<>();
+            for (String line : menu.list(base + ".lore")) {
+                if (line.trim().equals("%messages%")) {
+                    for (String m : e.list("messages")) lore.add(" " + sample(plugin, t, e, m, viewer));
+                } else {
+                    lore.add(Text.fill(line, ph));
+                }
+            }
             Material icon = Icons.material(menu.str(base + ".material", e.str("material", "PAPER")), Material.PAPER);
             if (t != Cosmetics.Type.TAGS) icon = Icons.material(e.str("material", icon.name()), icon);
             out.add(new ShopEntry(id, title, icon, lore, price, p -> cos.owns(p, t, id),
                     p -> cos.give(p.getUniqueId(), t, id)));
         }
         return out;
+    }
+
+    private static String sample(GenCosmeticPlugin plugin, Cosmetics.Type t, Cfg e, String m, Player p) {
+        String me = p == null ? plugin.menu().str("voucher.sample-player", "Bạn") : p.getName();
+        if (t == Cosmetics.Type.JOIN_MESSAGES) return Text.fill(m, "player", me);
+        return plugin.cosmetics().render(m, plugin.menu().str("preview-victim", "Người chơi"), me,
+                plugin.data().str("kill-colors-default", "&f"), plugin.cosmetics().textColor(e));
     }
 
     /** Glow colour name -> & code (first colour of an animated glow). */
