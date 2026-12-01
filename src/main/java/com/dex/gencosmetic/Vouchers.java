@@ -76,7 +76,7 @@ final class Vouchers implements Listener {
 
     private String sample(Cosmetics.Type t, Cfg e, String m) {
         String me = menu().str("voucher.sample-player", "Bạn");
-        if (t == Cosmetics.Type.JOIN_MESSAGES) return Text.fill(m, "player", me);
+        if (t == Cosmetics.Type.JOIN_MESSAGES) return plugin.cosmetics().joinPrefix() + Text.fill(m, "player", me);
         return plugin.cosmetics().render(m, menu().str("voucher.sample-victim", "Người chơi"), me,
                 plugin.data().str("kill-colors-default", "&f"), plugin.cosmetics().textColor(e));
     }

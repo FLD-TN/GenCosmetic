@@ -187,6 +187,11 @@ public final class Cosmetics implements Listener {
         return text + line.replace("%victim%", nameColor + victim + text).replace("%killer%", nameColor + killer + text);
     }
 
+    /** Written before a join message of an item ({@code join-prefix}, "[+]"): also in every preview. */
+    public String joinPrefix() {
+        return cfg().str("join-prefix", "&8[&a+&8] ");
+    }
+
     @EventHandler(priority = EventPriority.HIGH)
     public void onJoin(PlayerJoinEvent event) {
         Player p = event.getPlayer();
@@ -195,7 +200,7 @@ public final class Cosmetics implements Listener {
         List<String> lines = id == null || !owns(p, Type.JOIN_MESSAGES, id) ? List.of()
                 : entry(Type.JOIN_MESSAGES, id).list("messages");
         String line = lines.isEmpty() ? cfg().str("default-join-message", "&8[&a+&8] &e%player% &bvừa gia nhập chiến trường!")
-                : cfg().str("join-prefix", "&8[&a+&8] ") + lines.get(ThreadLocalRandom.current().nextInt(lines.size()));
+                : joinPrefix() + lines.get(ThreadLocalRandom.current().nextInt(lines.size()));
         if (line.isEmpty()) return;
         event.joinMessage(Text.color(Text.fill(line, "player", p.getName())));
     }

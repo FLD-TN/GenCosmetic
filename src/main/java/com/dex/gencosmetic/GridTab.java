@@ -322,7 +322,7 @@ public final class GridTab implements MenuTab {
     }
 
     private String messageLine(Cosmetics.Type t, Cfg c, String m, Player p) {
-        if (t == Cosmetics.Type.JOIN_MESSAGES) return Text.fill(m, "player", p.getName());
+        if (t == Cosmetics.Type.JOIN_MESSAGES) return plugin.cosmetics().joinPrefix() + Text.fill(m, "player", p.getName());
         return plugin.cosmetics().render(m, menu().str("preview-victim", "Người chơi"), p.getName(),
                 plugin.data().str("kill-colors-default", "&f"), plugin.cosmetics().textColor(c));
     }
