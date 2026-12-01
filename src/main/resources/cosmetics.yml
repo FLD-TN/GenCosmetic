@@ -748,3 +748,13 @@ join-messages:
       - '&bPhi hành gia %player% vừa hạ cánh xuống Trái Đất!'
       - '&3Tín hiệu từ vũ trụ đã kết nối: %player%!'
       - '&b%player% vừa hoàn thành chuyến du hành liên ngân hà!'
+  # Chủ server 01/12/2026: Sử Thi, không bán, chỉ nhận bằng phiếu (/gencosmetic item <người> join-messages veteran)
+  veteran:
+    name: 'Cựu Binh'
+    rarity: epic
+    price: -1
+    material: CLOCK
+    messages:
+      - '&6Chào mừng người bạn cũ &e%player% &6đã trở lại!'
+      - '&6Sau một chặng đường dài, &e%player% &6đã quay lại máy chủ!'
+      - '&6Rất vui được gặp lại &e%player% &6tại vùng đất mới!'
