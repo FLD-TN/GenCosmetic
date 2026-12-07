@@ -4,7 +4,7 @@ no-permission: '&#FF6B6B✘ Bạn không có quyền'
 cleared: '&#7CFC9A✔ Đã bỏ chọn'
 # %name%
 selected: '&#7CFC9A✔ Đã chọn %name%'
-locked: '&#FF6B6B✘ Bạn chưa sở hữu món này'
+locked: '&#FF6B6B✘ Bạn chưa sở hữu món này &8(&e/shopcosmetic&8)'
 # %name% %price%
 bought: '&#7CFC9A✔ Đã mua %name% &7(&e%price% Xu&7)'
 reloaded: '&#7CFC9A✔ Đã nạp lại GenCosmetic'
