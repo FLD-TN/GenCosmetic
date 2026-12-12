@@ -771,3 +771,13 @@ join-messages:
       - '&6Chào mừng người bạn cũ &e%player% &6đã trở lại!'
       - '&6Sau một chặng đường dài, &e%player% &6đã quay lại máy chủ!'
       - '&6Rất vui được gặp lại &e%player% &6tại vùng đất mới!'
+  # Sự kiện Giáng Sinh 2026 (12/12/2026): quà tìm đủ Hộp Quà Rơi, không bán, chỉ trao bằng lệnh từ GenNoel
+  noel:
+    name: 'Noel'
+    rarity: epic
+    price: -1
+    material: SNOWBALL
+    messages:
+      - '&#B8F2E6Ông Già Noel vừa thả &f%player% &#B8F2E6xuống từ xe tuần lộc!'
+      - '&#B8F2E6Tuyết rơi trắng trời, &f%player% &#B8F2E6đã tới!'
+      - '&#B8F2E6Leng keng leng keng, &f%player% &#B8F2E6mang quà tới rồi!'
