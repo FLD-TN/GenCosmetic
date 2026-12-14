@@ -145,6 +145,7 @@ tags:
   sushi: { name: 'Sushi', display: '&c[&#FF4500&lꜱ&#FF6347&lᴜ&#FF7F50&lꜱ&#2E8B57&lʜ&#3CB371&lɪ&c]', rarity: rare, price: 50, lore: ['&fTinh tế kiểu Nhật, chuẩn từng chi tiết.'] }
   taco: { name: 'Taco', display: '&6[&#FFA500&lᴛ&#FFD700&lᴀ&#FFFF00&lᴄ&#ADFF2F&lᴏ&6]', rarity: common, price: 30, lore: ['&fNgày nào cũng là ngày vui.'] }
   comet: { name: 'Comet', display: '&b[&#00FFFF&l☄ COMET&b]', rarity: common, price: 30, lore: ['&fSao chổi lướt qua, đến nhanh đi nhanh.'] }
+  lop-truong: { name: 'Lốp Trưởng', display: '&7[&#FF6FA8L&#FF7E92ố&#FF8E7Cp &#FF9F67T&#FFAF56r&#FFBE49ư&#FFCC40ở&#FFD93Dn&#FFE548g&7]', rarity: epic, price: 85, lore: ['&fGhi tên cả lớp, ai cũng phải nể.'] }
   dem-dong: { name: 'Đêm Đông', display: '&7[&#FFFFFFĐ&#E3F4FFê&#C7E9FFm &#ABDEFFĐ&#8FD3FFô&#73C8FFn&#57BDFFg&7]', rarity: epic, price: -1, material: SNOWBALL, lore: ['&fSống sót qua Đêm Đông Băng Giá.', '&7Sự kiện Giáng Sinh 2026'] }
   christmas: { name: 'Christmas', display: '&7[&#9FD8FF&l❄ &#FFFFFF&lC&#EEF3F8&lh&#DCE4EE&lr&#C9D3E0&li&#B0C8E4&ls&#8FBCE8&lt&#6CAFEA&lm&#4AA2EC&la&#2E95EE&ls &#9FD8FF&l❄&7]', rarity: legendary, price: -1, material: SNOWBALL, lore: ['&fTìm lại đủ Hộp Quà Rơi', '&fcho Ông Già Noel.', '&7Sự kiện Giáng Sinh 2026'] }
 
