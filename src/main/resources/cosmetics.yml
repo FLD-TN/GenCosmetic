@@ -1,5 +1,6 @@
 # GenCosmetic - cosmetics.yml: dữ liệu các món. Bố cục / chữ menu ở menu.yml.
 # Mỗi món: name, price (Xu; 0 = miễn phí, -1 = không bán: chỉ có bằng quyền / lệnh / phiếu),
+# exclusive: true = đồ riêng của 1 người (rank CUSTOM): không ra từ phiếu ngẫu nhiên, người chưa có không thấy trong menu.
 # permission (có quyền = sở hữu), material (icon khi chưa sở hữu), material-owned (khi đã sở hữu).
 # Quyền lẻ luôn có: gencosmetic.<loại>.<mã>. Đã mua thì giữ mãi (không mất khi reset mùa).
 # Số lượng và chữ là mẫu tạm (Pika: tag 210 Gold, kill message 600 Gold), sửa tự do.
@@ -148,6 +149,8 @@ tags:
   lop-truong: { name: 'Lốp Trưởng', display: '&7[&#FF6FA8L&#FF7E92ố&#FF8E7Cp &#FF9F67T&#FFAF56r&#FFBE49ư&#FFCC40ở&#FFD93Dn&#FFE548g&7]', rarity: epic, price: 85, lore: ['&fGhi tên cả lớp, ai cũng phải nể.'] }
   dem-dong: { name: 'Đêm Đông', display: '&7[&#FFFFFFĐ&#E3F4FFê&#C7E9FFm &#ABDEFFĐ&#8FD3FFô&#73C8FFn&#57BDFFg&7]', rarity: epic, price: -1, material: SNOWBALL, lore: ['&fSống sót qua Đêm Đông Băng Giá.', '&7Sự kiện Giáng Sinh 2026'] }
   christmas: { name: 'Christmas', display: '&7[&#9FD8FF&l❄ &#FFFFFF&lC&#EEF3F8&lh&#DCE4EE&lr&#C9D3E0&li&#B0C8E4&ls&#8FBCE8&lt&#6CAFEA&lm&#4AA2EC&la&#2E95EE&ls &#9FD8FF&l❄&7]', rarity: legendary, price: -1, material: SNOWBALL, lore: ['&fTìm lại đủ Hộp Quà Rơi', '&fcho Ông Già Noel.', '&7Sự kiện Giáng Sinh 2026'] }
+  # Đồ riêng rank CUSTOM (24/12/2026), chỉ trao bằng /gencosmetic give
+  god_slayer: { name: 'God Slayer', display: '&7[&#A30000&lG&#B70808&lO&#CC1010&lD &#F52020&lS&#F52020&lL&#E01818&lA&#CC1010&lY&#B70808&lE&#A30000&lR&7]', rarity: legendary, price: -1, exclusive: true, lore: ['&fThần linh cũng phải ngã xuống.'] }
 
 # color = mã màu thay cho màu prefix rank (%gencosmetic_rank%, %gencosmetic_rankcolor%)
 rank-colors:
@@ -504,6 +507,19 @@ kill-messages:
       - '%victim% bị %killer% đóng băng giữa Đêm Đông'
       - '%victim% bị %killer% vùi dưới tuyết trắng'
       - '%killer% gói %victim% làm quà Giáng Sinh'
+  # Đồ riêng rank CUSTOM THE DESTROYER (24/12/2026)
+  the_destroyer:
+    name: 'The Destroyer'
+    rarity: epic
+    price: -1
+    exclusive: true
+    text-color: '&#D61A1F'
+    material: NETHERITE_SWORD
+    messages:
+      - '%victim% đã bị Kẻ Hủy Diệt %killer% xóa sổ!'
+      - 'Kẻ Hủy Diệt %killer% nghiền nát %victim% thành tro bụi!'
+      - '%victim% dám cản đường %killer%, kết cục là diệt vong!'
+      - '%killer% giáng xuống, %victim% tan biến khỏi chiến trường!'
 
 # color = màu tên trong kill message
 kill-colors:
@@ -782,3 +798,12 @@ join-messages:
       - '&#B8F2E6Ông Già Noel vừa thả &f%player% &#B8F2E6xuống từ xe tuần lộc!'
       - '&#B8F2E6Tuyết rơi trắng trời, &f%player% &#B8F2E6đã tới!'
       - '&#B8F2E6Leng keng leng keng, &f%player% &#B8F2E6mang quà tới rồi!'
+  # Đồ riêng rank CUSTOM THE DESTROYER (24/12/2026). 1 câu 2 dòng: \n trong dấu "..." là xuống dòng
+  the_destroyer:
+    name: 'The Destroyer'
+    rarity: epic
+    price: -1
+    exclusive: true
+    material: NETHERITE_SWORD
+    messages:
+      - "&#A30000&lK&#AB0303&lẻ &#BA0909&lH&#C20C0C&lủ&#C90F0F&ly &#D91515&lD&#E01818&li&#E81B1B&lệ&#F01E1E&lt &#FF2424&lđ&#F72121&lã &#E81B1B&lg&#E01818&li&#D91515&lá&#D11212&ln&#C90F0F&lg &#BA0909&lt&#B20606&lh&#AB0303&lế&#A30000&l!\n&#D61A1FChiến trường chuẩn bị chìm trong hỗn loạn..."

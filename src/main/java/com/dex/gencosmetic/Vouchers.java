@@ -57,7 +57,7 @@ final class Vouchers implements Listener {
         List<String> lore = new ArrayList<>();
         for (String line : menu().list(base + ".lore")) {
             if (line.trim().equals("%messages%")) {
-                for (String m : e.list("messages")) lore.add(sample(t, e, m));
+                for (String m : e.list("messages")) lore.addAll(List.of(sample(t, e, m).split("\n")));
             } else {
                 lore.add(Text.fill(line, ph));
             }
@@ -124,7 +124,9 @@ final class Vouchers implements Listener {
             return;
         }
         Cosmetics cos = plugin.cosmetics();
-        List<String> all = cos.ids(t);
+        List<String> all = new ArrayList<>(cos.ids(t));
+        Cosmetics.Type type = t;
+        all.removeIf(x -> cos.exclusive(type, x));
         if (all.isEmpty()) {
             plugin.messages(p, "voucher-invalid");
             return;

@@ -71,6 +71,19 @@ public final class Cosmetics implements Listener {
         return cfg().keys(t.key);
     }
 
+    /** {@code exclusive: true}: made for one player (rank CUSTOM), never from a random phiếu, hidden from others. */
+    public boolean exclusive(Type t, String id) {
+        Cfg e = entry(t, id);
+        return e != null && e.bool("exclusive", false);
+    }
+
+    /** The ids the player may see in the menu: all but the exclusive ones of somebody else. */
+    public List<String> visibleIds(Player p, Type t) {
+        List<String> out = new ArrayList<>(ids(t));
+        out.removeIf(id -> exclusive(t, id) && !owns(p, t, id));
+        return out;
+    }
+
     /**
      * Price in Xu, -1 = not sold. A rarity listed in {@code not-for-sale.<type>} is never sold (legendary tags, epic
      * kill / join messages: owner 27/11/2026); else the item's {@code price}, the {@code rarity-price.<type>.<rarity>},

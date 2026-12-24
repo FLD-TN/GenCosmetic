@@ -102,7 +102,7 @@ public final class GridTab implements MenuTab {
 
     private List<String> byCategory(Player p) {
         Cosmetics.Type t = type(p);
-        List<String> all = plugin.cosmetics().ids(t);
+        List<String> all = plugin.cosmetics().visibleIds(p, t);
         String cat = category.get(p.getUniqueId());
         if (cat == null || menu().section(base(p) + ".categories") == null) return all;
         String rarity = menu().str(base(p) + ".categories." + cat + ".rarity", "all");
@@ -249,7 +249,7 @@ public final class GridTab implements MenuTab {
             if (c == null) continue;
             String rarity = c.str("rarity", "all");
             List<String> ids = new ArrayList<>();
-            for (String e : plugin.cosmetics().ids(t)) {
+            for (String e : plugin.cosmetics().visibleIds(p, t)) {
                 if (rarity.equalsIgnoreCase("all") || rarity.equalsIgnoreCase(plugin.cosmetics().entry(t, e).str("rarity", ""))) ids.add(e);
             }
             // a rarity no tag has any more (seasonal / special of an older menu.yml) is not shown
@@ -295,7 +295,7 @@ public final class GridTab implements MenuTab {
         List<String> lore = new ArrayList<>();
         for (String line : menu().list(b + ".lore")) {
             if (line.trim().equals("%messages%")) {
-                for (String m : c.list("messages")) lore.add(messageLine(t, c, m, p));
+                for (String m : c.list("messages")) lore.addAll(List.of(messageLine(t, c, m, p).split("\n")));
             } else if (line.trim().equals("%lore%")) {
                 lore.addAll(Text.fill(c.list("lore"), ph));
             } else {
