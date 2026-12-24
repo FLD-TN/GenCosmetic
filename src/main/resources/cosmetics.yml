@@ -806,4 +806,6 @@ join-messages:
     exclusive: true
     material: NETHERITE_SWORD
     messages:
-      - "&#A30000&lK&#AB0303&lẻ &#BA0909&lH&#C20C0C&lủ&#C90F0F&ly &#D91515&lD&#E01818&li&#E81B1B&lệ&#F01E1E&lt &#FF2424&lđ&#F72121&lã &#E81B1B&lg&#E01818&li&#D91515&lá&#D11212&ln&#C90F0F&lg &#BA0909&lt&#B20606&lh&#AB0303&lế&#A30000&l!\n&#D61A1FChiến trường chuẩn bị chìm trong hỗn loạn..."
+      - "&#A30000&lK&#B50707&lẻ &#DA1616&lH&#ED1D1D&lủ&#FF2424&ly &#DA1616&lD&#C80E0E&li&#B50707&lệ&#A30000&lt &f&l%player% &#A30000&lđ&#B20606&lã &#D11212&lg&#E01818&li&#F01E1E&lá&#FF2424&ln&#F01E1E&lg &#D11212&lt&#C20C0C&lh&#B20606&lế&#A30000&l!\n&#D61A1FChiến trường chuẩn bị chìm trong hỗn loạn..."
+      - "&#A30000&lB&#A80202&lầ&#AE0404&lu &#B90808&lt&#BE0B0B&lr&#C30D0D&lờ&#C90F0F&li &#D41313&lr&#D91515&lự&#DF1717&lc &#E91C1C&lm&#EF1E1E&lá&#F42020&lu&#FA2222&l, &#FA2222&lm&#F42020&lặ&#EF1E1E&lt &#E41919&lđ&#DF1717&lấ&#D91515&lt &#CE1111&ln&#C90F0F&lứ&#C30D0D&lt &#B90808&lt&#B30606&lo&#AE0404&lá&#A80202&lc&#A30000&l!\n&f&l%player% &#D61A1Fđã thức giấc, ngày tàn bắt đầu..."
+      - "&#A30000&lQ&#AA0303&lu&#B20606&lỳ &#C00C0C&lx&#C80E0E&lu&#CF1111&lố&#D71414&ln&#DE1717&lg&#E51A1A&l, &#F42020&lh&#FB2323&lo&#FB2323&lặ&#F42020&lc &#E51A1A&lb&#DE1717&lị &#CF1111&lx&#C80E0E&ló&#C00C0C&la &#B20606&ls&#AA0303&lổ&#A30000&l!\n&#D61A1FKẻ đồ sát thần linh &f&l%player% &#D61A1Fđã bước vào chiến trường..."
